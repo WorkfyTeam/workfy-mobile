@@ -1,10 +1,14 @@
 import 'package:dartz/dartz.dart';
 import 'package:workbridge/core/errors/failures.dart';
+import 'package:workbridge/core/utils/secure_storage_service.dart';
 import 'package:workbridge/features/auth/data/models/user_model.dart';
 import 'package:workbridge/features/auth/domain/entities/user_entity.dart';
 import 'package:workbridge/features/auth/domain/repositories/auth_repository.dart';
+import 'package:workbridge/injection_container.dart';
 
 class MockAuthRepository implements AuthRepository {
+  final storage = sl<SecureStorageService>();
+
   @override
   Future<Either<Failure, UserEntity>> login(String email, String password) async {
     await Future.delayed(const Duration(seconds: 1));

@@ -71,7 +71,7 @@ class _LoginScreenState extends State<LoginScreen> {
       }
 
       if (sessionExpiration != null && _rememberValue == true) {
-        await secureStorage.saveToken(sessionExpiration.toString());
+        await secureStorage.saveTokenExpiration(sessionExpiration.toString());
       }
 
       if (!mounted) return;

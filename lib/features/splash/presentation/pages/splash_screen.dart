@@ -1,8 +1,11 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:go_router/go_router.dart';
+import 'package:workbridge/core/routing/app_router.dart';
 import 'package:workbridge/core/utils/app_assets.dart';
-import 'package:workbridge/features/auth/presentation/pages/login/login_screen.dart';
+import 'package:workbridge/core/utils/secure_storage_service.dart';
 import 'package:workbridge/features/splash/presentation/widgets/loading_widget.dart';
 import 'package:workbridge/generated/l10n.dart';
+import 'package:workbridge/injection_container.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -14,7 +17,7 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen> {
   double _progress = 0.0;
   int _loadingState = 1;
-  String _loadingLabel = "Starting WorkBridge";
+  bool _showProgress = false;
 
   @override
   void initState() {
@@ -23,70 +26,109 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   Future<void> _initializeApp() async {
-    // Step 1: Initialize local storage & app configurations
-    await Future.delayed(const Duration(milliseconds: 500));
+    try {
+      final storage = sl<SecureStorageService>();
+      final isFirstLaunch = await storage.isFirstLaunch();
+
+      if (isFirstLaunch) {
+        if (!mounted) return;
+        setState(() => _showProgress = true);
+        await _runFirstTimeSetup(storage);
+      } else {
+        await _runFastLaunch(storage);
+      }
+    } catch (_) {
+      if (!mounted) return;
+      _navigateNext(hasToken: false);
+    }
+  }
+
+  /// Full Initialize for first app launch
+  Future<void> _runFirstTimeSetup(SecureStorageService storage) async {
+    // 1. Initialize Local Storage
+    await Future.delayed(const Duration(milliseconds: 400));
     if (!mounted) return;
     setState(() {
-      _progress = 0.30;
+      _progress = 0.35;
       _loadingState = 2;
     });
 
-    // Step 2: Verify user authentication session
-    await Future.delayed(const Duration(milliseconds: 600));
-    if (!mounted) return;
+    // 2. Validate Session
+    final token = await storage.getToken();
+    await Future.delayed(const Duration(milliseconds: 400));
+
     setState(() {
-      _progress = 0.70;
+      _progress = 0.75;
       _loadingState = 3;
     });
 
-    // Step 3: Sync user profile & data
-    await Future.delayed(const Duration(milliseconds: 500));
+    // 3. Complete Initialization & Save State
+    await storage.setFirstLaunchCompleted();
     if (!mounted) return;
     setState(() {
       _progress = 1.0;
       _loadingState = 4;
     });
 
-    // Brief delay at 100% for smooth visual transition
-    await Future.delayed(const Duration(milliseconds: 500));
+    await Future.delayed(const Duration(milliseconds: 300));
     if (!mounted) return;
-    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const LoginScreen()));
+    _navigateNext(hasToken: token != null && token.isNotEmpty);
+  }
+
+  /// Fast startup without loading bar (350ms)
+  Future<void> _runFastLaunch(SecureStorageService storage) async {
+    final results = await Future.wait([storage.getToken(), Future.delayed(const Duration(milliseconds: 350))]);
+
+    if (!mounted) return;
+    final token = results[0] as String?;
+    _navigateNext(hasToken: token != null && token.isNotEmpty);
+  }
+
+  void _navigateNext({required bool hasToken}) {
+    if (!mounted) return;
+    if (hasToken) {
+      context.go(AppRoutes.home);
+    } else {
+      context.go(AppRoutes.login);
+    }
+  }
+
+  String _getLoadingLabel(S l10n) {
+    switch (_loadingState) {
+      case 1:
+        return l10n.splashLoadingState1;
+      case 2:
+        return l10n.splashLoadingState2;
+      case 3:
+        return l10n.splashLoadingState3;
+      case 4:
+        return l10n.splashLoadingState4;
+      default:
+        return l10n.splashLoadingStateDefault;
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = S.of(context);
 
-    switch (_loadingState) {
-      case 1:
-        _loadingLabel = l10n.splashLoadingState1;
-        break;
-      case 2:
-        _loadingLabel = l10n.splashLoadingState2;
-        break;
-      case 3:
-        _loadingLabel = l10n.splashLoadingState3;
-        break;
-      case 4:
-        _loadingLabel = l10n.splashLoadingState4;
-        break;
-      default:
-        _loadingLabel = l10n.splashLoadingStateDefault;
-        break;
-    }
-
     return Scaffold(
-      body: Center(
+      body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 50, horizontal: 32.0),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              const SizedBox(height: 250),
+              const Spacer(flex: 2),
               Image.asset(AppAssets.appIconDotNoBG, height: 172, width: 172, fit: BoxFit.contain, semanticLabel: l10n.appName),
-              const Spacer(),
-              LoadingWidget(loadingState: _progress, loadingLabel: _loadingLabel),
+              const Spacer(flex: 2),
+              SizedBox(
+                height: 48,
+                child: AnimatedOpacity(
+                  opacity: _showProgress ? 1.0 : 0.0,
+                  duration: const Duration(milliseconds: 250),
+                  child: _showProgress ? LoadingWidget(loadingState: _progress, loadingLabel: _getLoadingLabel(l10n)) : const SizedBox.shrink(),
+                ),
+              ),
             ],
           ),
         ),

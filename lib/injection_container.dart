@@ -18,9 +18,9 @@ Future<void> init() async {
   final sharedPreferences = await SharedPreferences.getInstance();
   sl.registerLazySingleton(() => sharedPreferences);
 
-  sl.registerLazySingleton<FlutterSecureStorage>(() => const FlutterSecureStorage());
+  sl.registerLazySingleton<FlutterSecureStorage>(() => const FlutterSecureStorage(aOptions: AndroidOptions()));
 
-  sl.registerLazySingleton<SecureStorageService>(() => SecureStorageService(sl()));
+  sl.registerLazySingleton<SecureStorageService>(() => SecureStorageService(storage: sl()));
 
   sl.registerLazySingleton<Dio>(() => Dio());
 
