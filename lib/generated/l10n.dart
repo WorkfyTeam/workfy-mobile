@@ -709,6 +709,46 @@ class S {
       args: [],
     );
   }
+
+  /// `Password Strength`
+  String get passwordStrength {
+    return Intl.message(
+      'Password Strength',
+      name: 'passwordStrength',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `8+ characters`
+  String get passwordRuleMinLength {
+    return Intl.message(
+      '8+ characters',
+      name: 'passwordRuleMinLength',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Contains number or symbol`
+  String get passwordRuleNumberOrSymbol {
+    return Intl.message(
+      'Contains number or symbol',
+      name: 'passwordRuleNumberOrSymbol',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Upper & lower case`
+  String get passwordRuleUpperAndLower {
+    return Intl.message(
+      'Upper & lower case',
+      name: 'passwordRuleUpperAndLower',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

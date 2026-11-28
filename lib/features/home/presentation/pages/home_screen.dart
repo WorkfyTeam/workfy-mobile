@@ -1,52 +1,286 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:workbridge/generated/l10n.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:workbridge/core/errors/failures.dart';
 import 'package:workbridge/core/localization/locale_cubit.dart';
-import 'package:workbridge/core/widgets/app_button.dart';
+import 'package:workbridge/core/routing/app_router.dart';
+import 'package:workbridge/core/theme/theme_extension.dart';
 import 'package:workbridge/core/widgets/app_text_field.dart';
+import 'package:workbridge/core/widgets/custom_error_widget.dart';
+import 'package:workbridge/core/widgets/shimmer_loading.dart';
+import 'package:workbridge/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:workbridge/features/auth/presentation/bloc/auth_event.dart';
+import 'package:workbridge/features/auth/presentation/bloc/auth_state.dart';
+import 'package:workbridge/features/jobs/domain/entities/job_entity.dart';
+import 'package:workbridge/features/jobs/presentation/bloc/jobs_bloc.dart';
+import 'package:workbridge/features/jobs/presentation/bloc/jobs_event.dart';
+import 'package:workbridge/features/jobs/presentation/bloc/jobs_state.dart';
+import 'package:workbridge/generated/l10n.dart';
+import 'package:workbridge/injection_container.dart';
 
-class HomeScreen extends StatefulWidget {
+class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
-  State<HomeScreen> createState() => _HomeScreenState();
+  Widget build(BuildContext context) {
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<JobsBloc>(
+          create: (_) => sl<JobsBloc>()..add(const JobsFetched()),
+        ),
+        BlocProvider<AuthBloc>(create: (_) => sl<AuthBloc>()),
+      ],
+      child: const _HomeView(),
+    );
+  }
 }
 
-class _HomeScreenState extends State<HomeScreen> {
+class _HomeView extends StatefulWidget {
+  const _HomeView();
+
+  @override
+  State<_HomeView> createState() => _HomeViewState();
+}
+
+class _HomeViewState extends State<_HomeView> {
+  final _searchController = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = S.of(context);
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.appTitle),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.language_rounded),
-            onPressed: () {
-              context.read<LocaleCubit>().toggleLanguage();
-            },
-          ),
-        ],
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(20.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(l10n.welcomeUser('Youssef'), style: Theme.of(context).textTheme.headlineSmall),
-            const SizedBox(height: 16),
-            AppTextField.search(hint: l10n.searchJobs),
-            const Spacer(),
-            AppButton.primary(
-              text: l10n.changeLanguage,
-              leadingIcon: const Icon(Icons.translate_rounded),
-              onPressed: () {
-                context.read<LocaleCubit>().toggleLanguage();
-              },
+    return BlocListener<AuthBloc, AuthState>(
+      listener: (context, state) {
+        if (state is AuthUnauthenticated) {
+          context.go(AppRoutes.login);
+        }
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(l10n.appTitle),
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.language_rounded),
+              tooltip: l10n.changeLanguage,
+              onPressed: () => context.read<LocaleCubit>().toggleLanguage(),
+            ),
+            IconButton(
+              icon: const Icon(Icons.logout_rounded),
+              onPressed: () =>
+                  context.read<AuthBloc>().add(const AuthLogoutRequested()),
             ),
           ],
         ),
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.welcomeUser('Youssef'),
+                    style: Theme.of(context).textTheme.headlineSmall,
+                  ),
+                  const SizedBox(height: 12),
+                  AppTextField.search(
+                    hint: l10n.searchJobs,
+                    controller: _searchController,
+                    onChanged: (value) {
+                      context.read<JobsBloc>().add(JobsFetched(search: value));
+                    },
+                    onFieldSubmitted: (value) {
+                      context.read<JobsBloc>().add(JobsFetched(search: value));
+                    },
+                  ),
+                ],
+              ),
+            ),
+            Expanded(
+              child: BlocBuilder<JobsBloc, JobsState>(
+                builder: (context, state) {
+                  if (state is JobsInitial || state is JobsLoading) {
+                    return ListView.builder(
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: 3,
+                      itemBuilder: (_, _) => const JobCardSkeleton(),
+                    );
+                  }
+
+                  if (state is JobsFailure) {
+                    final isNetwork = state.failure is NetworkFailure;
+                    return isNetwork
+                        ? CustomErrorWidget.network(
+                            title: l10n.errorCouldNotConnect,
+                            message: state.failure.message,
+                            onRetry: () => context.read<JobsBloc>().add(
+                              JobsFetched(search: _searchController.text),
+                            ),
+                          )
+                        : CustomErrorWidget(
+                            title: l10n.error,
+                            message: state.failure.message,
+                            onRetry: () => context.read<JobsBloc>().add(
+                              JobsFetched(search: _searchController.text),
+                            ),
+                          );
+                  }
+
+                  if (state is JobsLoaded) {
+                    if (state.jobs.isEmpty) {
+                      return Center(
+                        child: Text(
+                          l10n.jobs,
+                          style: Theme.of(context).textTheme.bodyMedium,
+                        ),
+                      );
+                    }
+
+                    return RefreshIndicator(
+                      onRefresh: () async {
+                        context.read<JobsBloc>().add(
+                          JobsRefreshed(search: _searchController.text),
+                        );
+                      },
+                      child: ListView.builder(
+                        padding: const EdgeInsets.symmetric(vertical: 8),
+                        itemCount: state.jobs.length,
+                        itemBuilder: (context, index) =>
+                            _JobCard(job: state.jobs[index]),
+                      ),
+                    );
+                  }
+
+                  return const SizedBox.shrink();
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _JobCard extends StatelessWidget {
+  final JobEntity job;
+
+  const _JobCard({required this.job});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final palette = theme.extension<WorkBridgeThemeExtension>()!;
+
+    return Container(
+      margin: const EdgeInsets.symmetric(vertical: 6, horizontal: 16),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: colors.surface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: colors.outlineVariant),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  color: palette.tagBackground,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(Icons.work_outline_rounded, color: colors.primary),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(job.title, style: theme.textTheme.titleMedium),
+                    const SizedBox(height: 4),
+                    Text(job.companyName, style: theme.textTheme.bodyMedium),
+                  ],
+                ),
+              ),
+              if (job.matchPercentage > 0)
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: palette.matchBackground,
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  child: Text(
+                    '${job.matchPercentage}%',
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: palette.matchForeground,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 12,
+            runSpacing: 6,
+            children: [
+              Text(job.location, style: theme.textTheme.bodySmall),
+              Text(job.jobType, style: theme.textTheme.bodySmall),
+              if (job.salary.isNotEmpty)
+                Text(
+                  job.salary,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: colors.primary,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+            ],
+          ),
+          if (job.tags.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Divider(color: colors.outlineVariant, height: 1),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              children: job.tags
+                  .map(
+                    (tag) => Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: palette.tagBackground,
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      child: Text(
+                        tag,
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: palette.tagForeground,
+                        ),
+                      ),
+                    ),
+                  )
+                  .toList(),
+            ),
+          ],
+        ],
       ),
     );
   }

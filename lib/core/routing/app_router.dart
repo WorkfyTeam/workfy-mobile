@@ -1,9 +1,11 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:workbridge/core/widgets/custom_error_widget.dart';
 import 'package:workbridge/features/auth/presentation/pages/login/login_screen.dart';
 import 'package:workbridge/features/auth/presentation/pages/signup/signup_screen.dart';
 import 'package:workbridge/features/home/presentation/pages/home_screen.dart';
 import 'package:workbridge/features/splash/presentation/pages/splash_screen.dart';
+import 'package:workbridge/generated/l10n.dart';
 
 abstract class AppRoutes {
   static const String splash = '/';
@@ -16,8 +18,21 @@ class AppRouter {
   static final GoRouter router = GoRouter(
     initialLocation: AppRoutes.splash,
     debugLogDiagnostics: true,
+    errorBuilder: (context, state) => Scaffold(
+      body: SafeArea(
+        child: CustomErrorWidget(
+          title: S.of(context).error,
+          message: S.of(context).notFoundRoute,
+          onRetry: () => context.go(AppRoutes.splash),
+        ),
+      ),
+    ),
     routes: [
-      GoRoute(path: AppRoutes.splash, name: 'splash', builder: (context, state) => const SplashScreen()),
+      GoRoute(
+        path: AppRoutes.splash,
+        name: 'splash',
+        builder: (context, state) => const SplashScreen(),
+      ),
       GoRoute(
         path: AppRoutes.login,
         name: 'login',
@@ -30,7 +45,11 @@ class AppRouter {
           },
         ),
       ),
-      GoRoute(path: AppRoutes.signup, name: 'signup', builder: (context, state) => const SignupScreen()),
+      GoRoute(
+        path: AppRoutes.signup,
+        name: 'signup',
+        builder: (context, state) => const SignupScreen(),
+      ),
       GoRoute(
         path: AppRoutes.home,
         name: 'home',

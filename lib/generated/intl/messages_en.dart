@@ -99,6 +99,18 @@ class MessageLookup extends MessageLookupByLibrary {
       "Looks like you got lost!",
     ),
     "passwordField": MessageLookupByLibrary.simpleMessage("Password"),
+    "passwordRuleMinLength": MessageLookupByLibrary.simpleMessage(
+      "8+ characters",
+    ),
+    "passwordRuleNumberOrSymbol": MessageLookupByLibrary.simpleMessage(
+      "Contains number or symbol",
+    ),
+    "passwordRuleUpperAndLower": MessageLookupByLibrary.simpleMessage(
+      "Upper & lower case",
+    ),
+    "passwordStrength": MessageLookupByLibrary.simpleMessage(
+      "Password Strength",
+    ),
     "phoneOrEmailField": MessageLookupByLibrary.simpleMessage(
       "Phone number or email",
     ),

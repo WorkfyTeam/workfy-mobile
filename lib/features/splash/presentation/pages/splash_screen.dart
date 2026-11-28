@@ -54,9 +54,10 @@ class _SplashScreenState extends State<SplashScreen> {
     });
 
     // 2. Validate Session
-    final token = await storage.getToken();
+    final isLoggedIn = await storage.isLoggedIn();
     await Future.delayed(const Duration(milliseconds: 400));
 
+    if (!mounted) return;
     setState(() {
       _progress = 0.75;
       _loadingState = 3;
@@ -72,16 +73,19 @@ class _SplashScreenState extends State<SplashScreen> {
 
     await Future.delayed(const Duration(milliseconds: 300));
     if (!mounted) return;
-    _navigateNext(hasToken: token != null && token.isNotEmpty);
+    _navigateNext(hasToken: isLoggedIn);
   }
 
   /// Fast startup without loading bar (350ms)
   Future<void> _runFastLaunch(SecureStorageService storage) async {
-    final results = await Future.wait([storage.getToken(), Future.delayed(const Duration(milliseconds: 350))]);
+    final results = await Future.wait([
+      storage.isLoggedIn(),
+      Future.delayed(const Duration(milliseconds: 350)),
+    ]);
 
     if (!mounted) return;
-    final token = results[0] as String?;
-    _navigateNext(hasToken: token != null && token.isNotEmpty);
+    final isLoggedIn = results[0] as bool;
+    _navigateNext(hasToken: isLoggedIn);
   }
 
   void _navigateNext({required bool hasToken}) {
@@ -119,14 +123,25 @@ class _SplashScreenState extends State<SplashScreen> {
           child: Column(
             children: [
               const Spacer(flex: 2),
-              Image.asset(AppAssets.appIconDotNoBG, height: 172, width: 172, fit: BoxFit.contain, semanticLabel: l10n.appName),
+              Image.asset(
+                AppAssets.appIconDotNoBG,
+                height: 172,
+                width: 172,
+                fit: BoxFit.contain,
+                semanticLabel: l10n.appName,
+              ),
               const Spacer(flex: 2),
               SizedBox(
                 height: 48,
                 child: AnimatedOpacity(
                   opacity: _showProgress ? 1.0 : 0.0,
                   duration: const Duration(milliseconds: 250),
-                  child: _showProgress ? LoadingWidget(loadingState: _progress, loadingLabel: _getLoadingLabel(l10n)) : const SizedBox.shrink(),
+                  child: _showProgress
+                      ? LoadingWidget(
+                          loadingState: _progress,
+                          loadingLabel: _getLoadingLabel(l10n),
+                        )
+                      : const SizedBox.shrink(),
                 ),
               ),
             ],

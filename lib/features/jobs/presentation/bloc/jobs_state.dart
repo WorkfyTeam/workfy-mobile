@@ -1,0 +1,37 @@
+import 'package:equatable/equatable.dart';
+import 'package:workbridge/core/errors/failures.dart';
+import 'package:workbridge/features/jobs/domain/entities/job_entity.dart';
+
+abstract class JobsState extends Equatable {
+  const JobsState();
+
+  @override
+  List<Object?> get props => [];
+}
+
+class JobsInitial extends JobsState {
+  const JobsInitial();
+}
+
+class JobsLoading extends JobsState {
+  const JobsLoading();
+}
+
+class JobsLoaded extends JobsState {
+  final List<JobEntity> jobs;
+  final String? searchQuery;
+
+  const JobsLoaded(this.jobs, {this.searchQuery});
+
+  @override
+  List<Object?> get props => [jobs, searchQuery];
+}
+
+class JobsFailure extends JobsState {
+  final Failure failure;
+
+  const JobsFailure(this.failure);
+
+  @override
+  List<Object?> get props => [failure];
+}

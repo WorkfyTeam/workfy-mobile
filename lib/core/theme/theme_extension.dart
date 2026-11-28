@@ -2,7 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'app_colors.dart';
 
 @immutable
-class WorkBridgeThemeExtension extends ThemeExtension<WorkBridgeThemeExtension> {
+class WorkBridgeThemeExtension
+    extends ThemeExtension<WorkBridgeThemeExtension> {
   const WorkBridgeThemeExtension({
     required this.tagBackground,
     required this.tagForeground,
@@ -91,7 +92,8 @@ class WorkBridgeThemeExtension extends ThemeExtension<WorkBridgeThemeExtension> 
       tagForeground: tagForeground ?? this.tagForeground,
       matchBackground: matchBackground ?? this.matchBackground,
       matchForeground: matchForeground ?? this.matchForeground,
-      activeFilterBackground: activeFilterBackground ?? this.activeFilterBackground,
+      activeFilterBackground:
+          activeFilterBackground ?? this.activeFilterBackground,
       activeFilterBorder: activeFilterBorder ?? this.activeFilterBorder,
       warningBackground: warningBackground ?? this.warningBackground,
       warningForeground: warningForeground ?? this.warningForeground,
@@ -104,7 +106,10 @@ class WorkBridgeThemeExtension extends ThemeExtension<WorkBridgeThemeExtension> 
   }
 
   @override
-  WorkBridgeThemeExtension lerp(covariant WorkBridgeThemeExtension? other, double t) {
+  WorkBridgeThemeExtension lerp(
+    covariant WorkBridgeThemeExtension? other,
+    double t,
+  ) {
     if (other == null) return this;
 
     Color mix(Color a, Color b) => Color.lerp(a, b, t)!;
@@ -114,7 +119,10 @@ class WorkBridgeThemeExtension extends ThemeExtension<WorkBridgeThemeExtension> 
       tagForeground: mix(tagForeground, other.tagForeground),
       matchBackground: mix(matchBackground, other.matchBackground),
       matchForeground: mix(matchForeground, other.matchForeground),
-      activeFilterBackground: mix(activeFilterBackground, other.activeFilterBackground),
+      activeFilterBackground: mix(
+        activeFilterBackground,
+        other.activeFilterBackground,
+      ),
       activeFilterBorder: mix(activeFilterBorder, other.activeFilterBorder),
       warningBackground: mix(warningBackground, other.warningBackground),
       warningForeground: mix(warningForeground, other.warningForeground),

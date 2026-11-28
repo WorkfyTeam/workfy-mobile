@@ -44,4 +44,5 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
-sync_main_github.txt
+# Documents related to the project
+docs/

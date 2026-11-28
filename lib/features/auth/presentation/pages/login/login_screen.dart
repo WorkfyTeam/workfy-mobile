@@ -1,29 +1,40 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:workbridge/core/constants/api_constants.dart';
-import 'package:workbridge/core/errors/exceptions.dart';
-import 'package:workbridge/core/network/dio_client.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:workbridge/core/routing/app_router.dart';
 import 'package:workbridge/core/utils/app_assets.dart';
-import 'package:workbridge/core/utils/secure_storage_service.dart';
 import 'package:workbridge/core/widgets/app_button.dart';
 import 'package:workbridge/core/widgets/app_text_field.dart';
-import 'package:workbridge/core/widgets/custom_error_widget.dart';
+import 'package:workbridge/core/widgets/failure_bottom_sheet.dart';
+import 'package:workbridge/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:workbridge/features/auth/presentation/bloc/auth_event.dart';
+import 'package:workbridge/features/auth/presentation/bloc/auth_state.dart';
 import 'package:workbridge/generated/l10n.dart';
 import 'package:workbridge/injection_container.dart';
 
-class LoginScreen extends StatefulWidget {
+class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
 
   @override
-  State<LoginScreen> createState() => _LoginScreenState();
+  Widget build(BuildContext context) {
+    return BlocProvider<AuthBloc>(
+      create: (_) => sl<AuthBloc>(),
+      child: const _LoginView(),
+    );
+  }
 }
 
-class _LoginScreenState extends State<LoginScreen> {
+class _LoginView extends StatefulWidget {
+  const _LoginView();
+
+  @override
+  State<_LoginView> createState() => _LoginViewState();
+}
+
+class _LoginViewState extends State<_LoginView> {
   final _formKey = GlobalKey<FormState>();
   late final TextEditingController _phoneOrEmailController;
   late final TextEditingController _passwordController;
-  bool _isLoading = false;
   bool _rememberValue = false;
 
   @override
@@ -40,72 +51,21 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
-  Future<void> _handleLogin() async {
+  void _handleLogin() {
     FocusScope.of(context).unfocus();
 
     if (!_formKey.currentState!.validate()) {
       return;
     }
 
-    setState(() {
-      _isLoading = true;
-    });
+    final email = _phoneOrEmailController.text.trim();
+    final password = _passwordController.text.trim();
 
-    try {
-      final email = _phoneOrEmailController.text.trim();
-      final password = _passwordController.text.trim();
-
-      // Make POST request via DioClient
-      final dioClient = sl<DioClient>();
-      final secureStorage = sl<SecureStorageService>();
-
-      final response = await dioClient.post(ApiConstants.login, data: {'email': email, 'password': password});
-
-      // Handle 200 Response
-      final data = response.data as Map<String, dynamic>;
-      final accessToken = data['accessToken'] as String?;
-      final sessionExpiration = data['expiresIn'] as int?;
-
-      if (accessToken != null) {
-        await secureStorage.saveToken(accessToken);
-      }
-
-      if (sessionExpiration != null && _rememberValue == true) {
-        await secureStorage.saveTokenExpiration(sessionExpiration.toString());
-      }
-
-      if (!mounted) return;
-
-      context.go(AppRoutes.home);
-    } on ServerException catch (e) {
-      if (!mounted) return;
-      _showErrorDialog(e.message ?? S.of(context).serverError);
-    } catch (e) {
-      if (!mounted) return;
-      _showErrorDialog(e.toString());
-    } finally {
-      if (mounted) {
-        setState(() {
-          _isLoading = false;
-        });
-      }
-    }
-  }
-
-  void _showErrorDialog(String errorMessage) {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
-      builder: (context) => Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: CustomErrorWidget(
-          title: S.of(context).error,
-          message: errorMessage,
-          onRetry: () {
-            Navigator.pop(context);
-          },
-        ),
+    context.read<AuthBloc>().add(
+      AuthLoginRequested(
+        email: email,
+        password: password,
+        rememberMe: _rememberValue,
       ),
     );
   }
@@ -128,7 +88,7 @@ class _LoginScreenState extends State<LoginScreen> {
     if (value == null || value.isEmpty) {
       return l10n.errorFieldIsEmpty;
     }
-    if (value.length < 6) {
+    if (value.length < 8) {
       return l10n.errorConfirmPasswordField;
     }
     return null;
@@ -140,143 +100,156 @@ class _LoginScreenState extends State<LoginScreen> {
     final colors = Theme.of(context).colorScheme;
     final l10n = S.of(context);
 
-    return Scaffold(
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.only(left: 20.0, right: 20.0, top: 100.0),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                // Logo
-                Image.asset(AppAssets.appIconTextNoBG, height: 172, width: 172, fit: BoxFit.contain, semanticLabel: l10n.appName),
+    return BlocConsumer<AuthBloc, AuthState>(
+      listener: (context, state) {
+        if (state is AuthAuthenticated) {
+          context.go(AppRoutes.home);
+        } else if (state is AuthFailure) {
+          showFailureBottomSheet(context, state.failure);
+        }
+      },
+      builder: (context, state) {
+        final isLoading = state is AuthLoading;
 
-                // Form Fields
-                const SizedBox(height: 60),
-                AppTextField(
-                  controller: _phoneOrEmailController,
-                  label: l10n.email,
-                  hint: l10n.yourEmail,
-                  isRequired: true,
-                  enabled: !_isLoading,
-                  keyboardType: TextInputType.emailAddress,
-                  textInputAction: TextInputAction.next,
-                  validator: (value) => _validatePhoneOrEmail(value, l10n),
-                  prefixIcon: Icon(Icons.mail_outline_rounded, color: colors.outline),
-                ),
-                const SizedBox(height: 16),
-                AppTextField(
-                  controller: _passwordController,
-                  label: l10n.passwordField,
-                  hint: l10n.passwordField,
-                  isPassword: true,
-                  isRequired: true,
-                  enabled: !_isLoading,
-                  textInputAction: TextInputAction.done,
-                  onFieldSubmitted: (_) => _handleLogin(),
-                  validator: (value) => _validatePassword(value, l10n),
-                  prefixIcon: Icon(Icons.lock_outline_rounded, color: colors.outline),
-                ),
-                const SizedBox(height: 8),
-                Row(
-                  mainAxisAlignment: .spaceBetween,
+        return Scaffold(
+          body: SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.only(
+                left: 20.0,
+                right: 20.0,
+                top: 100.0,
+              ),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
+                    // Logo
+                    Image.asset(
+                      AppAssets.appIconTextNoBG,
+                      height: 172,
+                      width: 172,
+                      fit: BoxFit.contain,
+                      semanticLabel: l10n.appName,
+                    ),
+
+                    // Form Fields
+                    const SizedBox(height: 60),
+                    AppTextField(
+                      controller: _phoneOrEmailController,
+                      label: l10n.email,
+                      hint: l10n.yourEmail,
+                      isRequired: true,
+                      enabled: !isLoading,
+                      keyboardType: TextInputType.emailAddress,
+                      textInputAction: TextInputAction.next,
+                      validator: (value) => _validatePhoneOrEmail(value, l10n),
+                      prefixIcon: Icon(
+                        Icons.mail_outline_rounded,
+                        color: colors.outline,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    AppTextField(
+                      controller: _passwordController,
+                      label: l10n.passwordField,
+                      hint: l10n.passwordField,
+                      isPassword: true,
+                      isRequired: true,
+                      enabled: !isLoading,
+                      textInputAction: TextInputAction.done,
+                      onFieldSubmitted: (_) =>
+                          isLoading ? null : _handleLogin(),
+                      validator: (value) => _validatePassword(value, l10n),
+                      prefixIcon: Icon(
+                        Icons.lock_outline_rounded,
+                        color: colors.outline,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
                     Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Checkbox(value: _rememberValue, activeColor: colors.primary, onChanged: (value) => setState(() => _rememberValue = value ?? false)),
-                        Text(l10n.rememberCheckbox, style: textTheme.labelMedium),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Checkbox(
+                              value: _rememberValue,
+                              activeColor: colors.primary,
+                              onChanged: isLoading
+                                  ? null
+                                  : (value) => setState(
+                                      () => _rememberValue = value ?? false,
+                                    ),
+                            ),
+                            Text(
+                              l10n.rememberCheckbox,
+                              style: textTheme.labelMedium,
+                            ),
+                          ],
+                        ),
+                        TextButton(
+                          onPressed: isLoading ? null : () {},
+                          child: Text(l10n.forgotPassword),
+                        ),
                       ],
                     ),
-                    TextButton(child: Text(l10n.forgotPassword), onPressed: () {}),
-                  ],
-                ),
 
-                // Login Button
-                const SizedBox(height: 32),
-                AppButton.primary(text: l10n.login, trailingIcon: Icon(Icons.arrow_forward_rounded), isLoading: _isLoading, onPressed: _isLoading ? null : _handleLogin, height: 50),
+                    // Login Button
+                    const SizedBox(height: 32),
+                    AppButton.primary(
+                      text: l10n.login,
+                      trailingIcon: const Icon(Icons.arrow_forward_rounded),
+                      isLoading: isLoading,
+                      onPressed: isLoading ? null : _handleLogin,
+                      height: 50,
+                    ),
 
-                // ---------- Social Login Buttons ----------
-                // const SizedBox(height: 24),
-                // Row(
-                //   children: [
-                //     Expanded(child: Divider(color: colors.outline)),
-                //     Padding(
-                //       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                //       child: Text(l10n.continueLoginWithOptions, style: textTheme.bodySmall),
-                //     ),
-                //     Expanded(child: Divider(color: colors.outline)),
-                //   ],
-                // ),
-                // const SizedBox(height: 16),
-                // Row(
-                //   children: [
-                //     Expanded(
-                //       child: AppButton.secondary(text: "Google", onPressed: () {}),
-                //     ),
-                //     const SizedBox(width: 12),
-                //     Expanded(
-                //       child: AppButton.primary(text: "Facebook", onPressed: () {}),
-                //     ),
-                //   ],
-                // ),
-
-                // Sign Up
-                const SizedBox(height: 40),
-                Align(
-                  alignment: Alignment.bottomCenter,
-                  child: Column(
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
+                    // Sign Up
+                    const SizedBox(height: 40),
+                    Align(
+                      alignment: Alignment.bottomCenter,
+                      child: Column(
                         children: [
-                          Text(l10n.haveNoLoginAccount, style: textTheme.bodyMedium),
-                          const SizedBox(width: 4),
-                          TextButton(
-                            style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: Size.zero, tapTargetSize: MaterialTapTargetSize.shrinkWrap),
-                            onPressed: () => context.push(AppRoutes.signup),
-                            child: Text(
-                              l10n.signup,
-                              style: textTheme.bodyMedium?.copyWith(color: colors.primary, fontWeight: FontWeight.bold),
-                            ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                l10n.haveNoLoginAccount,
+                                style: textTheme.bodyMedium,
+                              ),
+                              const SizedBox(width: 4),
+                              TextButton(
+                                style: TextButton.styleFrom(
+                                  padding: EdgeInsets.zero,
+                                  minimumSize: Size.zero,
+                                  tapTargetSize:
+                                      MaterialTapTargetSize.shrinkWrap,
+                                ),
+                                onPressed: isLoading
+                                    ? null
+                                    : () => context.push(AppRoutes.signup),
+                                child: Text(
+                                  l10n.signup,
+                                  style: textTheme.bodyMedium?.copyWith(
+                                    color: colors.primary,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         ],
                       ),
-
-                      // const SizedBox(height: 70),
-                      // // Terms & Privacy Policy Footer
-                      // Wrap(
-                      //   alignment: WrapAlignment.center,
-                      //   crossAxisAlignment: WrapCrossAlignment.center,
-                      //   children: [
-                      //     Text("${l10n.signupScreenFooterTerms} ", style: textTheme.bodySmall),
-                      //     GestureDetector(
-                      //       onTap: () {},
-                      //       child: Text(
-                      //         l10n.termsOfService,
-                      //         style: textTheme.bodySmall?.copyWith(decoration: TextDecoration.underline, fontSize: 11, fontWeight: FontWeight.w600),
-                      //       ),
-                      //     ),
-                      //     Text(" & ", style: textTheme.bodySmall),
-                      //     GestureDetector(
-                      //       onTap: () {},
-                      //       child: Text(
-                      //         l10n.privacyPolicy,
-                      //         style: textTheme.bodySmall?.copyWith(decoration: TextDecoration.underline, fontSize: 11, fontWeight: FontWeight.w600),
-                      //       ),
-                      //     ),
-                      //   ],
-                      // ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }

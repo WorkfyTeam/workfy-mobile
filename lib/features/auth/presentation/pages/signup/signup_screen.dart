@@ -1,12 +1,12 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:workbridge/core/constants/api_constants.dart';
-import 'package:workbridge/core/errors/exceptions.dart';
-import 'package:workbridge/core/network/dio_client.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:workbridge/core/routing/app_router.dart';
 import 'package:workbridge/core/utils/app_assets.dart';
-import 'package:workbridge/core/utils/secure_storage_service.dart';
-import 'package:workbridge/core/widgets/custom_error_widget.dart';
+import 'package:workbridge/core/widgets/failure_bottom_sheet.dart';
+import 'package:workbridge/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:workbridge/features/auth/presentation/bloc/auth_event.dart';
+import 'package:workbridge/features/auth/presentation/bloc/auth_state.dart';
 import 'package:workbridge/features/auth/presentation/pages/signup/steps/choose_path.dart';
 import 'package:workbridge/features/auth/presentation/pages/signup/steps/email_password_step.dart';
 import 'package:workbridge/features/auth/presentation/pages/signup/steps/name_step.dart';
@@ -14,14 +14,26 @@ import 'package:workbridge/features/auth/presentation/pages/signup/widgets/signu
 import 'package:workbridge/generated/l10n.dart';
 import 'package:workbridge/injection_container.dart';
 
-class SignupScreen extends StatefulWidget {
+class SignupScreen extends StatelessWidget {
   const SignupScreen({super.key});
 
   @override
-  State<SignupScreen> createState() => _SignupScreenState();
+  Widget build(BuildContext context) {
+    return BlocProvider<AuthBloc>(
+      create: (_) => sl<AuthBloc>(),
+      child: const _SignupView(),
+    );
+  }
 }
 
-class _SignupScreenState extends State<SignupScreen> {
+class _SignupView extends StatefulWidget {
+  const _SignupView();
+
+  @override
+  State<_SignupView> createState() => _SignupViewState();
+}
+
+class _SignupViewState extends State<_SignupView> {
   final _pageController = PageController();
   late final TextEditingController _firstNameController;
   late final TextEditingController _lastNameController;
@@ -30,7 +42,6 @@ class _SignupScreenState extends State<SignupScreen> {
 
   int _currentStep = 0;
   UserPath? _selectedPath = UserPath.work;
-  bool _isLoading = false;
 
   @override
   void initState() {
@@ -54,7 +65,11 @@ class _SignupScreenState extends State<SignupScreen> {
   void _goToStep(int step) {
     if (step < 0 || step > 2) return;
     FocusScope.of(context).unfocus();
-    _pageController.animateToPage(step, duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
+    _pageController.animateToPage(
+      step,
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeInOut,
+    );
   }
 
   void _nextStep() {
@@ -63,7 +78,8 @@ class _SignupScreenState extends State<SignupScreen> {
         _goToStep(1);
       }
     } else if (_currentStep == 1) {
-      if (_phoneOrEmailController.text.trim().isNotEmpty && _passwordController.text.isNotEmpty) {
+      if (_phoneOrEmailController.text.trim().isNotEmpty &&
+          _passwordController.text.isNotEmpty) {
         _goToStep(2);
       }
     } else if (_currentStep == 2) {
@@ -71,7 +87,7 @@ class _SignupScreenState extends State<SignupScreen> {
     }
   }
 
-  Future<void> _handleSignup() async {
+  void _handleSignup() {
     FocusScope.of(context).unfocus();
 
     final firstName = _firstNameController.text.trim();
@@ -79,69 +95,24 @@ class _SignupScreenState extends State<SignupScreen> {
     final email = _phoneOrEmailController.text.trim();
     final password = _passwordController.text;
 
-    // Guard: Ensure step 1 details are present
-    if (firstName.isEmpty || lastName.isEmpty) {
+    if (email.isEmpty || password.isEmpty) {
       _goToStep(1);
       return;
     }
 
-    if (email.isEmpty || password.isEmpty) {
+    if (firstName.isEmpty || lastName.isEmpty) {
+      _goToStep(2);
       return;
     }
 
-    setState(() {
-      _isLoading = true;
-    });
-
-    try {
-      final role = _getRoleString(_selectedPath ?? UserPath.work);
-
-      final dioClient = sl<DioClient>();
-      final secureStorage = sl<SecureStorageService>();
-
-      final response = await dioClient.post(ApiConstants.register, data: {'firstName': firstName, 'lastName': lastName, 'email': email, 'password': password, 'role': role});
-
-      final data = response.data as Map<String, dynamic>;
-      final accessToken = data['accessToken'] as String?;
-      final userRole = data['role'] as String? ?? role;
-
-      if (accessToken != null) {
-        await secureStorage.saveToken(accessToken);
-      }
-      await secureStorage.saveUserRole(userRole);
-
-      if (!mounted) return;
-
-      context.go(AppRoutes.home);
-    } on ServerException catch (e) {
-      if (!mounted) return;
-      _showErrorDialog(e.message ?? S.of(context).serverError);
-    } catch (e) {
-      if (!mounted) return;
-      _showErrorDialog(e.toString());
-    } finally {
-      if (mounted) {
-        setState(() {
-          _isLoading = false;
-        });
-      }
-    }
-  }
-
-  void _showErrorDialog(String errorMessage) {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
-      builder: (context) => Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: CustomErrorWidget(
-          title: S.of(context).error,
-          message: errorMessage,
-          onRetry: () {
-            Navigator.pop(context);
-          },
-        ),
+    final role = _getRoleString(_selectedPath ?? UserPath.work);
+    context.read<AuthBloc>().add(
+      AuthRegisterRequested(
+        firstName: firstName,
+        lastName: lastName,
+        email: email,
+        password: password,
+        role: role,
       ),
     );
   }
@@ -160,80 +131,124 @@ class _SignupScreenState extends State<SignupScreen> {
     final textTheme = Theme.of(context).textTheme;
     final l10n = S.of(context);
 
-    return PopScope(
-      canPop: _currentStep == 0,
-      onPopInvokedWithResult: (didPop, result) {
-        if (!didPop && _currentStep > 0) {
-          _goToStep(_currentStep - 1);
+    return BlocConsumer<AuthBloc, AuthState>(
+      listener: (context, state) {
+        if (state is AuthAuthenticated) {
+          context.go(AppRoutes.home);
+        } else if (state is AuthFailure) {
+          showFailureBottomSheet(context, state.failure);
         }
       },
-      child: Scaffold(
-        body: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.only(left: 20.0, right: 20.0, top: 20.0),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                SignupStepCounter(step: _currentStep),
-                const SizedBox(height: 28),
-                Image.asset(AppAssets.appIconTextNoBG, height: 120, width: 120, fit: BoxFit.contain, semanticLabel: l10n.appName),
-                const SizedBox(height: 8),
-                Expanded(
-                  child: PageView(
-                    scrollDirection: Axis.horizontal,
-                    controller: _pageController,
-                    physics: const NeverScrollableScrollPhysics(),
-                    onPageChanged: (index) {
-                      setState(() {
-                        _currentStep = index;
-                      });
-                    },
-                    children: [
-                      ChoosePathStep(
-                        selectedPath: _selectedPath,
-                        onPathSelected: (path) {
+      builder: (context, state) {
+        final isLoading = state is AuthLoading;
+
+        return PopScope(
+          canPop: _currentStep == 0 && !isLoading,
+          onPopInvokedWithResult: (didPop, result) {
+            if (!didPop && !isLoading && _currentStep > 0) {
+              _goToStep(_currentStep - 1);
+            }
+          },
+          child: Scaffold(
+            body: SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.only(
+                  left: 20.0,
+                  right: 20.0,
+                  top: 20.0,
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    SignupStepCounter(step: _currentStep),
+                    const SizedBox(height: 28),
+                    Image.asset(
+                      AppAssets.appIconTextNoBG,
+                      height: 120,
+                      width: 120,
+                      fit: BoxFit.contain,
+                      semanticLabel: l10n.appName,
+                    ),
+                    const SizedBox(height: 8),
+                    Expanded(
+                      child: PageView(
+                        scrollDirection: Axis.horizontal,
+                        controller: _pageController,
+                        physics: const NeverScrollableScrollPhysics(),
+                        onPageChanged: (index) {
                           setState(() {
-                            _selectedPath = path;
+                            _currentStep = index;
                           });
                         },
-                        onNext: _nextStep,
+                        children: [
+                          ChoosePathStep(
+                            selectedPath: _selectedPath,
+                            onPathSelected: (path) {
+                              setState(() {
+                                _selectedPath = path;
+                              });
+                            },
+                            onNext: _nextStep,
+                          ),
+                          EmailPasswordStep(
+                            phoneOrEmailController: _phoneOrEmailController,
+                            passwordController: _passwordController,
+                            onNext: _nextStep,
+                            isLoading: isLoading,
+                          ),
+                          NameStep(
+                            firstNameController: _firstNameController,
+                            lastNameController: _lastNameController,
+                            onSubmit: _handleSignup,
+                            isLoading: isLoading,
+                          ),
+                        ],
                       ),
-                      EmailPasswordStep(phoneOrEmailController: _phoneOrEmailController, passwordController: _passwordController, onNext: _nextStep, isLoading: _isLoading),
-                      NameStep(firstNameController: _firstNameController, lastNameController: _lastNameController, onSubmit: _handleSignup, isLoading: _isLoading),
-                    ],
-                  ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8.0),
+                      child: Wrap(
+                        alignment: WrapAlignment.center,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(
+                            "${l10n.signupScreenFooterTerms} ",
+                            style: textTheme.bodySmall,
+                          ),
+                          GestureDetector(
+                            onTap: () {},
+                            child: Text(
+                              l10n.termsOfService,
+                              style: textTheme.bodySmall?.copyWith(
+                                decoration: TextDecoration.underline,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                          Text(" & ", style: textTheme.bodySmall),
+                          GestureDetector(
+                            onTap: () {},
+                            child: Text(
+                              l10n.privacyPolicy,
+                              style: textTheme.bodySmall?.copyWith(
+                                decoration: TextDecoration.underline,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8.0),
-                  child: Wrap(
-                    alignment: WrapAlignment.center,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      Text("${l10n.signupScreenFooterTerms} ", style: textTheme.bodySmall),
-                      GestureDetector(
-                        onTap: () {},
-                        child: Text(
-                          l10n.termsOfService,
-                          style: textTheme.bodySmall?.copyWith(decoration: TextDecoration.underline, fontSize: 11, fontWeight: FontWeight.w600),
-                        ),
-                      ),
-                      Text(" & ", style: textTheme.bodySmall),
-                      GestureDetector(
-                        onTap: () {},
-                        child: Text(
-                          l10n.privacyPolicy,
-                          style: textTheme.bodySmall?.copyWith(decoration: TextDecoration.underline, fontSize: 11, fontWeight: FontWeight.w600),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }

@@ -88,5 +88,9 @@
   "errorCouldNotConnect": "Error: Couldn't connect",
   "makeSureInternetConnection": "Check your internet connection and try again",
   "error": "Error",
-  "whatWeCallYouSignup": "What shall we call you?"
+  "whatWeCallYouSignup": "What shall we call you?",
+  "passwordStrength": "Password Strength",
+  "passwordRuleMinLength": "8+ characters",
+  "passwordRuleNumberOrSymbol": "Contains number or symbol",
+  "passwordRuleUpperAndLower": "Upper & lower case"
 }

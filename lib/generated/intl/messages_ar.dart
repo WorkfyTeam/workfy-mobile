@@ -101,6 +101,16 @@ class MessageLookup extends MessageLookupByLibrary {
       "يبدو أنك ضللت الطريق!",
     ),
     "passwordField": MessageLookupByLibrary.simpleMessage("كلمة المرور"),
+    "passwordRuleMinLength": MessageLookupByLibrary.simpleMessage(
+      "8 أحرف فأكثر",
+    ),
+    "passwordRuleNumberOrSymbol": MessageLookupByLibrary.simpleMessage(
+      "يحتوي على رقم أو رمز",
+    ),
+    "passwordRuleUpperAndLower": MessageLookupByLibrary.simpleMessage(
+      "أحرف كبيرة وصغيرة",
+    ),
+    "passwordStrength": MessageLookupByLibrary.simpleMessage("قوة كلمة المرور"),
     "phoneOrEmailField": MessageLookupByLibrary.simpleMessage(
       "رقم الهاتف أو البريد إلكتروني",
     ),

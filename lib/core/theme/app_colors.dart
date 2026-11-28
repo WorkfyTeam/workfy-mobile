@@ -2,12 +2,20 @@ import 'package:material_ui/material_ui.dart';
 
 abstract final class AppColors {
   // 1. Core Brand Palette (6 Essential Colors)
-  static const Color darkGreen = Color(0xFF033335);       // Splash & Dark Surface
-  static const Color primary = Color(0xFF1EAB8B);         // Brand Accent & Active Highlights
-  static const Color primaryButton = Color(0xFF369D88);   // Primary Buttons (Log In)
-  static const Color white = Color(0xFFFFFFFF);           // Light Background & OnPrimary
-  static const Color darkText = Color(0xFF0D2C26);        // Light Primary Text & Input Text
-  static const Color inputBackground = Color(0xFFF5F7F4); // Input Fields & Subtle Surfaces
+  static const Color darkGreen = Color(0xFF033335); // Splash & Dark Surface
+  static const Color primary = Color(
+    0xFF1EAB8B,
+  ); // Brand Accent & Active Highlights
+  static const Color primaryButton = Color(
+    0xFF369D88,
+  ); // Primary Buttons (Log In)
+  static const Color white = Color(0xFFFFFFFF); // Light Background & OnPrimary
+  static const Color darkText = Color(
+    0xFF0D2C26,
+  ); // Light Primary Text & Input Text
+  static const Color inputBackground = Color(
+    0xFFF5F7F4,
+  ); // Input Fields & Subtle Surfaces
 
   // 2. Derived Light Theme Tokens
   static const Color lightBackground = white;
