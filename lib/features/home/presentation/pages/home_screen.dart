@@ -58,8 +58,7 @@ class _HomeViewState extends State<_HomeView> {
 
     return BlocListener<AuthBloc, AuthState>(
       listener: (context, state) {
-        // TODO: Change this after finish work (remove the "!") and make initial route to Splash again
-        if (state is! AuthUnauthenticated) {
+        if (state is AuthUnauthenticated) {
           context.go(AppRoutes.login);
         }
       },

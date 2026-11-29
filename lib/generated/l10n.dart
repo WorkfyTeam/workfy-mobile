@@ -779,6 +779,211 @@ class S {
   String get profile {
     return Intl.message('Profile', name: 'profile', desc: '', args: []);
   }
+
+  /// `Complete Your Profile`
+  String get completeYourProfile {
+    return Intl.message(
+      'Complete Your Profile',
+      name: 'completeYourProfile',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Basic Information`
+  String get basicInformation {
+    return Intl.message(
+      'Basic Information',
+      name: 'basicInformation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Preferences & Skills`
+  String get PreferencesSkills {
+    return Intl.message(
+      'Preferences & Skills',
+      name: 'PreferencesSkills',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Job Preferences & Skills`
+  String get jobPreferencesSkills {
+    return Intl.message(
+      'Job Preferences & Skills',
+      name: 'jobPreferencesSkills',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `including the fields and skills you have mastered in each area.`
+  String get jobPreferencesSkillsSubtitle {
+    return Intl.message(
+      'including the fields and skills you have mastered in each area.',
+      name: 'jobPreferencesSkillsSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Required Documents`
+  String get requiredDocuments {
+    return Intl.message(
+      'Required Documents',
+      name: 'requiredDocuments',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Upload Documents`
+  String get uploadDocuments {
+    return Intl.message(
+      'Upload Documents',
+      name: 'uploadDocuments',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please upload clear photos to verify your identity`
+  String get requiredDocumentsSubtitle {
+    return Intl.message(
+      'Please upload clear photos to verify your identity',
+      name: 'requiredDocumentsSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `National ID Card`
+  String get nationalIDCard {
+    return Intl.message(
+      'National ID Card',
+      name: 'nationalIDCard',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Upload ID Card`
+  String get uploadID {
+    return Intl.message('Upload ID Card', name: 'uploadID', desc: '', args: []);
+  }
+
+  /// `Criminal Record`
+  String get criminalRecord {
+    return Intl.message(
+      'Criminal Record',
+      name: 'criminalRecord',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Upload File`
+  String get uploadFile {
+    return Intl.message('Upload File', name: 'uploadFile', desc: '', args: []);
+  }
+
+  /// `Supported formats: JPG, PNG, PDF (Max 5MB each)`
+  String get supportedFormats {
+    return Intl.message(
+      'Supported formats: JPG, PNG, PDF (Max 5MB each)',
+      name: 'supportedFormats',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `City`
+  String get city {
+    return Intl.message('City', name: 'city', desc: '', args: []);
+  }
+
+  /// `Select Your Location`
+  String get selectYourLocation {
+    return Intl.message(
+      'Select Your Location',
+      name: 'selectYourLocation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Phone Number`
+  String get phoneNumber {
+    return Intl.message(
+      'Phone Number',
+      name: 'phoneNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Gender`
+  String get gender {
+    return Intl.message('Gender', name: 'gender', desc: '', args: []);
+  }
+
+  /// `Select Your Gender`
+  String get selectYourGender {
+    return Intl.message(
+      'Select Your Gender',
+      name: 'selectYourGender',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Main Skill`
+  String get mainSkill {
+    return Intl.message('Main Skill', name: 'mainSkill', desc: '', args: []);
+  }
+
+  /// `Skill {skillNum}`
+  String skill(Object skillNum) {
+    return Intl.message(
+      'Skill $skillNum',
+      name: 'skill',
+      desc: '',
+      args: [skillNum],
+    );
+  }
+
+  /// `Add another skill`
+  String get addAnotherSkill {
+    return Intl.message(
+      'Add another skill',
+      name: 'addAnotherSkill',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Date of Birth`
+  String get dateOfBirth {
+    return Intl.message(
+      'Date of Birth',
+      name: 'dateOfBirth',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save`
+  String get save {
+    return Intl.message('Save', name: 'save', desc: '', args: []);
+  }
+
+  /// `Skip for now`
+  String get skipForNow {
+    return Intl.message('Skip for now', name: 'skipForNow', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

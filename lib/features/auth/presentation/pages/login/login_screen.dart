@@ -103,7 +103,11 @@ class _LoginViewState extends State<_LoginView> {
     return BlocConsumer<AuthBloc, AuthState>(
       listener: (context, state) {
         if (state is AuthAuthenticated) {
-          context.go(AppRoutes.home);
+          if (state.user.isProfileComplete) {
+            context.go(AppRoutes.home);
+          } else {
+            context.go(AppRoutes.completeProfileDetails);
+          }
         } else if (state is AuthFailure) {
           showFailureBottomSheet(context, state.failure);
         }

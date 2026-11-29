@@ -8,6 +8,11 @@ class UserModel extends UserEntity {
     required super.email,
     required super.role,
     super.avatarUrl,
+    super.phone,
+    super.bio,
+    super.location,
+    super.experience,
+    super.companyName,
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
@@ -23,6 +28,13 @@ class UserModel extends UserEntity {
       email: (userJson['email'] ?? '').toString(),
       role: (userJson['role'] ?? 'job_seeker').toString(),
       avatarUrl: userJson['avatarUrl'] as String?,
+      phone: userJson['phone'] as int?,
+      bio: userJson['bio'] as String?,
+      location: userJson['location'] as String?,
+      experience: userJson['experience'] is int
+          ? userJson['experience'] as int
+          : int.tryParse(userJson['experience']?.toString() ?? ''),
+      companyName: userJson['companyName'] as String?,
     );
   }
 
@@ -34,6 +46,11 @@ class UserModel extends UserEntity {
       'email': email,
       'role': role,
       'avatarUrl': avatarUrl,
+      'phone': phone,
+      'bio': bio,
+      'location': location,
+      'experience': experience,
+      'companyName': companyName,
     };
   }
 
@@ -44,6 +61,11 @@ class UserModel extends UserEntity {
     String? email,
     String? role,
     String? avatarUrl,
+    int? phone,
+    String? bio,
+    String? location,
+    int? experience,
+    String? companyName,
   }) {
     return UserModel(
       id: id ?? this.id,
@@ -52,6 +74,11 @@ class UserModel extends UserEntity {
       email: email ?? this.email,
       role: role ?? this.role,
       avatarUrl: avatarUrl ?? this.avatarUrl,
+      phone: phone ?? this.phone,
+      bio: bio ?? this.bio,
+      location: location ?? this.location,
+      experience: experience ?? this.experience,
+      companyName: companyName ?? this.companyName,
     );
   }
 }

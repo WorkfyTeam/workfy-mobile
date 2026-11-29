@@ -97,5 +97,36 @@
   "saved": "Saved",
   "applications": "Applications",
   "messages": "Messages",
-  "profile": "Profile"
+  "profile": "Profile",
+  "completeYourProfile": "Complete Your Profile",
+  "basicInformation": "Basic Information",
+  "PreferencesSkills": "Preferences & Skills",
+  "jobPreferencesSkills": "Job Preferences & Skills",
+  "jobPreferencesSkillsSubtitle": "including the fields and skills you have mastered in each area.",
+  "requiredDocuments": "Required Documents",
+  "uploadDocuments": "Upload Documents",
+  "requiredDocumentsSubtitle": "Please upload clear photos to verify your identity",
+  "nationalIDCard": "National ID Card",
+  "uploadID": "Upload ID Card",
+  "criminalRecord": "Criminal Record",
+  "uploadFile": "Upload File",
+  "supportedFormats": "Supported formats: JPG, PNG, PDF (Max 5MB each)",
+  "city": "City",
+  "selectYourLocation": "Select Your Location",
+  "phoneNumber": "Phone Number",
+  "gender": "Gender",
+  "selectYourGender": "Select Your Gender",
+  "mainSkill": "Main Skill",
+  "skill": "Skill {skillNum}",
+  "@skillNum": {
+    "placeholders": {
+      "skillNum": {
+        "type": "int"
+      }
+    }
+  },
+  "addAnotherSkill": "Add another skill",
+  "dateOfBirth": "Date of Birth",
+  "save": "Save",
+  "skipForNow": "Skip for now"
 }

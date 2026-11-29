@@ -12,6 +12,7 @@ class SecureStorageService {
   static const String _tokenExpirationKey = 'auth_token_expiration';
   static const String _userRoleKey = 'user_role';
   static const String _firstLaunchKey = 'is_first_launch';
+  static const String _completingProfileKey = 'is_profile_info_completed';
 
   // Save Token
   Future<void> saveToken(String token) async {
@@ -72,6 +73,22 @@ class SecureStorageService {
   Future<void> setFirstLaunchCompleted() async {
     try {
       await _storage.write(key: _firstLaunchKey, value: 'false');
+    } catch (_) {}
+  }
+
+  // --- Manage Profile Info Completion ---
+  Future<bool> isProfileInfoCompleted() async {
+    try {
+      final value = await _storage.read(key: _completingProfileKey);
+      return value != null;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<void> setProfileInfoCompleted() async {
+    try {
+      await _storage.write(key: _completingProfileKey, value: 'true');
     } catch (_) {}
   }
 
