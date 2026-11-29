@@ -39,6 +39,28 @@ class MockJobRepository implements JobRepository {
       matchPercentage: 79,
       tags: ['SEO', 'Google Ads', 'Social Media'],
     ),
+    JobModel(
+      id: 'job_4',
+      title: 'Digital Marketing Specialist 2',
+      companyName: 'Swvl',
+      companyLogo: 'https://via.placeholder.com/150',
+      location: 'Alexandria',
+      jobType: 'Remote',
+      salary: '18,000 EGP / Month',
+      matchPercentage: 79,
+      tags: ['SEO', 'Google Ads', 'Social Media'],
+    ),
+    JobModel(
+      id: 'job_5',
+      title: 'Digital Marketing Specialist 3',
+      companyName: 'Swvl',
+      companyLogo: 'https://via.placeholder.com/150',
+      location: 'Alexandria',
+      jobType: 'Remote',
+      salary: '18,000 EGP / Month',
+      matchPercentage: 79,
+      tags: ['SEO', 'Google Ads', 'Social Media'],
+    ),
   ];
 
   @override

@@ -92,5 +92,10 @@
   "passwordStrength": "Password Strength",
   "passwordRuleMinLength": "8+ characters",
   "passwordRuleNumberOrSymbol": "Contains number or symbol",
-  "passwordRuleUpperAndLower": "Upper & lower case"
+  "passwordRuleUpperAndLower": "Upper & lower case",
+  "home": "Home",
+  "saved": "Saved",
+  "applications": "Applications",
+  "messages": "Messages",
+  "profile": "Profile"
 }

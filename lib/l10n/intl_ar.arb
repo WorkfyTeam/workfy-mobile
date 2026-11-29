@@ -95,5 +95,10 @@
   "passwordStrength": "قوة كلمة المرور",
   "passwordRuleMinLength": "8 أحرف فأكثر",
   "passwordRuleNumberOrSymbol": "يحتوي على رقم أو رمز",
-  "passwordRuleUpperAndLower": "أحرف كبيرة وصغيرة"
+  "passwordRuleUpperAndLower": "أحرف كبيرة وصغيرة",
+  "messages": "الرسائل",
+  "home": "الرئيسية",
+  "applications": "الطلبات",
+  "saved": "المحفوظات",
+  "profile": "الملف الشخصي"
 }

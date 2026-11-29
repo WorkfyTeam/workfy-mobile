@@ -85,6 +85,7 @@ flutter:
     - assets/icon/dot/logo_dot_no_bg.png
     - assets/icon/text/logo_text_no_bg.png
     - assets/icon/dot/logo_dot_white_w_colored_dot_no_bg.png
+    - assets/images/user_profile.png
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
 

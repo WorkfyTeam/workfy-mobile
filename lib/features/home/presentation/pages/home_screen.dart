@@ -2,14 +2,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:workbridge/core/errors/failures.dart';
-import 'package:workbridge/core/localization/locale_cubit.dart';
 import 'package:workbridge/core/routing/app_router.dart';
 import 'package:workbridge/core/theme/theme_extension.dart';
+import 'package:workbridge/core/utils/app_assets.dart';
 import 'package:workbridge/core/widgets/app_text_field.dart';
 import 'package:workbridge/core/widgets/custom_error_widget.dart';
 import 'package:workbridge/core/widgets/shimmer_loading.dart';
 import 'package:workbridge/features/auth/presentation/bloc/auth_bloc.dart';
-import 'package:workbridge/features/auth/presentation/bloc/auth_event.dart';
 import 'package:workbridge/features/auth/presentation/bloc/auth_state.dart';
 import 'package:workbridge/features/jobs/domain/entities/job_entity.dart';
 import 'package:workbridge/features/jobs/presentation/bloc/jobs_bloc.dart';
@@ -54,51 +53,157 @@ class _HomeViewState extends State<_HomeView> {
   @override
   Widget build(BuildContext context) {
     final l10n = S.of(context);
+    final textTheme = Theme.of(context).textTheme;
+    final colors = Theme.of(context).colorScheme;
 
     return BlocListener<AuthBloc, AuthState>(
       listener: (context, state) {
-        if (state is AuthUnauthenticated) {
+        // TODO: Change this after finish work (remove the "!") and make initial route to Splash again
+        if (state is! AuthUnauthenticated) {
           context.go(AppRoutes.login);
         }
       },
       child: Scaffold(
-        appBar: AppBar(
-          title: Text(l10n.appTitle),
-          actions: [
-            IconButton(
-              icon: const Icon(Icons.language_rounded),
-              tooltip: l10n.changeLanguage,
-              onPressed: () => context.read<LocaleCubit>().toggleLanguage(),
-            ),
-            IconButton(
-              icon: const Icon(Icons.logout_rounded),
-              onPressed: () =>
-                  context.read<AuthBloc>().add(const AuthLogoutRequested()),
-            ),
-          ],
+        bottomNavigationBar: Container(
+          height: 80,
+          decoration: BoxDecoration(
+            color: colors.surface,
+            boxShadow: [
+              BoxShadow(
+                color: colors.shadow.withAlpha(20),
+                blurRadius: 10,
+                offset: const Offset(0, -5),
+              ),
+            ],
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  children: [
+                    IconButton(
+                      onPressed: () {},
+                      icon: Icon(Icons.home_rounded, color: colors.primary,),
+                    ),
+                    Text(l10n.home, style: textTheme.bodySmall?.copyWith(color: colors.primary)),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: Column(
+                  children: [
+                    IconButton(
+                      onPressed: () {},
+                      icon: Icon(Icons.bookmark_outline_rounded, color: colors.outline,),
+                    ),
+                    Text(l10n.saved, style: textTheme.bodySmall?.copyWith(color: colors.outline)),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: Column(
+                  children: [
+                    IconButton(
+                      onPressed: () {},
+                      icon: Icon(Icons.feed_outlined, color: colors.outline,),
+                    ),
+                    Text(l10n.applications, style: textTheme.bodySmall?.copyWith(color: colors.outline)),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: Column(
+                  children: [
+                    IconButton(
+                      onPressed: () {},
+                      icon: Icon(Icons.message_outlined, color: colors.outline,),
+                    ),
+                    Text(l10n.messages, style: textTheme.bodySmall?.copyWith(color: colors.outline)),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: Column(
+                  children: [
+                    IconButton(
+                      onPressed: () {},
+                      icon: Icon(Icons.person_outline_rounded, color: colors.outline,),
+                    ),
+                    Text(l10n.profile, style: textTheme.bodySmall?.copyWith(color: colors.outline)),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+              padding: const EdgeInsets.fromLTRB(16, 40, 16, 8),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    l10n.welcomeUser('Youssef'),
-                    style: Theme.of(context).textTheme.headlineSmall,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        l10n.appName,
+                        style: textTheme.headlineMedium?.copyWith(
+                          color: colors.onPrimaryContainer,
+                        ),
+                      ),
+                      Row(
+                        children: [
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(100),
+                            child: Image.asset(
+                              AppAssets.defaultUserProfile,
+                              height: 50,
+                              width: 50,
+                            ),
+                          ),
+                          IconButton(
+                            onPressed: () {},
+                            icon: Icon(Icons.notifications_none_rounded),
+                          ),
+                        ],
+                      ),
+                    ],
                   ),
                   const SizedBox(height: 12),
-                  AppTextField.search(
-                    hint: l10n.searchJobs,
-                    controller: _searchController,
-                    onChanged: (value) {
-                      context.read<JobsBloc>().add(JobsFetched(search: value));
-                    },
-                    onFieldSubmitted: (value) {
-                      context.read<JobsBloc>().add(JobsFetched(search: value));
-                    },
+                  Row(
+                    children: [
+                      Expanded(
+                        child: AppTextField.search(
+                          hint: l10n.searchJobs,
+                          controller: _searchController,
+                          onChanged: (value) {
+                            context.read<JobsBloc>().add(
+                              JobsFetched(search: value),
+                            );
+                          },
+                          onFieldSubmitted: (value) {
+                            context.read<JobsBloc>().add(
+                              JobsFetched(search: value),
+                            );
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      IconButton(
+                        onPressed: () {},
+                        icon: Icon(Icons.filter_list_alt),
+                        style: IconButton.styleFrom(
+                          backgroundColor: colors.surfaceContainer,
+                          iconSize: 26,
+                          padding: EdgeInsets.all(14),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.all(Radius.circular(10)),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -136,10 +241,7 @@ class _HomeViewState extends State<_HomeView> {
                   if (state is JobsLoaded) {
                     if (state.jobs.isEmpty) {
                       return Center(
-                        child: Text(
-                          l10n.jobs,
-                          style: Theme.of(context).textTheme.bodyMedium,
-                        ),
+                        child: Text(l10n.jobs, style: textTheme.bodyMedium),
                       );
                     }
 

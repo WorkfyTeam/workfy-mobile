@@ -4,7 +4,7 @@
 // function name.
 
 // Ignore issues from commonly used lints in this file.
-// ignore_for_file: strict_top_level_inference,unnecessary_brace_in_string_interps, unnecessary_new
+// ignore_for_file:unnecessary_brace_in_string_interps, unnecessary_new
 // ignore_for_file:prefer_single_quotes,comment_references, directives_ordering
 // ignore_for_file:annotate_overrides,prefer_generic_function_type_aliases
 // ignore_for_file:unused_import, file_names, avoid_escaping_inner_quotes
@@ -28,6 +28,7 @@ class MessageLookup extends MessageLookupByLibrary {
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "appName": MessageLookupByLibrary.simpleMessage("WorkBridge"),
     "appTitle": MessageLookupByLibrary.simpleMessage("WorkBridge Platform"),
+    "applications": MessageLookupByLibrary.simpleMessage("Applications"),
     "changeLanguage": MessageLookupByLibrary.simpleMessage("Change language"),
     "choosePath": MessageLookupByLibrary.simpleMessage("Choose your path"),
     "confirmPasswordField": MessageLookupByLibrary.simpleMessage(
@@ -76,6 +77,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "If you are a Business owner or a Contractor",
     ),
     "hirePathTitle": MessageLookupByLibrary.simpleMessage("I Want to Hire"),
+    "home": MessageLookupByLibrary.simpleMessage("Home"),
     "jobs": MessageLookupByLibrary.simpleMessage("Jobs"),
     "lastName": MessageLookupByLibrary.simpleMessage("Last name"),
     "login": MessageLookupByLibrary.simpleMessage("Log in"),
@@ -88,6 +90,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "makeSureInternetConnection": MessageLookupByLibrary.simpleMessage(
       "Check your internet connection and try again",
     ),
+    "messages": MessageLookupByLibrary.simpleMessage("Messages"),
     "networkError": MessageLookupByLibrary.simpleMessage(
       "Please check your internet connection",
     ),
@@ -118,11 +121,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "01● ●●● ●●●● or email",
     ),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("Privacy Policy"),
+    "profile": MessageLookupByLibrary.simpleMessage("Profile"),
     "reEnterPassword": MessageLookupByLibrary.simpleMessage(
       "Re-enter your password",
     ),
     "rememberCheckbox": MessageLookupByLibrary.simpleMessage("Remember me"),
     "retry": MessageLookupByLibrary.simpleMessage("Retry"),
+    "saved": MessageLookupByLibrary.simpleMessage("Saved"),
     "searchJobs": MessageLookupByLibrary.simpleMessage(
       "Search jobs, skills, or companies...",
     ),

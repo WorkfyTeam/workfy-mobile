@@ -4,7 +4,7 @@
 // function name.
 
 // Ignore issues from commonly used lints in this file.
-// ignore_for_file: strict_top_level_inference,unnecessary_brace_in_string_interps, unnecessary_new
+// ignore_for_file:unnecessary_brace_in_string_interps, unnecessary_new
 // ignore_for_file:prefer_single_quotes,comment_references, directives_ordering
 // ignore_for_file:annotate_overrides,prefer_generic_function_type_aliases
 // ignore_for_file:unused_import, file_names, avoid_escaping_inner_quotes
@@ -28,6 +28,7 @@ class MessageLookup extends MessageLookupByLibrary {
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "appName": MessageLookupByLibrary.simpleMessage("WorkBridge"),
     "appTitle": MessageLookupByLibrary.simpleMessage("منصة WorkBridge"),
+    "applications": MessageLookupByLibrary.simpleMessage("الطلبات"),
     "changeLanguage": MessageLookupByLibrary.simpleMessage("تغيير اللغة"),
     "choosePath": MessageLookupByLibrary.simpleMessage("اختر مسارك"),
     "confirmPasswordField": MessageLookupByLibrary.simpleMessage(
@@ -78,6 +79,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "إذا كنت صاحب عمل أو مقاولًا",
     ),
     "hirePathTitle": MessageLookupByLibrary.simpleMessage("أريد التوظيف"),
+    "home": MessageLookupByLibrary.simpleMessage("الرئيسية"),
     "jobs": MessageLookupByLibrary.simpleMessage("الوظائف"),
     "lastName": MessageLookupByLibrary.simpleMessage("اسم العائلة"),
     "login": MessageLookupByLibrary.simpleMessage("الدخول"),
@@ -90,6 +92,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "makeSureInternetConnection": MessageLookupByLibrary.simpleMessage(
       "تحقق من اتصالك بالإنترنت وحاول مرة أخرى",
     ),
+    "messages": MessageLookupByLibrary.simpleMessage("الرسائل"),
     "networkError": MessageLookupByLibrary.simpleMessage(
       "يرجى التحقق من الاتصال بالإنترنت",
     ),
@@ -118,11 +121,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "01● ●●● ●●●● أو البريد الإلكتروني",
     ),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("سياسة الخصوصية"),
+    "profile": MessageLookupByLibrary.simpleMessage("الملف الشخصي"),
     "reEnterPassword": MessageLookupByLibrary.simpleMessage(
       "أعد إدخال كلمة المرور",
     ),
     "rememberCheckbox": MessageLookupByLibrary.simpleMessage("تذكرني"),
     "retry": MessageLookupByLibrary.simpleMessage("إعادة المحاولة"),
+    "saved": MessageLookupByLibrary.simpleMessage("المحفوظات"),
     "searchJobs": MessageLookupByLibrary.simpleMessage(
       "ابحث عن وظيفة، مهارة، أو شركة...",
     ),

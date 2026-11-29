@@ -16,7 +16,7 @@ abstract class AppRoutes {
 
 class AppRouter {
   static final GoRouter router = GoRouter(
-    initialLocation: AppRoutes.splash,
+    initialLocation: AppRoutes.home,
     debugLogDiagnostics: true,
     errorBuilder: (context, state) => Scaffold(
       body: SafeArea(
