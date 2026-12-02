@@ -1,5 +1,5 @@
 name: workbridge
-description: "WorkBridge is a mobile application connecting job seekers, employers, and service requesters. Users can discover opportunities, apply or send proposals, manage contracts, and communicate through real-time messaging."
+description: "WorkBridge is a mobile application connecting job seekers, business owners, and service requesters. Users can discover opportunities, apply or send proposals, manage contracts, and communicate through real-time messaging."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -52,6 +52,7 @@ dependencies:
   material_ui: ^1.11.1
   cupertino_ui: ^1.1.7
   http: ^1.6.0
+  permission_handler: ^13.0.2
 dev_dependencies:
   flutter_test:
     sdk: flutter

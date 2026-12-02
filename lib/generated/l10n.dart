@@ -240,11 +240,11 @@ class S {
     );
   }
 
-  /// `Enter a valid phone number or email`
-  String get errorPhoneOrEmailField {
+  /// `Enter a valid email`
+  String get errorEmailField {
     return Intl.message(
-      'Enter a valid phone number or email',
-      name: 'errorPhoneOrEmailField',
+      'Enter a valid email',
+      name: 'errorEmailField',
       desc: '',
       args: [],
     );
@@ -983,6 +983,26 @@ class S {
   /// `Skip for now`
   String get skipForNow {
     return Intl.message('Skip for now', name: 'skipForNow', desc: '', args: []);
+  }
+
+  /// `Network connection error`
+  String get networkConnectionError {
+    return Intl.message(
+      'Network connection error',
+      name: 'networkConnectionError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Something went wrong`
+  String get somethingWentWrong {
+    return Intl.message(
+      'Something went wrong',
+      name: 'somethingWentWrong',
+      desc: '',
+      args: [],
+    );
   }
 }
 

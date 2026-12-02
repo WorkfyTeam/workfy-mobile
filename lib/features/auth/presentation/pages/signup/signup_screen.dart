@@ -7,7 +7,7 @@ import 'package:workbridge/core/widgets/failure_bottom_sheet.dart';
 import 'package:workbridge/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:workbridge/features/auth/presentation/bloc/auth_event.dart';
 import 'package:workbridge/features/auth/presentation/bloc/auth_state.dart';
-import 'package:workbridge/features/auth/presentation/pages/signup/steps/choose_path.dart';
+import 'package:workbridge/features/auth/presentation/pages/signup/steps/choose_path_step.dart';
 import 'package:workbridge/features/auth/presentation/pages/signup/steps/email_password_step.dart';
 import 'package:workbridge/features/auth/presentation/pages/signup/steps/name_step.dart';
 import 'package:workbridge/features/auth/presentation/pages/signup/widgets/signup_step_counter.dart';
@@ -106,7 +106,7 @@ class _SignupViewState extends State<_SignupView> {
       case UserPath.work:
         return 'job_seeker';
       case UserPath.hire:
-        return 'employer';
+        return 'business_owner';
     }
   }
 
@@ -118,11 +118,10 @@ class _SignupViewState extends State<_SignupView> {
     return BlocConsumer<AuthBloc, AuthState>(
       listener: (context, state) {
         if (state is AuthAuthenticated) {
-          context.go(AppRoutes.completeProfileDetails, extra: _selectedPath ?? UserPath.work);
+          context.go(AppRoutes.completeProfileDetails, extra: _getRoleString(_selectedPath ?? UserPath.work));
         } else if (state is AuthFailure) {
           showFailureBottomSheet(context, state.failure);
         }
-        context.go(AppRoutes.completeProfileDetails, extra: _selectedPath ?? UserPath.work);
       },
       builder: (context, state) {
         final isLoading = state is AuthLoading;

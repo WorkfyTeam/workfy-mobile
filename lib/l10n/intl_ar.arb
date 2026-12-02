@@ -124,5 +124,8 @@
   "completeYourProfile": "أكمل ملفك الشخصي",
   "PreferencesSkills": "التفضيلات والمهارات",
   "uploadDocuments": "رفع المستندات",
-  "skipForNow": "تخطي الآن"
+  "skipForNow": "تخطي الآن",
+  "errorEmailField": "أدخل بريدًا إلكترونيًا صالحًا",
+  "somethingWentWrong": "حدث خطأ ما",
+  "networkConnectionError": "خطأ في الاتصال بالشبكة"
 }

@@ -118,33 +118,40 @@ class _SplashScreenState extends State<SplashScreen> {
 
     return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 50, horizontal: 32.0),
-          child: Column(
-            children: [
-              const Spacer(flex: 2),
-              Image.asset(
-                AppAssets.appIconDotNoBG,
-                height: 172,
-                width: 172,
-                fit: BoxFit.contain,
-                semanticLabel: l10n.appName,
-              ),
-              const Spacer(flex: 2),
-              SizedBox(
-                height: 48,
-                child: AnimatedOpacity(
-                  opacity: _showProgress ? 1.0 : 0.0,
-                  duration: const Duration(milliseconds: 250),
-                  child: _showProgress
-                      ? LoadingWidget(
-                          loadingState: _progress,
-                          loadingLabel: _getLoadingLabel(l10n),
-                        )
-                      : const SizedBox.shrink(),
+        child: SizedBox(
+          width: double.infinity,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 50, horizontal: 32.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                const Spacer(flex: 2),
+                Center(
+                  child: Image.asset(
+                    AppAssets.appIconDotNoBG,
+                    height: 172,
+                    width: 172,
+                    fit: BoxFit.contain,
+                    alignment: Alignment.center,
+                    semanticLabel: l10n.appName,
+                  ),
                 ),
-              ),
-            ],
+                const Spacer(flex: 2),
+                SizedBox(
+                  height: 48,
+                  child: AnimatedOpacity(
+                    opacity: _showProgress ? 1.0 : 0.0,
+                    duration: const Duration(milliseconds: 250),
+                    child: _showProgress
+                        ? LoadingWidget(
+                            loadingState: _progress,
+                            loadingLabel: _getLoadingLabel(l10n),
+                          )
+                        : const SizedBox.shrink(),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

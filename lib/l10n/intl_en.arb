@@ -20,7 +20,7 @@
   "confirmPasswordField": "Confirm password",
   "createSecurePassword": "Create a secure password",
   "reEnterPassword": "Re-enter your password",
-  "errorPhoneOrEmailField": "Enter a valid phone number or email",
+  "errorEmailField": "Enter a valid email",
   "errorConfirmPasswordField": "Password must be 8 length",
   "errorFieldIsEmpty": "This field can't be empty",
   "rememberCheckbox": "Remember me",
@@ -128,5 +128,7 @@
   "addAnotherSkill": "Add another skill",
   "dateOfBirth": "Date of Birth",
   "save": "Save",
-  "skipForNow": "Skip for now"
+  "skipForNow": "Skip for now",
+  "networkConnectionError": "Network connection error",
+  "somethingWentWrong": "Something went wrong"
 }

@@ -102,7 +102,7 @@ class SecureStorageService {
     }
   }
 
-  // Save User Role (job_seeker, employer, service_requester)
+  // Save User Role (job_seeker, business owner)
   Future<void> saveUserRole(String role) async {
     await _storage.write(key: _userRoleKey, value: role);
   }

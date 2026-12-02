@@ -124,7 +124,7 @@ void main() {
         'email': 'sara@example.com',
         'firstname': 'Sara',
         'lastname': 'Ali',
-        'role': 'employer',
+        'role': 'business_owner',
       });
       expect(legacyUser.firstName, 'Sara');
       expect(legacyUser.lastName, 'Ali');
@@ -143,7 +143,7 @@ void main() {
             'id': 'u1',
             'email': 'john@example.com',
             'firstName': 'John',
-            'role': 'employer',
+            'role': 'business_owner',
             'accessToken': 'real_jwt_token',
             'refreshToken': 'refresh_tok',
             'expiresIn': 3600,
@@ -157,10 +157,10 @@ void main() {
         rememberMe: true,
       );
 
-      expect(user.role, 'employer');
+      expect(user.role, 'business_owner');
       expect(await storage.getToken(), 'real_jwt_token');
       expect(await storage.getRefreshToken(), 'refresh_tok');
-      expect(await storage.getUserRole(), 'employer');
+      expect(await storage.getUserRole(), 'business_owner');
       expect(await storage.getTokenExpiration(), isNotNull);
     },
   );

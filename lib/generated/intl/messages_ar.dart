@@ -75,13 +75,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "errorCouldNotConnect": MessageLookupByLibrary.simpleMessage(
       "خطأ: تعذّر الاتصال",
     ),
+    "errorEmailField": MessageLookupByLibrary.simpleMessage(
+      "أدخل بريدًا إلكترونيًا صالحًا",
+    ),
     "errorFieldIsEmpty": MessageLookupByLibrary.simpleMessage(
       "لا يمكن ترك هذا الحقل فارغًا",
     ),
     "errorNameField": MessageLookupByLibrary.simpleMessage("الاسم غير صالح"),
-    "errorPhoneOrEmailField": MessageLookupByLibrary.simpleMessage(
-      "أدخل رقم هاتف أو بريدًا إلكترونيًا صالحًا",
-    ),
     "firstName": MessageLookupByLibrary.simpleMessage("الاسم الأول"),
     "forgotPassword": MessageLookupByLibrary.simpleMessage("نسيت كلمة المرور؟"),
     "gender": MessageLookupByLibrary.simpleMessage("الجنس"),
@@ -118,6 +118,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "messages": MessageLookupByLibrary.simpleMessage("الرسائل"),
     "nationalIDCard": MessageLookupByLibrary.simpleMessage(
       "بطاقة الرقم القومي",
+    ),
+    "networkConnectionError": MessageLookupByLibrary.simpleMessage(
+      "خطأ في الاتصال بالشبكة",
     ),
     "networkError": MessageLookupByLibrary.simpleMessage(
       "يرجى التحقق من الاتصال بالإنترنت",
@@ -196,6 +199,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "skill": m0,
     "skipForNow": MessageLookupByLibrary.simpleMessage("تخطي الآن"),
+    "somethingWentWrong": MessageLookupByLibrary.simpleMessage("حدث خطأ ما"),
     "splashLoadingState1": MessageLookupByLibrary.simpleMessage(
       "بدء WorkBridge",
     ),

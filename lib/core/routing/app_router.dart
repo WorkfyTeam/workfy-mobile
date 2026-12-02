@@ -3,9 +3,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:workbridge/core/widgets/custom_error_widget.dart';
 import 'package:workbridge/features/auth/presentation/pages/login/login_screen.dart';
 import 'package:workbridge/features/auth/presentation/pages/signup/signup_screen.dart';
-import 'package:workbridge/features/auth/presentation/pages/signup/steps/choose_path.dart';
+import 'package:workbridge/features/auth/presentation/pages/signup/steps/choose_path_step.dart';
 import 'package:workbridge/features/complete_profile_details/presentation/complete_profile_details.dart';
 import 'package:workbridge/features/home/presentation/pages/home_screen.dart';
+import 'package:workbridge/features/jobs/domain/entities/job_entity.dart';
+import 'package:workbridge/features/jobs/presentation/pages/apply_to_job_screen.dart';
+import 'package:workbridge/features/jobs/presentation/pages/post_job_screen.dart';
 import 'package:workbridge/features/splash/presentation/pages/splash_screen.dart';
 import 'package:workbridge/generated/l10n.dart';
 
@@ -15,6 +18,8 @@ abstract class AppRoutes {
   static const String signup = '/signup';
   static const String home = '/home';
   static const String completeProfileDetails = '/complete-profile-details';
+  static const String postJob = '/post-job';
+  static const String applyToJob = '/jobs/apply';
 }
 
 class AppRouter {
@@ -57,15 +62,39 @@ class AppRouter {
         path: AppRoutes.completeProfileDetails,
         name: 'completeProfileDetails',
         pageBuilder: (context, state) {
-          final role = state.extra as UserPath;
+          final extra = state.extra;
+          UserPath role = UserPath.work;
+
+          if (extra is UserPath) {
+            role = extra;
+          } else if (extra is String) {
+            if (extra == 'business_owner') {
+              role = UserPath.hire;
+            } else {
+              role = UserPath.work;
+            }
+          }
+
           return CustomTransitionPage(
-          key: state.pageKey,
-          child: CompleteProfileDetails(role: role),
-          transitionDuration: const Duration(milliseconds: 300),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            return FadeTransition(opacity: animation, child: child);
-          },
-        );}
+            key: state.pageKey,
+            child: CompleteProfileDetails(role: role),
+            transitionDuration: const Duration(milliseconds: 300),
+            transitionsBuilder: (context, animation, secondaryAnimation, child) {
+              return FadeTransition(opacity: animation, child: child);
+            },
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.postJob,
+        name: 'postJob',
+        builder: (context, state) => const PostJobScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.applyToJob,
+        name: 'applyToJob',
+        builder: (context, state) =>
+            ApplyToJobScreen(job: state.extra! as JobEntity),
       ),
     ],
   );

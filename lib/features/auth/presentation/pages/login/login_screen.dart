@@ -9,6 +9,7 @@ import 'package:workbridge/core/widgets/failure_bottom_sheet.dart';
 import 'package:workbridge/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:workbridge/features/auth/presentation/bloc/auth_event.dart';
 import 'package:workbridge/features/auth/presentation/bloc/auth_state.dart';
+import 'package:workbridge/features/auth/presentation/pages/signup/steps/choose_path_step.dart';
 import 'package:workbridge/generated/l10n.dart';
 import 'package:workbridge/injection_container.dart';
 
@@ -33,20 +34,20 @@ class _LoginView extends StatefulWidget {
 
 class _LoginViewState extends State<_LoginView> {
   final _formKey = GlobalKey<FormState>();
-  late final TextEditingController _phoneOrEmailController;
+  late final TextEditingController _emailController;
   late final TextEditingController _passwordController;
   bool _rememberValue = false;
 
   @override
   void initState() {
     super.initState();
-    _phoneOrEmailController = TextEditingController();
+    _emailController = TextEditingController();
     _passwordController = TextEditingController();
   }
 
   @override
   void dispose() {
-    _phoneOrEmailController.dispose();
+    _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
@@ -58,7 +59,7 @@ class _LoginViewState extends State<_LoginView> {
       return;
     }
 
-    final email = _phoneOrEmailController.text.trim();
+    final email = _emailController.text.trim();
     final password = _passwordController.text.trim();
 
     context.read<AuthBloc>().add(
@@ -70,16 +71,15 @@ class _LoginViewState extends State<_LoginView> {
     );
   }
 
-  String? _validatePhoneOrEmail(String? value, S l10n) {
+  String? _validateEmail(String? value, S l10n) {
     if (value == null || value.trim().isEmpty) {
       return l10n.errorFieldIsEmpty;
     }
     final trimmed = value.trim();
     final emailRegex = RegExp(r'^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$');
-    final phoneRegex = RegExp(r'^(01[0125]\d{8}|\+?201[0125]\d{8})$');
 
-    if (!emailRegex.hasMatch(trimmed) && !phoneRegex.hasMatch(trimmed)) {
-      return l10n.errorPhoneOrEmailField;
+    if (!emailRegex.hasMatch(trimmed)) {
+      return l10n.errorEmailField;
     }
     return null;
   }
@@ -106,7 +106,10 @@ class _LoginViewState extends State<_LoginView> {
           if (state.user.isProfileComplete) {
             context.go(AppRoutes.home);
           } else {
-            context.go(AppRoutes.completeProfileDetails);
+            final userPath = (state.user.role == 'business_owner')
+                ? UserPath.hire
+                : UserPath.work;
+            context.go(AppRoutes.completeProfileDetails, extra: userPath);
           }
         } else if (state is AuthFailure) {
           showFailureBottomSheet(context, state.failure);
@@ -141,14 +144,14 @@ class _LoginViewState extends State<_LoginView> {
                     // Form Fields
                     const SizedBox(height: 60),
                     AppTextField(
-                      controller: _phoneOrEmailController,
+                      controller: _emailController,
                       label: l10n.email,
                       hint: l10n.yourEmail,
                       isRequired: true,
                       enabled: !isLoading,
                       keyboardType: TextInputType.emailAddress,
                       textInputAction: TextInputAction.next,
-                      validator: (value) => _validatePhoneOrEmail(value, l10n),
+                      validator: (value) => _validateEmail(value, l10n),
                       prefixIcon: Icon(
                         Icons.mail_outline_rounded,
                         color: colors.outline,

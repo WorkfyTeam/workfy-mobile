@@ -35,7 +35,7 @@ class _EmailPasswordStepState extends State<EmailPasswordStep> {
     final phoneRegex = RegExp(r'^(01[0125]\d{8}|\+?201[0125]\d{8})$');
 
     if (!emailRegex.hasMatch(trimmed) && !phoneRegex.hasMatch(trimmed)) {
-      return l10n.errorPhoneOrEmailField;
+      return l10n.errorEmailField;
     }
     return null;
   }

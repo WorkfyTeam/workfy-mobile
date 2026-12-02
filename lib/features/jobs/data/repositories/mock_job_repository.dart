@@ -5,7 +5,7 @@ import 'package:workbridge/features/jobs/domain/entities/job_entity.dart';
 import 'package:workbridge/features/jobs/domain/repositories/job_repository.dart';
 
 class MockJobRepository implements JobRepository {
-  final List<JobModel> _mockJobs = const [
+  final List<JobModel> _mockJobs = [
     JobModel(
       id: 'job_1',
       title: 'Senior UI/UX Designer',
@@ -87,8 +87,27 @@ class MockJobRepository implements JobRepository {
     try {
       final job = _mockJobs.firstWhere((element) => element.id == id);
       return Right(job);
-    } catch (_) {
+    } on StateError {
       return const Left(ServerFailure('Job not found', statusCode: 404));
     }
+  }
+
+  @override
+  void addJob(JobEntity job) {
+    _mockJobs.insert(
+      0,
+      JobModel(
+        id: job.id,
+        title: job.title,
+        companyName: job.companyName,
+        companyLogo: job.companyLogo,
+        location: job.location,
+        jobType: job.jobType,
+        salary: job.salary,
+        matchPercentage: job.matchPercentage,
+        tags: List.unmodifiable(job.tags),
+        description: job.description,
+      ),
+    );
   }
 }

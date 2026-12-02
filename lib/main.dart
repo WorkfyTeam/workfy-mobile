@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
 import 'package:flutter/services.dart';
@@ -16,6 +15,12 @@ import 'package:workbridge/injection_container.dart' as di;
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Ensure system status bar overlays remain visible
+  SystemChrome.setEnabledSystemUIMode(
+    SystemUiMode.manual,
+    overlays: SystemUiOverlay.values,
+  );
 
   await Hive.initFlutter();
   await di.init();
@@ -62,31 +67,32 @@ class _WorkBridgeMaterialApp extends StatelessWidget {
         S.delegate,
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
       ],
 
       builder: (context, child) {
         final brightness = themeMode == ThemeMode.system
             ? MediaQuery.platformBrightnessOf(context)
             : themeMode == ThemeMode.dark
-            ? Brightness.dark
-            : Brightness.light;
+                ? Brightness.dark
+                : Brightness.light;
 
         final isDark = brightness == Brightness.dark;
 
         return AnnotatedRegion<SystemUiOverlayStyle>(
           value: SystemUiOverlayStyle(
-            statusBarColor: Colors.transparent,
+            statusBarColor: isDark ? AppColors.darkBackground : AppColors.lightSurfaceHighest,
             statusBarIconBrightness: isDark
                 ? Brightness.light
                 : Brightness.dark,
             statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
+            systemStatusBarContrastEnforced: true,
             systemNavigationBarColor: isDark
                 ? AppColors.darkBackground
                 : AppColors.lightBackground,
             systemNavigationBarIconBrightness: isDark
                 ? Brightness.light
                 : Brightness.dark,
+            systemNavigationBarContrastEnforced: false,
           ),
           child: child ?? const SizedBox.shrink(),
         );

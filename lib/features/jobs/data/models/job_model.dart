@@ -11,6 +11,7 @@ class JobModel extends JobEntity {
     required super.salary,
     required super.matchPercentage,
     required super.tags,
+    super.description,
   });
 
   factory JobModel.fromJson(Map<String, dynamic> json) {
@@ -28,6 +29,7 @@ class JobModel extends JobEntity {
       salary: salaryText,
       matchPercentage: (json['matchPercentage'] as num?)?.toInt() ?? 0,
       tags: List<String>.from(json['tags'] ?? const []),
+      description: (json['description'] ?? '').toString(),
     );
   }
 
@@ -42,6 +44,7 @@ class JobModel extends JobEntity {
       'salary': salary,
       'matchPercentage': matchPercentage,
       'tags': tags,
+      'description': description,
     };
   }
 

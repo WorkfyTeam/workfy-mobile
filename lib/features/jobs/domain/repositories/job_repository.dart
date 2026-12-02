@@ -6,4 +6,6 @@ abstract class JobRepository {
   Future<Either<Failure, List<JobEntity>>> getJobs({String? search});
 
   Future<Either<Failure, JobEntity>> getJobById(String id);
+
+  void addJob(JobEntity job);
 }

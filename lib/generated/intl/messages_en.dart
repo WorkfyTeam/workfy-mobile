@@ -75,13 +75,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "errorCouldNotConnect": MessageLookupByLibrary.simpleMessage(
       "Error: Couldn\'t connect",
     ),
+    "errorEmailField": MessageLookupByLibrary.simpleMessage(
+      "Enter a valid email",
+    ),
     "errorFieldIsEmpty": MessageLookupByLibrary.simpleMessage(
       "This field can\'t be empty",
     ),
     "errorNameField": MessageLookupByLibrary.simpleMessage("Name is invalid"),
-    "errorPhoneOrEmailField": MessageLookupByLibrary.simpleMessage(
-      "Enter a valid phone number or email",
-    ),
     "firstName": MessageLookupByLibrary.simpleMessage("First name"),
     "forgotPassword": MessageLookupByLibrary.simpleMessage("Forgot password?"),
     "gender": MessageLookupByLibrary.simpleMessage("Gender"),
@@ -117,6 +117,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "messages": MessageLookupByLibrary.simpleMessage("Messages"),
     "nationalIDCard": MessageLookupByLibrary.simpleMessage("National ID Card"),
+    "networkConnectionError": MessageLookupByLibrary.simpleMessage(
+      "Network connection error",
+    ),
     "networkError": MessageLookupByLibrary.simpleMessage(
       "Please check your internet connection",
     ),
@@ -202,6 +205,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "skill": m0,
     "skipForNow": MessageLookupByLibrary.simpleMessage("Skip for now"),
+    "somethingWentWrong": MessageLookupByLibrary.simpleMessage(
+      "Something went wrong",
+    ),
     "splashLoadingState1": MessageLookupByLibrary.simpleMessage(
       "Starting WorkBridge",
     ),

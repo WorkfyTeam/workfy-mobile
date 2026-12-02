@@ -1,4 +1,6 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:workbridge/core/routing/app_router.dart';
 import 'package:workbridge/core/widgets/app_button.dart';
 import 'package:workbridge/core/widgets/app_text_field.dart';
 import 'package:workbridge/generated/l10n.dart';
@@ -56,6 +58,11 @@ class _ProfileDetailsStepState extends State<ProfileDetailsStep> {
     _genderController.dispose();
     _dobController.dispose();
     super.dispose();
+  }
+
+  void _handleFinish() {
+    FocusScope.of(context).unfocus();
+    context.go(AppRoutes.home);
   }
 
   void _showCityPicker(BuildContext context) {
@@ -328,7 +335,7 @@ class _ProfileDetailsStepState extends State<ProfileDetailsStep> {
             size: 20,
           ),
         ),
-        const SizedBox(height: 200),
+        const SizedBox(height: 170),
 
         // Continue Button
         AppButton.primary(
@@ -336,6 +343,13 @@ class _ProfileDetailsStepState extends State<ProfileDetailsStep> {
           onPressed: widget.onNext ?? () {},
           borderRadius: BorderRadius.circular(28),
           height: 52,
+        ),
+        const SizedBox(height: 10),
+        Center(
+          child: TextButton(
+            onPressed: _handleFinish,
+            child: Text('${l10n.skipForNow}?', style: textTheme.labelLarge?.copyWith(color: colors.outline)),
+          ),
         ),
       ],
     );

@@ -47,6 +47,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     );
 
     final data = response.data as Map<String, dynamic>;
+    await _secureStorageService.saveUserRole(role);
     await _persistSession(data, fallbackRole: role);
 
     final model = UserModel.fromJson(data);

@@ -18,6 +18,9 @@ class _StubJobRepository implements JobRepository {
   Future<Either<Failure, JobEntity>> getJobById(String id) {
     throw UnimplementedError();
   }
+
+  @override
+  void addJob(JobEntity job) {}
 }
 
 void main() {

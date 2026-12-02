@@ -10,6 +10,7 @@ class JobEntity extends Equatable {
   final String salary;
   final int matchPercentage;
   final List<String> tags;
+  final String description;
 
   const JobEntity({
     required this.id,
@@ -21,6 +22,7 @@ class JobEntity extends Equatable {
     required this.salary,
     required this.matchPercentage,
     required this.tags,
+    this.description = '',
   });
 
   @override
@@ -34,5 +36,6 @@ class JobEntity extends Equatable {
     salary,
     matchPercentage,
     tags,
+    description,
   ];
 }
