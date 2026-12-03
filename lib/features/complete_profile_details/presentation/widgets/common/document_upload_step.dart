@@ -1,18 +1,20 @@
 import 'dart:ui';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:workbridge/core/enums/enums.dart';
+import 'package:workbridge/core/errors/failures.dart';
 import 'package:workbridge/core/theme/app_colors.dart';
 import 'package:workbridge/core/widgets/app_button.dart';
+import 'package:workbridge/features/complete_profile_details/presentation/bloc/complete_profile_bloc.dart';
+import 'package:workbridge/features/complete_profile_details/presentation/bloc/complete_profile_event.dart';
+import 'package:workbridge/features/complete_profile_details/presentation/bloc/complete_profile_state.dart';
 import 'package:workbridge/generated/l10n.dart';
 
-/// Screen widget for uploading profile avatar and required documents.
 typedef DocumentUpload = DocumentUploadScreen;
 
 class DocumentUploadScreen extends StatefulWidget {
   final VoidCallback? onBack;
   final VoidCallback? onSave;
-  final VoidCallback? onUploadNationalId;
-  final VoidCallback? onUploadCriminalRecord;
-  final VoidCallback? onUploadProfileImage;
   final String? nationalIdFileName;
   final String? criminalRecordFileName;
 
@@ -20,9 +22,6 @@ class DocumentUploadScreen extends StatefulWidget {
     super.key,
     this.onBack,
     this.onSave,
-    this.onUploadNationalId,
-    this.onUploadCriminalRecord,
-    this.onUploadProfileImage,
     this.nationalIdFileName,
     this.criminalRecordFileName,
   });
@@ -32,34 +31,19 @@ class DocumentUploadScreen extends StatefulWidget {
 }
 
 class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
-  String? _nationalIdFile;
+  String? _nationalIdFrontFile;
+  String? _nationalIdBackFile;
   String? _criminalRecordFile;
 
-  @override
-  void initState() {
-    super.initState();
-    _nationalIdFile = widget.nationalIdFileName;
-    _criminalRecordFile = widget.criminalRecordFileName;
-  }
-
-  void _handleNationalIdUpload() {
-    if (widget.onUploadNationalId != null) {
-      widget.onUploadNationalId!();
-    } else {
-      setState(() {
-        _nationalIdFile = 'national_id.jpg';
-      });
-    }
-  }
-
-  void _handleCriminalRecordUpload() {
-    if (widget.onUploadCriminalRecord != null) {
-      widget.onUploadCriminalRecord!();
-    } else {
-      setState(() {
-        _criminalRecordFile = 'criminal_record.pdf';
-      });
-    }
+  void _handleUpload(DocumentType type) {
+    // Demo path for verification document upload
+    final samplePath = '/mock_path/${type.value}.jpg';
+    context.read<CompleteProfileBloc>().add(
+          UploadDocumentRequested(
+            documentType: type,
+            filePath: samplePath,
+          ),
+        );
   }
 
   @override
@@ -72,171 +56,148 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
     final secondaryTextColor = isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
     final mutedTextColor = isDark ? AppColors.darkTextMuted : AppColors.lightTextMuted;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        // --- 1. Profile Avatar Header ---
-        Center(
-          child: Stack(
-            children: [
-              // Avatar Circle
-              Container(
-                width: 124,
-                height: 124,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: isDark ? AppColors.darkSurfaceHigh : const Color(0xFFE2EFEF),
-                ),
-                child: Center(
-                  child: Icon(
-                    Icons.person_outline_rounded,
-                    size: 64,
-                    color: isDark ? AppColors.white : AppColors.darkText,
-                  ),
+    return BlocListener<CompleteProfileBloc, CompleteProfileState>(
+      listener: (context, state) {
+        if (state is DocumentUploaded) {
+          setState(() {
+            if (state.document.documentType == DocumentType.nationalIdFront) {
+              _nationalIdFrontFile = 'Front ID uploaded';
+            } else if (state.document.documentType == DocumentType.nationalIdBack) {
+              _nationalIdBackFile = 'Back ID uploaded';
+            } else if (state.document.documentType == DocumentType.criminalRecord) {
+              _criminalRecordFile = 'Criminal record uploaded';
+            }
+          });
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Document uploaded successfully')),
+          );
+        } else if (state is CompleteProfileFailure) {
+          if (state.failure is ConflictFailure) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Document already uploaded.')),
+            );
+          }
+        }
+      },
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Center(
+            child: Container(
+              width: 100,
+              height: 100,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: isDark ? AppColors.darkSurfaceHigh : const Color(0xFFE2EFEF),
+              ),
+              child: Center(
+                child: Icon(
+                  Icons.verified_user_outlined,
+                  size: 52,
+                  color: isDark ? AppColors.white : AppColors.darkText,
                 ),
               ),
-              // Floating Camera Badge
-              Positioned(
-                bottom: 2,
-                right: 2,
-                child: GestureDetector(
-                  onTap: widget.onUploadProfileImage,
-                  child: Container(
-                    width: 38,
-                    height: 38,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: AppColors.primary,
-                    ),
-                    child: const Icon(
-                      Icons.camera_alt_rounded,
-                      color: Colors.white,
-                      size: 19,
-                    ),
+            ),
+          ),
+          const SizedBox(height: 24),
+
+          Text(
+            l10n.requiredDocuments,
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: primaryTextColor,
+              letterSpacing: -0.3,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            l10n.requiredDocumentsSubtitle,
+            style: TextStyle(
+              fontSize: 14,
+              color: secondaryTextColor,
+              height: 1.3,
+            ),
+          ),
+          const SizedBox(height: 24),
+
+          // Card 1: National ID Front
+          _DashedDocumentCard(
+            title: 'National ID (Front)',
+            subtitle: 'Upload front side of your ID',
+            buttonText: _nationalIdFrontFile != null ? 'Uploaded' : l10n.uploadID,
+            uploadedFileName: _nationalIdFrontFile,
+            onTapUpload: () => _handleUpload(DocumentType.nationalIdFront),
+          ),
+          const SizedBox(height: 16),
+
+          // Card 2: National ID Back
+          _DashedDocumentCard(
+            title: 'National ID (Back)',
+            subtitle: 'Upload back side of your ID',
+            buttonText: _nationalIdBackFile != null ? 'Uploaded' : l10n.uploadID,
+            uploadedFileName: _nationalIdBackFile,
+            onTapUpload: () => _handleUpload(DocumentType.nationalIdBack),
+          ),
+          const SizedBox(height: 16),
+
+          // Card 3: Criminal Record
+          _DashedDocumentCard(
+            title: l10n.criminalRecord,
+            subtitle: 'Upload a recent police clearance certificate',
+            buttonText: _criminalRecordFile != null ? 'Uploaded' : l10n.uploadFile,
+            uploadedFileName: _criminalRecordFile,
+            onTapUpload: () => _handleUpload(DocumentType.criminalRecord),
+          ),
+          const SizedBox(height: 14),
+
+          Row(
+            children: [
+              Icon(
+                Icons.info_outline_rounded,
+                size: 17,
+                color: mutedTextColor,
+              ),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  l10n.supportedFormats,
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    color: mutedTextColor,
                   ),
                 ),
               ),
             ],
           ),
-        ),
-        const SizedBox(height: 24),
+          const SizedBox(height: 32),
 
-        // Title
-        Text(
-          l10n.requiredDocuments,
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-            color: primaryTextColor,
-            letterSpacing: -0.3,
+          BlocBuilder<CompleteProfileBloc, CompleteProfileState>(
+            builder: (context, state) {
+              final isLoading = state is CompleteProfileLoading;
+              return AppButton.primary(
+                text: l10n.save,
+                isLoading: isLoading,
+                height: 52,
+                backgroundColor: AppColors.primaryButton,
+                borderRadius: BorderRadius.circular(26),
+                onPressed: widget.onSave ?? () {},
+              );
+            },
           ),
-        ),
-        const SizedBox(height: 6),
-        // Subtitle
-        Text(
-          l10n.requiredDocumentsSubtitle,
-          style: TextStyle(
-            fontSize: 14,
-            color: secondaryTextColor,
-            height: 1.3,
+          const SizedBox(height: 12),
+          Center(
+            child: TextButton(
+              onPressed: widget.onSave,
+              child: const Text('Skip for now'),
+            ),
           ),
-        ),
-        const SizedBox(height: 24),
-
-        // --- Dashed Card 1: National ID Card ---
-        _DashedDocumentCard(
-          title: l10n.nationalIDCard,
-          subtitle: 'Upload front and back side of your ID',
-          buttonText: _nationalIdFile != null ? 'Change ID' : l10n.uploadID,
-          uploadedFileName: _nationalIdFile,
-          onTapUpload: _handleNationalIdUpload,
-        ),
-        const SizedBox(height: 16),
-
-        // --- Dashed Card 2: Criminal Record ---
-        _DashedDocumentCard(
-          title: l10n.criminalRecord,
-          subtitle: 'Upload a recent police clearance certificate',
-          buttonText: _criminalRecordFile != null ? 'Change File' : l10n.uploadFile,
-          uploadedFileName: _criminalRecordFile,
-          onTapUpload: _handleCriminalRecordUpload,
-        ),
-        const SizedBox(height: 14),
-
-        // --- Info Row ---
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Icon(
-              Icons.info_outline_rounded,
-              size: 17,
-              color: mutedTextColor,
-            ),
-            const SizedBox(width: 6),
-            Expanded(
-              child: Text(
-                l10n.supportedFormats,
-                style: TextStyle(
-                  fontSize: 12.5,
-                  color: mutedTextColor,
-                  fontWeight: FontWeight.w400,
-                ),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 32),
-
-        // --- Save Button ---
-        AppButton.primary(
-          text: l10n.save,
-          height: 52,
-          backgroundColor: AppColors.primaryButton,
-          borderRadius: BorderRadius.circular(26),
-          onPressed: widget.onSave ?? () {},
-        ),
-        const SizedBox(height: 16),
-
-        // --- Terms and Privacy Footer ---
-        Center(
-          child: Text.rich(
-            TextSpan(
-              text: 'By continuing, you agree to our ',
-              style: TextStyle(
-                fontSize: 12.5,
-                color: secondaryTextColor,
-              ),
-              children: [
-                TextSpan(
-                  text: l10n.termsOfService,
-                  style: const TextStyle(
-                    color: AppColors.primary,
-                    decoration: TextDecoration.underline,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-                const TextSpan(text: ' and '),
-                TextSpan(
-                  text: l10n.privacyPolicy,
-                  style: const TextStyle(
-                    color: AppColors.primary,
-                    decoration: TextDecoration.underline,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-                const TextSpan(text: '.'),
-              ],
-            ),
-            textAlign: TextAlign.center,
-          ),
-        ),
-        const SizedBox(height: 12),
-      ],
+        ],
+      ),
     );
   }
 }
 
-/// A card widget with a dashed rounded border for document upload.
 class _DashedDocumentCard extends StatelessWidget {
   final String title;
   final String subtitle;
@@ -270,50 +231,45 @@ class _DashedDocumentCard extends StatelessWidget {
       ),
       child: Container(
         width: double.infinity,
-        padding: const EdgeInsets.symmetric(vertical: 22.0, horizontal: 16.0),
+        padding: const EdgeInsets.symmetric(vertical: 18.0, horizontal: 16.0),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16.0),
           color: isDark ? AppColors.darkSurfaceLow.withValues(alpha: 0.5) : Colors.transparent,
         ),
         child: Column(
           children: [
-            // Upload Tray Icon
             const Icon(
               Icons.file_download_outlined,
               color: AppColors.primary,
-              size: 40,
+              size: 36,
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 8),
 
-            // Title
             Text(
               title,
               style: TextStyle(
-                fontSize: 16,
+                fontSize: 15,
                 fontWeight: FontWeight.bold,
                 color: primaryTextColor,
-                letterSpacing: -0.2,
               ),
             ),
             const SizedBox(height: 4),
 
-            // Subtitle or Uploaded filename
             Text(
               uploadedFileName ?? subtitle,
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 13,
+                fontSize: 12.5,
                 color: uploadedFileName != null ? AppColors.primary : secondaryTextColor,
                 fontWeight: uploadedFileName != null ? FontWeight.w600 : FontWeight.normal,
               ),
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 12),
 
-            // Pill Upload Button
             GestureDetector(
               onTap: onTapUpload,
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 10),
+                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
                 decoration: BoxDecoration(
                   color: isDark ? AppColors.darkSurfaceHigh : const Color(0xFFDFF2EE),
                   borderRadius: BorderRadius.circular(20),
@@ -323,7 +279,7 @@ class _DashedDocumentCard extends StatelessWidget {
                   style: TextStyle(
                     color: isDark ? AppColors.darkSuccessText : AppColors.primary,
                     fontWeight: FontWeight.bold,
-                    fontSize: 13.5,
+                    fontSize: 13,
                   ),
                 ),
               ),
@@ -335,7 +291,6 @@ class _DashedDocumentCard extends StatelessWidget {
   }
 }
 
-/// CustomPainter for drawing dashed rounded rectangular borders.
 class _DashedBorderPainter extends CustomPainter {
   final Color color;
   final double strokeWidth;

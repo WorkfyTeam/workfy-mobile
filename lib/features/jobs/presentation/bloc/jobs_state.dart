@@ -27,6 +27,15 @@ class JobsLoaded extends JobsState {
   List<Object?> get props => [jobs, searchQuery];
 }
 
+class JobCreatedSuccess extends JobsState {
+  final JobEntity job;
+
+  const JobCreatedSuccess(this.job);
+
+  @override
+  List<Object?> get props => [job];
+}
+
 class JobsFailure extends JobsState {
   final Failure failure;
 

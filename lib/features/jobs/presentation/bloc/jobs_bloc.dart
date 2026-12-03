@@ -7,8 +7,25 @@ class JobsBloc extends Bloc<JobsEvent, JobsState> {
   final JobRepository _jobRepository;
 
   JobsBloc(this._jobRepository) : super(const JobsInitial()) {
+    on<MyJobsFetched>(_onMyJobsFetched);
     on<JobsFetched>(_onJobsFetched);
     on<JobsRefreshed>(_onJobsRefreshed);
+    on<JobCreateRequested>(_onJobCreateRequested);
+  }
+
+  Future<void> _onMyJobsFetched(
+    MyJobsFetched event,
+    Emitter<JobsState> emit,
+  ) async {
+    emit(const JobsLoading());
+    final result = await _jobRepository.getMyJobs(
+      status: event.status,
+      page: event.page,
+    );
+    result.fold(
+      (failure) => emit(JobsFailure(failure)),
+      (jobs) => emit(JobsLoaded(jobs)),
+    );
   }
 
   Future<void> _onJobsFetched(
@@ -16,24 +33,45 @@ class JobsBloc extends Bloc<JobsEvent, JobsState> {
     Emitter<JobsState> emit,
   ) async {
     emit(const JobsLoading());
-    await _loadJobs(search: event.search, emit: emit);
+    final result = await _jobRepository.getMyJobs();
+    result.fold(
+      (failure) => emit(JobsFailure(failure)),
+      (jobs) => emit(JobsLoaded(jobs, searchQuery: event.search)),
+    );
   }
 
   Future<void> _onJobsRefreshed(
     JobsRefreshed event,
     Emitter<JobsState> emit,
   ) async {
-    await _loadJobs(search: event.search, emit: emit);
-  }
-
-  Future<void> _loadJobs({
-    String? search,
-    required Emitter<JobsState> emit,
-  }) async {
-    final result = await _jobRepository.getJobs(search: search);
+    final result = await _jobRepository.getMyJobs();
     result.fold(
       (failure) => emit(JobsFailure(failure)),
-      (jobs) => emit(JobsLoaded(jobs, searchQuery: search)),
+      (jobs) => emit(JobsLoaded(jobs, searchQuery: event.search)),
+    );
+  }
+
+  Future<void> _onJobCreateRequested(
+    JobCreateRequested event,
+    Emitter<JobsState> emit,
+  ) async {
+    emit(const JobsLoading());
+    final result = await _jobRepository.createJob(
+      title: event.title,
+      description: event.description,
+      location: event.location,
+      jobType: event.jobType,
+      payMin: event.payMin,
+      payMax: event.payMax,
+      payPeriod: event.payPeriod,
+      positionsCount: event.positionsCount,
+      startDate: event.startDate,
+      endDate: event.endDate,
+      skillIds: event.skillIds,
+    );
+    result.fold(
+      (failure) => emit(JobsFailure(failure)),
+      (job) => emit(JobCreatedSuccess(job)),
     );
   }
 }

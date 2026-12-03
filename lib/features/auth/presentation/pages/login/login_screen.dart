@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:workbridge/core/enums/enums.dart';
 import 'package:workbridge/core/routing/app_router.dart';
 import 'package:workbridge/core/utils/app_assets.dart';
 import 'package:workbridge/core/widgets/app_button.dart';
@@ -103,14 +104,10 @@ class _LoginViewState extends State<_LoginView> {
     return BlocConsumer<AuthBloc, AuthState>(
       listener: (context, state) {
         if (state is AuthAuthenticated) {
-          if (state.user.isProfileComplete) {
-            context.go(AppRoutes.home);
-          } else {
-            final userPath = (state.user.role == 'business_owner')
-                ? UserPath.hire
-                : UserPath.work;
-            context.go(AppRoutes.completeProfileDetails, extra: userPath);
-          }
+          final userPath = (state.user.role == Role.businessOwner)
+              ? UserPath.hire
+              : UserPath.work;
+          context.go(AppRoutes.completeProfileDetails, extra: userPath);
         } else if (state is AuthFailure) {
           showFailureBottomSheet(context, state.failure);
         }
@@ -132,7 +129,6 @@ class _LoginViewState extends State<_LoginView> {
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    // Logo
                     Image.asset(
                       AppAssets.appIconTextNoBG,
                       height: 172,
@@ -140,8 +136,6 @@ class _LoginViewState extends State<_LoginView> {
                       fit: BoxFit.contain,
                       semanticLabel: l10n.appName,
                     ),
-
-                    // Form Fields
                     const SizedBox(height: 60),
                     AppTextField(
                       controller: _emailController,
@@ -202,8 +196,6 @@ class _LoginViewState extends State<_LoginView> {
                         ),
                       ],
                     ),
-
-                    // Login Button
                     const SizedBox(height: 32),
                     AppButton.primary(
                       text: l10n.login,
@@ -212,8 +204,6 @@ class _LoginViewState extends State<_LoginView> {
                       onPressed: isLoading ? null : _handleLogin,
                       height: 50,
                     ),
-
-                    // Sign Up
                     const SizedBox(height: 40),
                     Align(
                       alignment: Alignment.bottomCenter,

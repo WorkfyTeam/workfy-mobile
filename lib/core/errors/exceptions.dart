@@ -21,6 +21,10 @@ class ServerException extends AppException {
   List<Object?> get props => [message, statusCode];
 }
 
+class ConflictException extends ServerException {
+  const ConflictException({super.message}) : super(statusCode: 409);
+}
+
 class CacheException extends AppException {
   const CacheException({super.message});
 }

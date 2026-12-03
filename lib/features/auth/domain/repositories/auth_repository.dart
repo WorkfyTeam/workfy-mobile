@@ -1,4 +1,5 @@
 import 'package:dartz/dartz.dart';
+import 'package:workbridge/core/enums/enums.dart';
 import 'package:workbridge/core/errors/failures.dart';
 import 'package:workbridge/features/auth/domain/entities/user_entity.dart';
 
@@ -8,7 +9,11 @@ abstract class AuthRepository {
     String lastName,
     String email,
     String password,
-    String role,
+    Role role,
+  );
+
+  Future<Either<Failure, bool>> isEmailExist(
+    String email,
   );
 
   Future<Either<Failure, UserEntity>> login(

@@ -2,6 +2,7 @@ import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:workbridge/core/enums/enums.dart';
 import 'package:workbridge/core/errors/exceptions.dart';
 import 'package:workbridge/core/errors/failures.dart';
 import 'package:workbridge/core/network/dio_client.dart';
@@ -99,40 +100,37 @@ class _ThrowingAuthDataSource implements AuthRemoteDataSource {
     required String lastName,
     required String email,
     required String password,
-    required String role,
+    required Role role,
   }) => Future.error(error);
+
+  @override
+  Future<bool> isEmailExist({required String email}) => Future.error(error);
 }
 
 void main() {
-  test(
-    'UserModel.fromJson supports API_contract camelCase and legacy lowercase',
-    () {
-      final apiContractUser = UserModel.fromJson({
+  test('UserModel.fromJson parses OpenAPI AuthResponse payload', () {
+    final apiContractUser = UserModel.fromJson({
+      'accessToken': 'tok',
+      'expiresIn': 86400,
+      'user': {
         'id': 'u1',
         'email': 'john@example.com',
         'firstName': 'John',
+        'lastName': 'Doe',
         'role': 'job_seeker',
-        'accessToken': 'tok',
-      });
+        'isVerified': false,
+        'createdAt': '2026-01-01T00:00:00.000Z',
+      },
+    });
 
-      expect(apiContractUser.firstName, 'John');
-      expect(apiContractUser.lastName, '');
-      expect(apiContractUser.role, 'job_seeker');
-
-      final legacyUser = UserModel.fromJson({
-        'id': 'u2',
-        'email': 'sara@example.com',
-        'firstname': 'Sara',
-        'lastname': 'Ali',
-        'role': 'business_owner',
-      });
-      expect(legacyUser.firstName, 'Sara');
-      expect(legacyUser.lastName, 'Ali');
-    },
-  );
+    expect(apiContractUser.firstName, 'John');
+    expect(apiContractUser.lastName, 'Doe');
+    expect(apiContractUser.role, Role.jobSeeker);
+    expect(apiContractUser.isVerified, false);
+  });
 
   test(
-    'AuthRemoteDataSourceImpl.login saves accessToken and userRole in their own keys',
+    'AuthRemoteDataSourceImpl.login saves accessToken and userRole in storage',
     () async {
       final storage = SecureStorageService(storage: _FakeStorage());
       final dio = _FakeDioClient()
@@ -140,13 +138,17 @@ void main() {
           requestOptions: RequestOptions(path: path),
           statusCode: 200,
           data: {
-            'id': 'u1',
-            'email': 'john@example.com',
-            'firstName': 'John',
-            'role': 'business_owner',
             'accessToken': 'real_jwt_token',
-            'refreshToken': 'refresh_tok',
             'expiresIn': 3600,
+            'user': {
+              'id': 'u1',
+              'email': 'john@example.com',
+              'firstName': 'John',
+              'lastName': 'Doe',
+              'role': 'business_owner',
+              'isVerified': true,
+              'createdAt': '2026-01-01T00:00:00.000Z',
+            },
           },
         );
 
@@ -157,9 +159,8 @@ void main() {
         rememberMe: true,
       );
 
-      expect(user.role, 'business_owner');
+      expect(user.role, Role.businessOwner);
       expect(await storage.getToken(), 'real_jwt_token');
-      expect(await storage.getRefreshToken(), 'refresh_tok');
       expect(await storage.getUserRole(), 'business_owner');
       expect(await storage.getTokenExpiration(), isNotNull);
     },
@@ -204,7 +205,7 @@ void main() {
           'B',
           'a@b.com',
           'pass1234',
-          'job_seeker',
+          Role.jobSeeker,
         ),
         equals(
           const Left<Failure, UserModel>(

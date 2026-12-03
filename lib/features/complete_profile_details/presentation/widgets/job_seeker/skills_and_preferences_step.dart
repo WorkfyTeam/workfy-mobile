@@ -1,7 +1,13 @@
 import 'dart:ui';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:workbridge/core/enums/enums.dart';
 import 'package:workbridge/core/theme/app_colors.dart';
 import 'package:workbridge/core/widgets/app_button.dart';
+import 'package:workbridge/features/auth/domain/entities/skill_entity.dart';
+import 'package:workbridge/features/complete_profile_details/presentation/bloc/complete_profile_bloc.dart';
+import 'package:workbridge/features/complete_profile_details/presentation/bloc/complete_profile_event.dart';
+import 'package:workbridge/features/complete_profile_details/presentation/bloc/complete_profile_state.dart';
 import 'package:workbridge/generated/l10n.dart';
 
 class SkillsAndPreferences extends StatefulWidget {
@@ -14,40 +20,40 @@ class SkillsAndPreferences extends StatefulWidget {
 }
 
 class _SkillsAndPreferencesState extends State<SkillsAndPreferences> {
-  String? _mainSkill = 'Sales Man';
-  final List<String?> _additionalSkills = ['Cashier', 'None'];
+  final List<SkillEntity> _selectedSkills = [];
+  final List<JobType> _selectedJobTypes = [JobType.partTime];
 
-  final List<String> _availableSkills = [
-    'Sales Man',
-    'Cashier',
-    'Customer Service',
-    'Store Manager',
-    'Accountant',
-    'Barista',
-    'Receptionist',
-    'Delivery Driver',
-    'Waiter / Waitress',
-    'Warehouse Worker',
-    'None',
-  ];
-
-  void _addSkill() {
-    setState(() {
-      _additionalSkills.add('None');
-    });
+  @override
+  void initState() {
+    super.initState();
+    context.read<CompleteProfileBloc>().add(const FetchSkillsRequested());
   }
 
-  void _removeSkill(int index) {
+  void _submitPreferences() {
+    final skillIds = _selectedSkills.map((s) => s.id).toList();
+    context.read<CompleteProfileBloc>().add(
+          UpdateSeekerProfileRequested(
+            jobPreferences: _selectedJobTypes,
+            skillIds: skillIds,
+          ),
+        );
+  }
+
+  void _toggleJobType(JobType type) {
     setState(() {
-      _additionalSkills.removeAt(index);
+      if (_selectedJobTypes.contains(type)) {
+        if (_selectedJobTypes.length > 1) {
+          _selectedJobTypes.remove(type);
+        }
+      } else {
+        _selectedJobTypes.add(type);
+      }
     });
   }
 
   void _showSkillPicker({
     required BuildContext context,
-    required String title,
-    required String? currentValue,
-    required ValueChanged<String> onSelected,
+    required List<SkillEntity> availableSkills,
   }) {
     showModalBottomSheet<void>(
       context: context,
@@ -70,7 +76,7 @@ class _SkillsAndPreferencesState extends State<SkillsAndPreferences> {
               ),
               const SizedBox(height: 16),
               Text(
-                title,
+                'Select Skills',
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -79,12 +85,13 @@ class _SkillsAndPreferencesState extends State<SkillsAndPreferences> {
               const Divider(),
               Expanded(
                 child: ListView.builder(
-                  itemCount: _availableSkills.length,
+                  itemCount: availableSkills.length,
                   itemBuilder: (context, index) {
-                    final skill = _availableSkills[index];
-                    final isSelected = skill == currentValue;
+                    final skill = availableSkills[index];
+                    final isSelected = _selectedSkills.any((s) => s.id == skill.id);
                     return ListTile(
-                      title: Text(skill),
+                      title: Text(skill.name),
+                      subtitle: skill.category != null ? Text(skill.category!) : null,
                       trailing: isSelected
                           ? const Icon(
                               Icons.check_circle_rounded,
@@ -92,7 +99,13 @@ class _SkillsAndPreferencesState extends State<SkillsAndPreferences> {
                             )
                           : null,
                       onTap: () {
-                        onSelected(skill);
+                        setState(() {
+                          if (isSelected) {
+                            _selectedSkills.removeWhere((s) => s.id == skill.id);
+                          } else {
+                            _selectedSkills.add(skill);
+                          }
+                        });
                         Navigator.pop(sheetContext);
                       },
                     );
@@ -112,257 +125,155 @@ class _SkillsAndPreferencesState extends State<SkillsAndPreferences> {
     final textTheme = Theme.of(context).textTheme;
     final colors = Theme.of(context).colorScheme;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        // Title
-        Text(
-          l10n.jobPreferencesSkills,
-          style: textTheme.headlineSmall?.copyWith(
-            fontWeight: FontWeight.bold,
-            color: colors.onSurface,
-          ),
-        ),
-        const SizedBox(height: 6),
+    return BlocListener<CompleteProfileBloc, CompleteProfileState>(
+      listener: (context, state) {
+        if (state is SeekerProfileUpdated) {
+          if (widget.onNext != null) widget.onNext!();
+        }
+      },
+      child: BlocBuilder<CompleteProfileBloc, CompleteProfileState>(
+        builder: (context, state) {
+          List<SkillEntity> availableSkills = [];
+          if (state is SkillsLoaded) {
+            availableSkills = state.skills;
+          }
 
-        // Subtitle
-        Text(
-          l10n.jobPreferencesSkillsSubtitle,
-          style: textTheme.bodyMedium?.copyWith(
-            color: colors.outline,
-            height: 1.35,
-          ),
-        ),
-        const SizedBox(height: 28),
+          final isLoading = state is CompleteProfileLoading;
 
-        // 1. Main Skill (Required)
-        _buildSkillField(
-          context: context,
-          label: l10n.mainSkill,
-          isRequired: true,
-          value: _mainSkill,
-          prefixIcon: Icons.storefront_outlined,
-          onTap: () {
-            _showSkillPicker(
-              context: context,
-              title: l10n.mainSkill,
-              currentValue: _mainSkill,
-              onSelected: (selected) {
-                setState(() {
-                  _mainSkill = selected;
-                });
-              },
-            );
-          },
-        ),
-
-        const SizedBox(height: 20),
-
-        // 2. Additional Dynamic Skills List
-        ...List.generate(_additionalSkills.length, (index) {
-          final skillNum = index + 2;
-          final skillValue = _additionalSkills[index];
-
-          return Padding(
-            padding: const EdgeInsets.only(bottom: 20),
-            child: _buildSkillField(
-              context: context,
-              label: l10n.skill(skillNum),
-              isRequired: false,
-              value: skillValue,
-              prefixIcon: Icons.bolt_rounded,
-              onDelete: () => _removeSkill(index),
-              onTap: () {
-                _showSkillPicker(
-                  context: context,
-                  title: l10n.skill(skillNum),
-                  currentValue: skillValue,
-                  onSelected: (selected) {
-                    setState(() {
-                      _additionalSkills[index] = selected;
-                    });
-                  },
-                );
-              },
-            ),
-          );
-        }),
-
-        // 3. Add Another Skill Button (Dashed Border)
-        _buildAddSkillButton(context, l10n),
-
-        const SizedBox(height: 48),
-
-        // 4. Continue Button
-        AppButton.primary(
-          text: l10n.continueKeyword,
-          onPressed: widget.onNext ?? () {},
-          borderRadius: BorderRadius.circular(28),
-          height: 52,
-        ),
-      ],
-    );
-  }
-
-  Widget _buildSkillField({
-    required BuildContext context,
-    required String label,
-    required bool isRequired,
-    required String? value,
-    required IconData prefixIcon,
-    required VoidCallback onTap,
-    VoidCallback? onDelete,
-  }) {
-    final textTheme = Theme.of(context).textTheme;
-    final colors = Theme.of(context).colorScheme;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        // Label with mandatory asterisk if required
-        RichText(
-          text: TextSpan(
-            text: label,
-            style: textTheme.labelLarge?.copyWith(
-              fontWeight: FontWeight.w600,
-              color: colors.onSurface,
-            ),
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (isRequired)
-                const TextSpan(
-                  text: ' *',
-                  style: TextStyle(
-                    color: AppColors.danger,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 8),
-
-        // Skill Container Input Box
-        GestureDetector(
-          onTap: onTap,
-          behavior: HitTestBehavior.opaque,
-          child: Container(
-            height: 52,
-            padding: const EdgeInsets.symmetric(horizontal: 14),
-            decoration: BoxDecoration(
-              color: AppColors.lightPrimaryContainer.withValues(alpha: 0.35),
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(
-                color: AppColors.primary,
-                width: 1.2,
-              ),
-            ),
-            child: Row(
-              children: [
-                // Icon Chip / Box
-                Container(
-                  width: 32,
-                  height: 32,
-                  decoration: BoxDecoration(
-                    color: AppColors.lightPrimaryContainer,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Icon(
-                    prefixIcon,
-                    size: 18,
-                    color: AppColors.primary,
-                  ),
-                ),
-                const SizedBox(width: 12),
-
-                // Selected Value Text
-                Expanded(
-                  child: Text(
-                    value ?? 'Select Skill',
-                    style: textTheme.bodyLarge?.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: colors.onSurface,
-                    ),
-                  ),
-                ),
-
-                // Optional Delete Button
-                if (onDelete != null)
-                  IconButton(
-                    icon: const Icon(
-                      Icons.delete_outline_rounded,
-                      color: AppColors.danger,
-                      size: 20,
-                    ),
-                    splashRadius: 18,
-                    padding: EdgeInsets.zero,
-                    constraints: const BoxConstraints(
-                      minWidth: 32,
-                      minHeight: 32,
-                    ),
-                    onPressed: onDelete,
-                  ),
-
-                // Dropdown Arrow
-                const Icon(
-                  Icons.keyboard_arrow_down_rounded,
-                  color: AppColors.primary,
-                  size: 24,
-                ),
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildAddSkillButton(BuildContext context, S l10n) {
-    return CustomPaint(
-      painter: DashedBorderPainter(
-        color: AppColors.primary,
-        borderRadius: 14,
-        dashWidth: 6,
-        dashSpace: 4,
-      ),
-      child: InkWell(
-        onTap: _addSkill,
-        borderRadius: BorderRadius.circular(14),
-        child: SizedBox(
-          height: 52,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Icon(
-                Icons.add_circle_outline_rounded,
-                color: AppColors.primary,
-                size: 20,
-              ),
-              const SizedBox(width: 8),
               Text(
-                l10n.addAnotherSkill,
-                style: const TextStyle(
-                  fontFamily: 'Inter',
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.primary,
+                l10n.jobPreferencesSkills,
+                style: textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: colors.onSurface,
                 ),
               ),
+              const SizedBox(height: 6),
+              Text(
+                l10n.jobPreferencesSkillsSubtitle,
+                style: textTheme.bodyMedium?.copyWith(
+                  color: colors.outline,
+                  height: 1.35,
+                ),
+              ),
+              const SizedBox(height: 24),
+
+              Text(
+                'Job Types Preferred',
+                style: textTheme.labelLarge?.copyWith(fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 10),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: JobType.values.map((type) {
+                  final isSelected = _selectedJobTypes.contains(type);
+                  return FilterChip(
+                    label: Text(type.label),
+                    selected: isSelected,
+                    onSelected: (_) => _toggleJobType(type),
+                    selectedColor: colors.primaryContainer,
+                    labelStyle: TextStyle(
+                      color: isSelected ? colors.primary : colors.onSurface,
+                      fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                    ),
+                  );
+                }).toList(),
+              ),
+              const SizedBox(height: 28),
+
+              Text(
+                'Your Skills',
+                style: textTheme.labelLarge?.copyWith(fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 10),
+              if (_selectedSkills.isEmpty)
+                Text(
+                  'No skills selected yet. Tap below to pick from available skills.',
+                  style: textTheme.bodySmall?.copyWith(color: colors.outline),
+                )
+              else
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: _selectedSkills.map((skill) {
+                    return Chip(
+                      label: Text(skill.name),
+                      deleteIcon: const Icon(Icons.close_rounded, size: 18),
+                      onDeleted: () {
+                        setState(() {
+                          _selectedSkills.removeWhere((s) => s.id == skill.id);
+                        });
+                      },
+                    );
+                  }).toList(),
+                ),
+
+              const SizedBox(height: 16),
+
+              CustomPaint(
+                painter: const _DashedBorderPainter(
+                  color: AppColors.primary,
+                  borderRadius: 14,
+                ),
+                child: InkWell(
+                  onTap: () => _showSkillPicker(
+                    context: context,
+                    availableSkills: availableSkills,
+                  ),
+                  borderRadius: BorderRadius.circular(14),
+                  child: SizedBox(
+                    height: 52,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(
+                          Icons.add_circle_outline_rounded,
+                          color: AppColors.primary,
+                          size: 20,
+                        ),
+                        const SizedBox(width: 8),
+                        Text(
+                          l10n.addAnotherSkill,
+                          style: const TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.primary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 40),
+
+              AppButton.primary(
+                text: l10n.continueKeyword,
+                isLoading: isLoading,
+                onPressed: _submitPreferences,
+                borderRadius: BorderRadius.circular(28),
+                height: 52,
+              ),
             ],
-          ),
-        ),
+          );
+        },
       ),
     );
   }
 }
 
-class DashedBorderPainter extends CustomPainter {
+class _DashedBorderPainter extends CustomPainter {
   final Color color;
   final double strokeWidth;
   final double borderRadius;
   final double dashWidth;
   final double dashSpace;
 
-  DashedBorderPainter({
+  const _DashedBorderPainter({
     required this.color,
     this.strokeWidth = 1.2,
     this.borderRadius = 14.0,
@@ -400,7 +311,7 @@ class DashedBorderPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant DashedBorderPainter oldDelegate) {
+  bool shouldRepaint(covariant _DashedBorderPainter oldDelegate) {
     return oldDelegate.color != color ||
         oldDelegate.strokeWidth != strokeWidth ||
         oldDelegate.borderRadius != borderRadius;

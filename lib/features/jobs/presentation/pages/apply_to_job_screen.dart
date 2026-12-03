@@ -40,13 +40,10 @@ class _ApplyToJobScreenState extends State<ApplyToJobScreen> {
         title: Text(_submitted ? 'Application sent' : 'Job details & Apply'),
         centerTitle: false,
         actions: [
-          // Prototype chat button
           IconButton(
             icon: const Icon(Icons.chat_bubble_outline_rounded),
             tooltip: 'Chat (Prototype)',
-            onPressed: () {
-              // Prototype chat button - not navigating anywhere
-            },
+            onPressed: () {},
           ),
         ],
       ),
@@ -58,7 +55,6 @@ class _ApplyToJobScreenState extends State<ApplyToJobScreen> {
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
                   children: [
-                    // Job Header Card with rich details
                     Container(
                       padding: const EdgeInsets.all(18),
                       decoration: BoxDecoration(
@@ -96,7 +92,7 @@ class _ApplyToJobScreenState extends State<ApplyToJobScreen> {
                                     ),
                                     const SizedBox(height: 4),
                                     Text(
-                                      '${widget.job.companyName} • ${widget.job.location}',
+                                      '${widget.job.businessName} • ${widget.job.location}',
                                       style: theme.textTheme.bodySmall?.copyWith(
                                         color: colors.onSurfaceVariant,
                                       ),
@@ -109,39 +105,41 @@ class _ApplyToJobScreenState extends State<ApplyToJobScreen> {
                           const SizedBox(height: 16),
                           const Divider(height: 1),
                           const SizedBox(height: 16),
-                          // Job Details Chips / Badges (Salary, Job Type, Match)
                           Wrap(
                             spacing: 8,
                             runSpacing: 8,
                             children: [
                               _DetailChip(
                                 icon: Icons.payments_outlined,
-                                label: widget.job.salary,
+                                label: widget.job.salaryText,
                               ),
                               _DetailChip(
                                 icon: Icons.access_time_rounded,
-                                label: widget.job.jobType,
+                                label: widget.job.jobType.label,
                               ),
                               _DetailChip(
                                 icon: Icons.verified_rounded,
-                                label: '${widget.job.matchPercentage}% Match',
+                                label: widget.job.status.value.toUpperCase(),
                               ),
                             ],
                           ),
-                          if (widget.job.tags.isNotEmpty) ...[
+                          if (widget.job.skills.isNotEmpty) ...[
                             const SizedBox(height: 12),
                             Wrap(
                               spacing: 6,
                               runSpacing: 6,
-                              children: widget.job.tags.map((tag) {
+                              children: widget.job.skills.map((skill) {
                                 return Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                    vertical: 4,
+                                  ),
                                   decoration: BoxDecoration(
                                     color: palette.tagBackground,
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                   child: Text(
-                                    tag,
+                                    skill.name,
                                     style: theme.textTheme.labelSmall?.copyWith(
                                       color: colors.primary,
                                       fontWeight: FontWeight.w500,
@@ -155,8 +153,6 @@ class _ApplyToJobScreenState extends State<ApplyToJobScreen> {
                       ),
                     ),
                     const SizedBox(height: 24),
-
-                    // Job Description Section
                     Text(
                       'About the job',
                       style: theme.textTheme.titleMedium?.copyWith(
@@ -167,15 +163,13 @@ class _ApplyToJobScreenState extends State<ApplyToJobScreen> {
                     Text(
                       widget.job.description.isNotEmpty
                           ? widget.job.description
-                          : 'No description provided for this job role. Apply directly with your cover letter to express your interest.',
+                          : 'No description provided for this job role.',
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: colors.onSurfaceVariant,
                         height: 1.4,
                       ),
                     ),
                     const SizedBox(height: 28),
-
-                    // Application Section
                     Text(
                       'Apply for this position',
                       style: theme.textTheme.titleLarge?.copyWith(
@@ -197,7 +191,12 @@ class _ApplyToJobScreenState extends State<ApplyToJobScreen> {
                       isRequired: true,
                       minLines: 5,
                       maxLines: 7,
-                      validator: _requiredValidator,
+                      validator: (val) {
+                        if (val == null || val.trim().isEmpty) {
+                          return 'This field is required';
+                        }
+                        return null;
+                      },
                     ),
                     const SizedBox(height: 24),
                     AppButton.primary(
@@ -205,24 +204,11 @@ class _ApplyToJobScreenState extends State<ApplyToJobScreen> {
                       leadingIcon: const Icon(Icons.send_rounded),
                       onPressed: _submitApplication,
                     ),
-                    const SizedBox(height: 10),
-                    Text(
-                      'Demo only - your application will not be sent to a company.',
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: colors.onSurfaceVariant,
-                      ),
-                    ),
                   ],
                 ),
               ),
       ),
     );
-  }
-
-  String? _requiredValidator(String? value) {
-    if (value == null || value.trim().isEmpty) return 'This field is required';
-    return null;
   }
 }
 
@@ -302,7 +288,7 @@ class _SuccessView extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             Text(
-              'Your application for $jobTitle has been recorded in this demo.',
+              'Your application for $jobTitle has been recorded.',
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: colors.onSurfaceVariant,
@@ -310,7 +296,7 @@ class _SuccessView extends StatelessWidget {
             ),
             const SizedBox(height: 28),
             AppButton.primary(
-              text: 'Back to jobs',
+              text: 'Back to home',
               onPressed: () => Navigator.of(context).pop(),
             ),
           ],

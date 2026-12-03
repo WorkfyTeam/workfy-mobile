@@ -10,7 +10,12 @@ import 'package:workbridge/features/auth/data/datasources/auth_remote_data_sourc
 import 'package:workbridge/features/auth/data/repositories/auth_repository_impl.dart';
 import 'package:workbridge/features/auth/domain/repositories/auth_repository.dart';
 import 'package:workbridge/features/auth/presentation/bloc/auth_bloc.dart';
-import 'package:workbridge/features/jobs/data/repositories/mock_job_repository.dart';
+import 'package:workbridge/features/complete_profile_details/data/datasources/profile_remote_data_source.dart';
+import 'package:workbridge/features/complete_profile_details/data/repositories/profile_repository_impl.dart';
+import 'package:workbridge/features/complete_profile_details/domain/repositories/profile_repository.dart';
+import 'package:workbridge/features/complete_profile_details/presentation/bloc/complete_profile_bloc.dart';
+import 'package:workbridge/features/jobs/data/datasources/job_remote_data_source.dart';
+import 'package:workbridge/features/jobs/data/repositories/job_repository_impl.dart';
 import 'package:workbridge/features/jobs/domain/repositories/job_repository.dart';
 import 'package:workbridge/features/jobs/presentation/bloc/jobs_bloc.dart';
 
@@ -46,7 +51,23 @@ Future<void> init() async {
   );
   sl.registerFactory<AuthBloc>(() => AuthBloc(sl()));
 
+  //! Features - Profile & Onboarding
+  sl.registerLazySingleton<ProfileRemoteDataSource>(
+    () => ProfileRemoteDataSourceImpl(sl()),
+  );
+  sl.registerLazySingleton<ProfileRepository>(
+    () => ProfileRepositoryImpl(sl()),
+  );
+  sl.registerFactory<CompleteProfileBloc>(
+    () => CompleteProfileBloc(sl()),
+  );
+
   //! Features - Jobs
-  sl.registerLazySingleton<JobRepository>(() => MockJobRepository());
+  sl.registerLazySingleton<JobRemoteDataSource>(
+    () => JobRemoteDataSourceImpl(sl()),
+  );
+  sl.registerLazySingleton<JobRepository>(
+    () => JobRepositoryImpl(sl()),
+  );
   sl.registerFactory<JobsBloc>(() => JobsBloc(sl()));
 }

@@ -1,4 +1,5 @@
 import 'package:dartz/dartz.dart';
+import 'package:workbridge/core/enums/enums.dart';
 import 'package:workbridge/core/errors/exceptions.dart';
 import 'package:workbridge/core/errors/failures.dart';
 import 'package:workbridge/core/utils/secure_storage_service.dart';
@@ -13,37 +14,18 @@ class AuthRepositoryImpl implements AuthRepository {
   AuthRepositoryImpl(this._remoteDataSource, this._secureStorageService);
 
   @override
-  Future<Either<Failure, UserEntity>> login(
-    String email,
-    String password, {
-    bool rememberMe = false,
-  }) {
-    return _guard(
-      () => _remoteDataSource.login(
-        email: email,
-        password: password,
-        rememberMe: rememberMe,
-      ),
-    );
+  Future<Either<Failure, UserEntity>> login(String email, String password, {bool rememberMe = false}) {
+    return _guard(() => _remoteDataSource.login(email: email, password: password, rememberMe: rememberMe));
   }
 
   @override
-  Future<Either<Failure, UserEntity>> register(
-    String firstName,
-    String lastName,
-    String email,
-    String password,
-    String role,
-  ) {
-    return _guard(
-      () => _remoteDataSource.register(
-        firstName: firstName,
-        lastName: lastName,
-        email: email,
-        password: password,
-        role: role,
-      ),
-    );
+  Future<Either<Failure, UserEntity>> register(String firstName, String lastName, String email, String password, Role role) {
+    return _guard(() => _remoteDataSource.register(firstName: firstName, lastName: lastName, email: email, password: password, role: role));
+  }
+
+  @override
+  Future<Either<Failure, bool>> isEmailExist(String email) {
+    return _guard(() => _remoteDataSource.isEmailExist(email: email));
   }
 
   @override
@@ -62,12 +44,12 @@ class AuthRepositoryImpl implements AuthRepository {
       return Right(result);
     } on UnauthorizedException catch (e) {
       return Left(UnauthorizedFailure(e.message ?? 'Unauthorized'));
+    } on ConflictException catch (e) {
+      return Left(ConflictFailure(e.message ?? 'Conflict error'));
     } on NetworkException catch (e) {
       return Left(NetworkFailure(e.message ?? 'Network connection error'));
     } on ServerException catch (e) {
-      return Left(
-        ServerFailure(e.message ?? 'Server error', statusCode: e.statusCode),
-      );
+      return Left(ServerFailure(e.message ?? 'Server error', statusCode: e.statusCode));
     } on CacheException catch (e) {
       return Left(CacheFailure(e.message ?? 'Cache error'));
     } catch (e) {

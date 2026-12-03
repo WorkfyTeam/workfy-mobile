@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:workbridge/core/enums/enums.dart';
 import 'package:workbridge/core/routing/app_router.dart';
 import 'package:workbridge/core/utils/app_assets.dart';
 import 'package:workbridge/core/widgets/failure_bottom_sheet.dart';
@@ -34,7 +35,7 @@ class _SignupViewState extends State<_SignupView> {
   final _pageController = PageController();
   late final TextEditingController _firstNameController;
   late final TextEditingController _lastNameController;
-  late final TextEditingController _phoneOrEmailController;
+  late final TextEditingController _emailController;
   late final TextEditingController _passwordController;
 
   int _currentStep = 0;
@@ -45,7 +46,7 @@ class _SignupViewState extends State<_SignupView> {
     super.initState();
     _firstNameController = TextEditingController();
     _lastNameController = TextEditingController();
-    _phoneOrEmailController = TextEditingController();
+    _emailController = TextEditingController();
     _passwordController = TextEditingController();
   }
 
@@ -54,7 +55,7 @@ class _SignupViewState extends State<_SignupView> {
     _pageController.dispose();
     _firstNameController.dispose();
     _lastNameController.dispose();
-    _phoneOrEmailController.dispose();
+    _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
@@ -71,8 +72,16 @@ class _SignupViewState extends State<_SignupView> {
         _goToStep(1);
       }
     } else if (_currentStep == 1) {
-      if (_phoneOrEmailController.text.trim().isNotEmpty && _passwordController.text.isNotEmpty) {
-        _goToStep(2);
+      final email = _emailController.text.trim();
+      final password = _passwordController.text;
+      if (email.isNotEmpty && password.isNotEmpty) {
+        FocusScope.of(context).unfocus();
+
+        context.read<AuthBloc>().add(
+          IsEmailExist(
+            email: email,
+          ),
+        );
       }
     } else if (_currentStep == 2) {
       _handleSignup();
@@ -84,7 +93,7 @@ class _SignupViewState extends State<_SignupView> {
 
     final firstName = _firstNameController.text.trim();
     final lastName = _lastNameController.text.trim();
-    final email = _phoneOrEmailController.text.trim();
+    final email = _emailController.text.trim();
     final password = _passwordController.text;
 
     if (email.isEmpty || password.isEmpty) {
@@ -97,16 +106,24 @@ class _SignupViewState extends State<_SignupView> {
       return;
     }
 
-    final role = _getRoleString(_selectedPath ?? UserPath.work);
-    context.read<AuthBloc>().add(AuthRegisterRequested(firstName: firstName, lastName: lastName, email: email, password: password, role: role));
+    final role = _getRole(_selectedPath ?? UserPath.work);
+    context.read<AuthBloc>().add(
+          AuthRegisterRequested(
+            firstName: firstName,
+            lastName: lastName,
+            email: email,
+            password: password,
+            role: role,
+          ),
+        );
   }
 
-  String _getRoleString(UserPath userPath) {
+  Role _getRole(UserPath userPath) {
     switch (userPath) {
       case UserPath.work:
-        return 'job_seeker';
+        return Role.jobSeeker;
       case UserPath.hire:
-        return 'business_owner';
+        return Role.businessOwner;
     }
   }
 
@@ -118,7 +135,14 @@ class _SignupViewState extends State<_SignupView> {
     return BlocConsumer<AuthBloc, AuthState>(
       listener: (context, state) {
         if (state is AuthAuthenticated) {
-          context.go(AppRoutes.completeProfileDetails, extra: _getRoleString(_selectedPath ?? UserPath.work));
+          context.go(
+            AppRoutes.completeProfileDetails,
+            extra: _selectedPath ?? UserPath.work,
+          );
+        } else if (state is EmailChecked) {
+          if (!state.exists) {
+            _goToStep(2);
+          }
         } else if (state is AuthFailure) {
           showFailureBottomSheet(context, state.failure);
         }
@@ -165,7 +189,7 @@ class _SignupViewState extends State<_SignupView> {
                             },
                             onNext: _nextStep,
                           ),
-                          EmailPasswordStep(phoneOrEmailController: _phoneOrEmailController, passwordController: _passwordController, onNext: _nextStep, isLoading: isLoading),
+                          EmailPasswordStep(emailController: _emailController, passwordController: _passwordController, onNext: _nextStep, isLoading: isLoading),
                           NameStep(firstNameController: _firstNameController, lastNameController: _lastNameController, onSubmit: _handleSignup, isLoading: isLoading),
                         ],
                       ),

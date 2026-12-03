@@ -21,6 +21,10 @@ class ServerFailure extends Failure {
   List<Object?> get props => [message, statusCode];
 }
 
+class ConflictFailure extends ServerFailure {
+  const ConflictFailure(super.message) : super(statusCode: 409);
+}
+
 class CacheFailure extends Failure {
   const CacheFailure(super.message);
 }

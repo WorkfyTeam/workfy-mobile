@@ -1,42 +1,40 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:workbridge/features/jobs/data/repositories/mock_job_repository.dart';
-import 'package:workbridge/features/jobs/domain/entities/job_entity.dart';
+import 'package:workbridge/core/enums/enums.dart';
+import 'package:workbridge/features/jobs/data/models/job_model.dart';
 
 void main() {
-  test(
-    'newly posted job appears first in the feed and search results',
-    () async {
-      final repository = MockJobRepository();
-      const newJob = JobEntity(
-        id: 'local_test_job',
-        title: 'Demo QA Engineer',
-        companyName: 'WorkBridge Studio',
-        companyLogo: '',
-        location: 'Remote',
-        jobType: 'Full-time',
-        salary: '20,000 EGP / Month',
-        matchPercentage: 0,
-        tags: ['Flutter', 'Testing'],
-        description: 'Help us test our mobile app.',
-      );
+  test('JobModel.fromJson parses OpenAPI Job object properly', () {
+    final json = {
+      'id': 'job-uuid-1',
+      'title': 'Senior UI Designer',
+      'description': 'Design user interfaces',
+      'location': 'Cairo',
+      'jobType': 'part_time',
+      'payMin': 15000,
+      'payMax': 25000,
+      'payPeriod': 'month',
+      'positionsCount': 2,
+      'startDate': '2026-03-01T00:00:00.000Z',
+      'endDate': '2026-06-01T00:00:00.000Z',
+      'status': 'open',
+      'businessName': 'Acme Corp',
+      'skills': [
+        {'id': 's1', 'name': 'Figma', 'category': 'Design'}
+      ],
+      'applicationsCount': 5,
+      'createdAt': '2026-01-15T00:00:00.000Z',
+    };
 
-      repository.addJob(newJob);
+    final model = JobModel.fromJson(json);
 
-      final allJobs = await repository.getJobs();
-      final matchingJobs = await repository.getJobs(
-        search: 'WorkBridge Studio',
-      );
-
-      final firstJob = allJobs
-          .getOrElse(() => throw StateError('Expected jobs'))
-          .first;
-      final searchResult = matchingJobs
-          .getOrElse(() => throw StateError('Expected jobs'))
-          .single;
-
-      expect(firstJob.title, newJob.title);
-      expect(firstJob.description, newJob.description);
-      expect(searchResult.title, newJob.title);
-    },
-  );
+    expect(model.id, 'job-uuid-1');
+    expect(model.title, 'Senior UI Designer');
+    expect(model.jobType, JobType.partTime);
+    expect(model.payMin, 15000.0);
+    expect(model.payMax, 25000.0);
+    expect(model.payPeriod, PayPeriod.month);
+    expect(model.skills.first.id, 's1');
+    expect(model.skills.first.name, 'Figma');
+    expect(model.salaryText, '15000 - 25000 EGP / month');
+  });
 }

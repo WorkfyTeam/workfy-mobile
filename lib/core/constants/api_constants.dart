@@ -9,11 +9,21 @@ class ApiConstants {
   static const Duration receiveTimeout = Duration(seconds: 15);
 
   // Auth Endpoints
-  static const String login = '/auth/login';
   static const String register = '/auth/register';
-  static const String currentUserEssentialData = '/auth/me';
-  static const String profile = '/profiles/me';
+  static const String login = '/auth/login';
+  static const String me = '/auth/me';
 
-  // Jobs Endpoints
-  static const String jobs = '/jobs';
+  // Seeker Endpoints
+  static const String seekerProfile = '/seeker/profile';
+
+  // Business Endpoints
+  static const String businessProfile = '/business/profile';
+  static const String businessJobs = '/business/jobs';
+
+  // Document Endpoints
+  static const String documents = '/documents';
+  static const String myDocuments = '/documents/me';
+
+  // Skills Endpoints
+  static const String skills = '/skills';
 }

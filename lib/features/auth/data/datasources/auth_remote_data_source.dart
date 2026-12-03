@@ -1,22 +1,15 @@
 import 'package:workbridge/core/constants/api_constants.dart';
+import 'package:workbridge/core/enums/enums.dart';
 import 'package:workbridge/core/network/dio_client.dart';
 import 'package:workbridge/core/utils/secure_storage_service.dart';
 import 'package:workbridge/features/auth/data/models/user_model.dart';
 
 abstract class AuthRemoteDataSource {
-  Future<UserModel> register({
-    required String firstName,
-    required String lastName,
-    required String email,
-    required String password,
-    required String role,
-  });
+  Future<UserModel> register({required String firstName, required String lastName, required String email, required String password, required Role role});
 
-  Future<UserModel> login({
-    required String email,
-    required String password,
-    bool rememberMe = false,
-  });
+  Future<bool> isEmailExist({required String email});
+
+  Future<UserModel> login({required String email, required String password, bool rememberMe = false});
 
   Future<UserModel> getCurrentUser();
 }
@@ -28,42 +21,28 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   AuthRemoteDataSourceImpl(this._dioClient, this._secureStorageService);
 
   @override
-  Future<UserModel> register({
-    required String firstName,
-    required String lastName,
-    required String email,
-    required String password,
-    required String role,
-  }) async {
-    final response = await _dioClient.post(
-      ApiConstants.register,
-      data: {
-        'firstName': firstName,
-        'lastName': lastName,
-        'email': email,
-        'password': password,
-        'role': role,
-      },
-    );
+  Future<UserModel> register({required String firstName, required String lastName, required String email, required String password, required Role role}) async {
+    final response = await _dioClient.post(ApiConstants.register, data: {'firstName': firstName, 'lastName': lastName, 'email': email, 'password': password, 'role': role.toJson()});
 
     final data = response.data as Map<String, dynamic>;
-    await _secureStorageService.saveUserRole(role);
-    await _persistSession(data, fallbackRole: role);
+    await _secureStorageService.saveUserRole(role.toJson());
+    await _persistSession(data, fallbackRole: role.toJson());
 
-    final model = UserModel.fromJson(data);
-    return model.lastName.isEmpty ? model.copyWith(lastName: lastName) : model;
+    return UserModel.fromJson(data);
   }
 
   @override
-  Future<UserModel> login({
-    required String email,
-    required String password,
-    bool rememberMe = false,
-  }) async {
-    final response = await _dioClient.post(
-      ApiConstants.login,
-      data: {'email': email, 'password': password},
-    );
+  Future<bool> isEmailExist({required String email}) async {
+    final response = await _dioClient.post(ApiConstants.me, data: {'email': email});
+
+    final data = response.data as Map<String, dynamic>;
+
+    return data.isNotEmpty;
+  }
+
+  @override
+  Future<UserModel> login({required String email, required String password, bool rememberMe = false}) async {
+    final response = await _dioClient.post(ApiConstants.login, data: {'email': email, 'password': password});
 
     final data = response.data as Map<String, dynamic>;
     await _persistSession(data, rememberMe: rememberMe);
@@ -73,38 +52,26 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
   @override
   Future<UserModel> getCurrentUser() async {
-    final response = await _dioClient.get(
-      ApiConstants.currentUserEssentialData,
-    );
+    final response = await _dioClient.get(ApiConstants.me);
     final data = response.data as Map<String, dynamic>;
     return UserModel.fromJson(data);
   }
 
-  Future<void> _persistSession(
-    Map<String, dynamic> data, {
-    String? fallbackRole,
-    bool rememberMe = false,
-  }) async {
+  Future<void> _persistSession(Map<String, dynamic> data, {String? fallbackRole, bool rememberMe = false}) async {
     final accessToken = data['accessToken'] as String?;
     if (accessToken != null && accessToken.isNotEmpty) {
       await _secureStorageService.saveToken(accessToken);
     }
 
-    final refreshToken = data['refreshToken'] as String?;
-    if (refreshToken != null && refreshToken.isNotEmpty) {
-      await _secureStorageService.saveRefreshToken(refreshToken);
-    }
-
-    final userRole = data['role'] as String? ?? fallbackRole;
+    final userJson = data['user'] is Map<String, dynamic> ? data['user'] as Map<String, dynamic> : data;
+    final userRole = userJson['role'] as String? ?? fallbackRole;
     if (userRole != null && userRole.isNotEmpty) {
       await _secureStorageService.saveUserRole(userRole);
     }
 
     final expiresIn = data['expiresIn'];
     if (rememberMe && expiresIn is int) {
-      final expiresAt = DateTime.now()
-          .add(Duration(seconds: expiresIn))
-          .toIso8601String();
+      final expiresAt = DateTime.now().add(Duration(seconds: expiresIn)).toIso8601String();
       await _secureStorageService.saveTokenExpiration(expiresAt);
     }
   }

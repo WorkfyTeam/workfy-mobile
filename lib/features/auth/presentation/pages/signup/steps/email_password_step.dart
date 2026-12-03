@@ -6,14 +6,14 @@ import 'package:workbridge/core/widgets/password_strength_bar.dart';
 import 'package:workbridge/generated/l10n.dart';
 
 class EmailPasswordStep extends StatefulWidget {
-  final TextEditingController phoneOrEmailController;
+  final TextEditingController emailController;
   final TextEditingController passwordController;
   final VoidCallback onNext;
   final bool isLoading;
 
   const EmailPasswordStep({
     super.key,
-    required this.phoneOrEmailController,
+    required this.emailController,
     required this.passwordController,
     required this.onNext,
     this.isLoading = false,
@@ -82,7 +82,7 @@ class _EmailPasswordStepState extends State<EmailPasswordStep> {
 
             // Email / Phone
             AppTextField(
-              controller: widget.phoneOrEmailController,
+              controller: widget.emailController,
               label: l10n.email,
               hint: l10n.yourEmail,
               isRequired: true,

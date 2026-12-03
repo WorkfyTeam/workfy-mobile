@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:workbridge/core/enums/enums.dart';
 import 'package:workbridge/core/widgets/custom_error_widget.dart';
 import 'package:workbridge/features/auth/presentation/pages/login/login_screen.dart';
 import 'package:workbridge/features/auth/presentation/pages/signup/signup_screen.dart';
@@ -28,11 +29,19 @@ class AppRouter {
     debugLogDiagnostics: true,
     errorBuilder: (context, state) => Scaffold(
       body: SafeArea(
-        child: CustomErrorWidget(title: S.of(context).error, message: S.of(context).notFoundRoute, onRetry: () => context.go(AppRoutes.splash)),
+        child: CustomErrorWidget(
+          title: S.of(context).error,
+          message: S.of(context).notFoundRoute,
+          onRetry: () => context.go(AppRoutes.splash),
+        ),
       ),
     ),
     routes: [
-      GoRoute(path: AppRoutes.splash, name: 'splash', builder: (context, state) => const SplashScreen()),
+      GoRoute(
+        path: AppRoutes.splash,
+        name: 'splash',
+        builder: (context, state) => const SplashScreen(),
+      ),
       GoRoute(
         path: AppRoutes.login,
         name: 'login',
@@ -45,7 +54,11 @@ class AppRouter {
           },
         ),
       ),
-      GoRoute(path: AppRoutes.signup, name: 'signup', builder: (context, state) => const SignupScreen()),
+      GoRoute(
+        path: AppRoutes.signup,
+        name: 'signup',
+        builder: (context, state) => const SignupScreen(),
+      ),
       GoRoute(
         path: AppRoutes.home,
         name: 'home',
@@ -67,6 +80,8 @@ class AppRouter {
 
           if (extra is UserPath) {
             role = extra;
+          } else if (extra is Role) {
+            role = extra == Role.businessOwner ? UserPath.hire : UserPath.work;
           } else if (extra is String) {
             if (extra == 'business_owner') {
               role = UserPath.hire;
