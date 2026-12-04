@@ -27,7 +27,8 @@ class _ShimmerState extends State<Shimmer> with SingleTickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this, duration: widget.duration)..repeat();
+    _controller = AnimationController(vsync: this, duration: widget.duration)
+      ..repeat();
   }
 
   @override
@@ -46,7 +47,9 @@ class _ShimmerState extends State<Shimmer> with SingleTickerProviderStateMixin {
     if (!widget.enabled) return widget.child;
 
     final base = widget.baseColor ?? palette.tagBackground;
-    final highlight = widget.highlightColor ?? (isDark ? colors.surfaceContainerHighest : colors.surface);
+    final highlight =
+        widget.highlightColor ??
+        (isDark ? colors.surfaceContainerHighest : colors.surface);
 
     return AnimatedBuilder(
       animation: _controller,
@@ -59,7 +62,9 @@ class _ShimmerState extends State<Shimmer> with SingleTickerProviderStateMixin {
               end: Alignment.bottomRight,
               colors: [base, highlight, base],
               stops: const [0.1, 0.45, 0.9],
-              transform: _SlidingGradientTransform(slidePercent: _controller.value),
+              transform: _SlidingGradientTransform(
+                slidePercent: _controller.value,
+              ),
             ).createShader(bounds);
           },
           child: child,
@@ -77,7 +82,11 @@ class _SlidingGradientTransform extends GradientTransform {
 
   @override
   Matrix4? transform(Rect bounds, {TextDirection? textDirection}) {
-    return Matrix4.translationValues(bounds.width * (slidePercent * 2 - 1), 0.0, 0.0);
+    return Matrix4.translationValues(
+      bounds.width * (slidePercent * 2 - 1),
+      0.0,
+      0.0,
+    );
   }
 }
 
@@ -98,14 +107,18 @@ class ShimmerBox extends StatelessWidget {
   });
 
   const ShimmerBox.circle({super.key, required double size, this.color})
-      : width = size,
-        height = size,
-        borderRadius = 9999,
-        shape = const CircleBorder();
+    : width = size,
+      height = size,
+      borderRadius = 9999,
+      shape = const CircleBorder();
 
-  const ShimmerBox.pill({super.key, this.width, required this.height, this.color})
-      : borderRadius = 9999,
-        shape = const StadiumBorder();
+  const ShimmerBox.pill({
+    super.key,
+    this.width,
+    required this.height,
+    this.color,
+  }) : borderRadius = 9999,
+       shape = const StadiumBorder();
 
   @override
   Widget build(BuildContext context) {
@@ -113,8 +126,16 @@ class ShimmerBox extends StatelessWidget {
       width: width,
       height: height,
       decoration: ShapeDecoration(
-        color: color ?? Theme.of(context).extension<WorkBridgeThemeExtension>()!.tagBackground,
-        shape: shape ?? RoundedRectangleBorder(borderRadius: BorderRadius.circular(borderRadius)),
+        color:
+            color ??
+            Theme.of(
+              context,
+            ).extension<WorkBridgeThemeExtension>()!.tagBackground,
+        shape:
+            shape ??
+            RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(borderRadius),
+            ),
       ),
     );
   }
@@ -257,7 +278,11 @@ class ContractAgreementSkeleton extends StatelessWidget {
                             children: [
                               ShimmerBox(width: 50, height: 10),
                               SizedBox(height: 8),
-                              ShimmerBox(width: 36, height: 36, borderRadius: 8),
+                              ShimmerBox(
+                                width: 36,
+                                height: 36,
+                                borderRadius: 8,
+                              ),
                               SizedBox(height: 8),
                               ShimmerBox(width: 75, height: 12),
                             ],

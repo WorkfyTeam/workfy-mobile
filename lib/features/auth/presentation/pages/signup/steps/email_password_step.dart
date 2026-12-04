@@ -6,12 +6,18 @@ import 'package:workbridge/core/widgets/password_strength_bar.dart';
 import 'package:workbridge/generated/l10n.dart';
 
 class EmailPasswordStep extends StatefulWidget {
-  final TextEditingController phoneOrEmailController;
+  final TextEditingController emailController;
   final TextEditingController passwordController;
   final VoidCallback onNext;
   final bool isLoading;
 
-  const EmailPasswordStep({super.key, required this.phoneOrEmailController, required this.passwordController, required this.onNext, this.isLoading = false});
+  const EmailPasswordStep({
+    super.key,
+    required this.emailController,
+    required this.passwordController,
+    required this.onNext,
+    this.isLoading = false,
+  });
 
   @override
   State<EmailPasswordStep> createState() => _EmailPasswordStepState();
@@ -29,7 +35,7 @@ class _EmailPasswordStepState extends State<EmailPasswordStep> {
     final phoneRegex = RegExp(r'^(01[0125]\d{8}|\+?201[0125]\d{8})$');
 
     if (!emailRegex.hasMatch(trimmed) && !phoneRegex.hasMatch(trimmed)) {
-      return l10n.errorPhoneOrEmailField;
+      return l10n.errorEmailField;
     }
     return null;
   }
@@ -68,13 +74,15 @@ class _EmailPasswordStepState extends State<EmailPasswordStep> {
             Text(
               l10n.signupTitle1,
               textAlign: TextAlign.center,
-              style: textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+              style: textTheme.headlineSmall?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
             ),
             const SizedBox(height: 38),
 
             // Email / Phone
             AppTextField(
-              controller: widget.phoneOrEmailController,
+              controller: widget.emailController,
               label: l10n.email,
               hint: l10n.yourEmail,
               isRequired: true,
@@ -82,7 +90,10 @@ class _EmailPasswordStepState extends State<EmailPasswordStep> {
               keyboardType: TextInputType.emailAddress,
               textInputAction: TextInputAction.next,
               validator: (value) => _validatePhoneOrEmail(value, l10n),
-              prefixIcon: Icon(Icons.mail_outline_rounded, color: colors.outline),
+              prefixIcon: Icon(
+                Icons.mail_outline_rounded,
+                color: colors.outline,
+              ),
             ),
             const SizedBox(height: 24),
 
@@ -97,14 +108,22 @@ class _EmailPasswordStepState extends State<EmailPasswordStep> {
               textInputAction: TextInputAction.done,
               onFieldSubmitted: (_) => _handleNext(),
               validator: (value) => _validatePassword(value, l10n),
-              prefixIcon: Icon(Icons.lock_outline_rounded, color: colors.outline),
+              prefixIcon: Icon(
+                Icons.lock_outline_rounded,
+                color: colors.outline,
+              ),
             ),
             const SizedBox(height: 24),
             PasswordStrengthBar(controller: widget.passwordController),
 
             // Signup Button
             const SizedBox(height: 32),
-            AppButton.primary(text: l10n.next, trailingIcon: const Icon(Icons.arrow_forward_rounded), onPressed: _handleNext, height: 50),
+            AppButton.primary(
+              text: l10n.next,
+              trailingIcon: const Icon(Icons.arrow_forward_rounded),
+              onPressed: _handleNext,
+              height: 50,
+            ),
 
             // Login Link
             const SizedBox(height: 24),
@@ -114,11 +133,18 @@ class _EmailPasswordStepState extends State<EmailPasswordStep> {
                 Text(l10n.haveLoginAccount, style: textTheme.bodyMedium),
                 const SizedBox(width: 4),
                 TextButton(
-                  style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: Size.zero, tapTargetSize: MaterialTapTargetSize.shrinkWrap),
+                  style: TextButton.styleFrom(
+                    padding: EdgeInsets.zero,
+                    minimumSize: Size.zero,
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
                   onPressed: () => context.pop(),
                   child: Text(
                     l10n.login,
-                    style: textTheme.bodyMedium?.copyWith(color: colors.primary, fontWeight: FontWeight.bold),
+                    style: textTheme.bodyMedium?.copyWith(
+                      color: colors.primary,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
               ],

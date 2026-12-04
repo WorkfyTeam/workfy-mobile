@@ -20,7 +20,7 @@
   "confirmPasswordField": "Confirm password",
   "createSecurePassword": "Create a secure password",
   "reEnterPassword": "Re-enter your password",
-  "errorPhoneOrEmailField": "Enter a valid phone number or email",
+  "errorEmailField": "Enter a valid email",
   "errorConfirmPasswordField": "Password must be 8 length",
   "errorFieldIsEmpty": "This field can't be empty",
   "rememberCheckbox": "Remember me",
@@ -88,5 +88,47 @@
   "errorCouldNotConnect": "Error: Couldn't connect",
   "makeSureInternetConnection": "Check your internet connection and try again",
   "error": "Error",
-  "whatWeCallYouSignup": "What shall we call you?"
+  "whatWeCallYouSignup": "What shall we call you?",
+  "passwordStrength": "Password Strength",
+  "passwordRuleMinLength": "8+ characters",
+  "passwordRuleNumberOrSymbol": "Contains number or symbol",
+  "passwordRuleUpperAndLower": "Upper & lower case",
+  "home": "Home",
+  "saved": "Saved",
+  "applications": "Applications",
+  "messages": "Messages",
+  "profile": "Profile",
+  "completeYourProfile": "Complete Your Profile",
+  "basicInformation": "Basic Information",
+  "PreferencesSkills": "Preferences & Skills",
+  "jobPreferencesSkills": "Job Preferences & Skills",
+  "jobPreferencesSkillsSubtitle": "including the fields and skills you have mastered in each area.",
+  "requiredDocuments": "Required Documents",
+  "uploadDocuments": "Upload Documents",
+  "requiredDocumentsSubtitle": "Please upload clear photos to verify your identity",
+  "nationalIDCard": "National ID Card",
+  "uploadID": "Upload ID Card",
+  "criminalRecord": "Criminal Record",
+  "uploadFile": "Upload File",
+  "supportedFormats": "Supported formats: JPG, PNG, PDF (Max 5MB each)",
+  "city": "City",
+  "selectYourLocation": "Select Your Location",
+  "phoneNumber": "Phone Number",
+  "gender": "Gender",
+  "selectYourGender": "Select Your Gender",
+  "mainSkill": "Main Skill",
+  "skill": "Skill {skillNum}",
+  "@skillNum": {
+    "placeholders": {
+      "skillNum": {
+        "type": "int"
+      }
+    }
+  },
+  "addAnotherSkill": "Add another skill",
+  "dateOfBirth": "Date of Birth",
+  "save": "Save",
+  "skipForNow": "Skip for now",
+  "networkConnectionError": "Network connection error",
+  "somethingWentWrong": "Something went wrong"
 }

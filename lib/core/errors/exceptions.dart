@@ -1,24 +1,38 @@
-class ServerException implements Exception {
+import 'package:equatable/equatable.dart';
+
+abstract class AppException extends Equatable implements Exception {
   final String? message;
+
+  const AppException({this.message});
+
+  @override
+  List<Object?> get props => [message];
+
+  @override
+  bool? get stringify => true;
+}
+
+class ServerException extends AppException {
   final int? statusCode;
 
-  ServerException({this.message, this.statusCode});
+  const ServerException({super.message, this.statusCode});
+
+  @override
+  List<Object?> get props => [message, statusCode];
 }
 
-class CacheException implements Exception {
-  final String? message;
-
-  CacheException({this.message});
+class ConflictException extends ServerException {
+  const ConflictException({super.message}) : super(statusCode: 409);
 }
 
-class NetworkException implements Exception {
-  final String? message;
-
-  NetworkException({this.message});
+class CacheException extends AppException {
+  const CacheException({super.message});
 }
 
-class UnauthorizedException implements Exception {
-  final String? message;
+class NetworkException extends AppException {
+  const NetworkException({super.message});
+}
 
-  UnauthorizedException({this.message});
+class UnauthorizedException extends AppException {
+  const UnauthorizedException({super.message});
 }

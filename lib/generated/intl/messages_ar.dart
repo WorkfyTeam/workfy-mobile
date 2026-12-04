@@ -20,16 +20,30 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'ar';
 
-  static String m0(step, finalStep) => "الخطوة ${step} من ${finalStep}";
+  static String m0(skillNum) => "المهارة ${skillNum}";
 
-  static String m1(userName) => "أهلاً بعودتك، ${userName}!";
+  static String m1(step, finalStep) => "الخطوة ${step} من ${finalStep}";
+
+  static String m2(userName) => "أهلاً بعودتك، ${userName}!";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "PreferencesSkills": MessageLookupByLibrary.simpleMessage(
+      "التفضيلات والمهارات",
+    ),
+    "addAnotherSkill": MessageLookupByLibrary.simpleMessage("أضف مهارة أخرى"),
     "appName": MessageLookupByLibrary.simpleMessage("WorkBridge"),
     "appTitle": MessageLookupByLibrary.simpleMessage("منصة WorkBridge"),
+    "applications": MessageLookupByLibrary.simpleMessage("الطلبات"),
+    "basicInformation": MessageLookupByLibrary.simpleMessage(
+      "المعلومات الأساسية",
+    ),
     "changeLanguage": MessageLookupByLibrary.simpleMessage("تغيير اللغة"),
     "choosePath": MessageLookupByLibrary.simpleMessage("اختر مسارك"),
+    "city": MessageLookupByLibrary.simpleMessage("المدينة"),
+    "completeYourProfile": MessageLookupByLibrary.simpleMessage(
+      "أكمل ملفك الشخصي",
+    ),
     "confirmPasswordField": MessageLookupByLibrary.simpleMessage(
       "تأكيد كلمة المرور",
     ),
@@ -43,6 +57,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "createSecurePassword": MessageLookupByLibrary.simpleMessage(
       "أنشئ كلمة مرور آمنة",
     ),
+    "criminalRecord": MessageLookupByLibrary.simpleMessage("السجل الجنائي"),
+    "dateOfBirth": MessageLookupByLibrary.simpleMessage("تاريخ الميلاد"),
     "egyptPhoneCode": MessageLookupByLibrary.simpleMessage("مصر (+20)"),
     "email": MessageLookupByLibrary.simpleMessage("البريد الإلكتروني"),
     "emailAddress": MessageLookupByLibrary.simpleMessage(
@@ -59,15 +75,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "errorCouldNotConnect": MessageLookupByLibrary.simpleMessage(
       "خطأ: تعذّر الاتصال",
     ),
+    "errorEmailField": MessageLookupByLibrary.simpleMessage(
+      "أدخل بريدًا إلكترونيًا صالحًا",
+    ),
     "errorFieldIsEmpty": MessageLookupByLibrary.simpleMessage(
       "لا يمكن ترك هذا الحقل فارغًا",
     ),
     "errorNameField": MessageLookupByLibrary.simpleMessage("الاسم غير صالح"),
-    "errorPhoneOrEmailField": MessageLookupByLibrary.simpleMessage(
-      "أدخل رقم هاتف أو بريدًا إلكترونيًا صالحًا",
-    ),
     "firstName": MessageLookupByLibrary.simpleMessage("الاسم الأول"),
     "forgotPassword": MessageLookupByLibrary.simpleMessage("نسيت كلمة المرور؟"),
+    "gender": MessageLookupByLibrary.simpleMessage("الجنس"),
     "haveLoginAccount": MessageLookupByLibrary.simpleMessage(
       "هل أنت مسجّل بالفعل؟",
     ),
@@ -78,6 +95,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "إذا كنت صاحب عمل أو مقاولًا",
     ),
     "hirePathTitle": MessageLookupByLibrary.simpleMessage("أريد التوظيف"),
+    "home": MessageLookupByLibrary.simpleMessage("الرئيسية"),
+    "jobPreferencesSkills": MessageLookupByLibrary.simpleMessage(
+      "تفضيلات الوظائف والمهارات",
+    ),
+    "jobPreferencesSkillsSubtitle": MessageLookupByLibrary.simpleMessage(
+      "بما في ذلك المجالات والمهارات التي أتقنتها في كل مجال.",
+    ),
     "jobs": MessageLookupByLibrary.simpleMessage("الوظائف"),
     "lastName": MessageLookupByLibrary.simpleMessage("اسم العائلة"),
     "login": MessageLookupByLibrary.simpleMessage("الدخول"),
@@ -87,8 +111,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "loginSubtitle": MessageLookupByLibrary.simpleMessage(
       "مرحباً بعودتك! سجل الدخول للوصول إلى وظائفك، والخدمات",
     ),
+    "mainSkill": MessageLookupByLibrary.simpleMessage("المهارة الرئيسية"),
     "makeSureInternetConnection": MessageLookupByLibrary.simpleMessage(
       "تحقق من اتصالك بالإنترنت وحاول مرة أخرى",
+    ),
+    "messages": MessageLookupByLibrary.simpleMessage("الرسائل"),
+    "nationalIDCard": MessageLookupByLibrary.simpleMessage(
+      "بطاقة الرقم القومي",
+    ),
+    "networkConnectionError": MessageLookupByLibrary.simpleMessage(
+      "خطأ في الاتصال بالشبكة",
     ),
     "networkError": MessageLookupByLibrary.simpleMessage(
       "يرجى التحقق من الاتصال بالإنترنت",
@@ -101,6 +133,17 @@ class MessageLookup extends MessageLookupByLibrary {
       "يبدو أنك ضللت الطريق!",
     ),
     "passwordField": MessageLookupByLibrary.simpleMessage("كلمة المرور"),
+    "passwordRuleMinLength": MessageLookupByLibrary.simpleMessage(
+      "8 أحرف فأكثر",
+    ),
+    "passwordRuleNumberOrSymbol": MessageLookupByLibrary.simpleMessage(
+      "يحتوي على رقم أو رمز",
+    ),
+    "passwordRuleUpperAndLower": MessageLookupByLibrary.simpleMessage(
+      "أحرف كبيرة وصغيرة",
+    ),
+    "passwordStrength": MessageLookupByLibrary.simpleMessage("قوة كلمة المرور"),
+    "phoneNumber": MessageLookupByLibrary.simpleMessage("رقم الهاتف"),
     "phoneOrEmailField": MessageLookupByLibrary.simpleMessage(
       "رقم الهاتف أو البريد إلكتروني",
     ),
@@ -108,14 +151,25 @@ class MessageLookup extends MessageLookupByLibrary {
       "01● ●●● ●●●● أو البريد الإلكتروني",
     ),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("سياسة الخصوصية"),
+    "profile": MessageLookupByLibrary.simpleMessage("الملف الشخصي"),
     "reEnterPassword": MessageLookupByLibrary.simpleMessage(
       "أعد إدخال كلمة المرور",
     ),
     "rememberCheckbox": MessageLookupByLibrary.simpleMessage("تذكرني"),
+    "requiredDocuments": MessageLookupByLibrary.simpleMessage(
+      "المستندات المطلوبة",
+    ),
+    "requiredDocumentsSubtitle": MessageLookupByLibrary.simpleMessage(
+      "يرجى رفع صور واضحة للتحقق من هويتك",
+    ),
     "retry": MessageLookupByLibrary.simpleMessage("إعادة المحاولة"),
+    "save": MessageLookupByLibrary.simpleMessage("حفظ"),
+    "saved": MessageLookupByLibrary.simpleMessage("المحفوظات"),
     "searchJobs": MessageLookupByLibrary.simpleMessage(
       "ابحث عن وظيفة، مهارة، أو شركة...",
     ),
+    "selectYourGender": MessageLookupByLibrary.simpleMessage("اختر جنسك"),
+    "selectYourLocation": MessageLookupByLibrary.simpleMessage("اختر موقعك"),
     "serverError": MessageLookupByLibrary.simpleMessage(
       "حدث خطأ في الاتصال بالسيرفر",
     ),
@@ -143,6 +197,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "signupTitle3BusinessProfile": MessageLookupByLibrary.simpleMessage(
       "إعداد ملف النشاط التجاري",
     ),
+    "skill": m0,
+    "skipForNow": MessageLookupByLibrary.simpleMessage("تخطي الآن"),
+    "somethingWentWrong": MessageLookupByLibrary.simpleMessage("حدث خطأ ما"),
     "splashLoadingState1": MessageLookupByLibrary.simpleMessage(
       "بدء WorkBridge",
     ),
@@ -156,12 +213,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "splashLoadingStateDefault": MessageLookupByLibrary.simpleMessage(
       "جارٍ الإعداد...",
     ),
-    "step": m0,
+    "step": m1,
     "step1": MessageLookupByLibrary.simpleMessage("بيانات اعتماد الحساب"),
     "step2": MessageLookupByLibrary.simpleMessage("اختر دورك"),
     "step3": MessageLookupByLibrary.simpleMessage("البيانات الشخصية"),
+    "supportedFormats": MessageLookupByLibrary.simpleMessage(
+      "الصيغ المدعومة: JPG وPNG وPDF (بحد أقصى 5MB لكل ملف)",
+    ),
     "termsOfService": MessageLookupByLibrary.simpleMessage("إتفاقية الإستخدام"),
-    "welcomeUser": m1,
+    "uploadDocuments": MessageLookupByLibrary.simpleMessage("رفع المستندات"),
+    "uploadFile": MessageLookupByLibrary.simpleMessage("رفع ملف"),
+    "uploadID": MessageLookupByLibrary.simpleMessage("ارفع بطاقة الهوية"),
+    "welcomeUser": m2,
     "whatWeCallYouSignup": MessageLookupByLibrary.simpleMessage(
       "بماذا نناديك؟",
     ),

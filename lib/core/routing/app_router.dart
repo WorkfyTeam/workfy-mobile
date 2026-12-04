@@ -1,45 +1,116 @@
-// lib/core/routing/app_router.dart
-import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:workbridge/core/enums/enums.dart';
+import 'package:workbridge/core/widgets/custom_error_widget.dart';
+import 'package:workbridge/features/auth/presentation/pages/login/login_screen.dart';
+import 'package:workbridge/features/auth/presentation/pages/signup/signup_screen.dart';
+import 'package:workbridge/features/auth/presentation/pages/signup/steps/choose_path_step.dart';
+import 'package:workbridge/features/complete_profile_details/presentation/complete_profile_details.dart';
+import 'package:workbridge/features/home/presentation/pages/home_screen.dart';
+import 'package:workbridge/features/jobs/domain/entities/job_entity.dart';
+import 'package:workbridge/features/jobs/presentation/pages/apply_to_job_screen.dart';
+import 'package:workbridge/features/jobs/presentation/pages/post_job_screen.dart';
+import 'package:workbridge/features/splash/presentation/pages/splash_screen.dart';
 import 'package:workbridge/generated/l10n.dart';
 
-import 'package:workbridge/features/auth/presentation/pages/login/login_screen.dart';
-import 'package:workbridge/features/auth/presentation/pages/signup/steps/choose_path.dart';
-import 'package:workbridge/features/auth/presentation/pages/signup/signup_screen.dart';
-import 'package:workbridge/features/home/presentation/pages/home_screen.dart';
-import 'package:workbridge/features/splash/presentation/pages/splash_screen.dart';
-
 abstract class AppRoutes {
-  static const String splash = '/splash';
+  static const String splash = '/';
   static const String login = '/login';
-  static const String choosePath = '/choose_path';
   static const String signup = '/signup';
   static const String home = '/home';
-  static const String jobDetails = '/job-details';
+  static const String completeProfileDetails = '/complete-profile-details';
+  static const String postJob = '/post-job';
+  static const String applyToJob = '/jobs/apply';
 }
 
-final GoRouter appRouter = GoRouter(
-  initialLocation: AppRoutes.splash,
+class AppRouter {
+  static final GoRouter router = GoRouter(
+    initialLocation: AppRoutes.splash,
+    debugLogDiagnostics: true,
+    errorBuilder: (context, state) => Scaffold(
+      body: SafeArea(
+        child: CustomErrorWidget(
+          title: S.of(context).error,
+          message: S.of(context).notFoundRoute,
+          onRetry: () => context.go(AppRoutes.splash),
+        ),
+      ),
+    ),
+    routes: [
+      GoRoute(
+        path: AppRoutes.splash,
+        name: 'splash',
+        builder: (context, state) => const SplashScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.login,
+        name: 'login',
+        pageBuilder: (context, state) => CustomTransitionPage(
+          key: state.pageKey,
+          child: const LoginScreen(),
+          transitionDuration: const Duration(milliseconds: 300),
+          transitionsBuilder: (context, animation, secondaryAnimation, child) {
+            return FadeTransition(opacity: animation, child: child);
+          },
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.signup,
+        name: 'signup',
+        builder: (context, state) => const SignupScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.home,
+        name: 'home',
+        pageBuilder: (context, state) => CustomTransitionPage(
+          key: state.pageKey,
+          child: const HomeScreen(),
+          transitionDuration: const Duration(milliseconds: 300),
+          transitionsBuilder: (context, animation, secondaryAnimation, child) {
+            return FadeTransition(opacity: animation, child: child);
+          },
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.completeProfileDetails,
+        name: 'completeProfileDetails',
+        pageBuilder: (context, state) {
+          final extra = state.extra;
+          UserPath role = UserPath.work;
 
-  errorBuilder: (context, state) {
-    final l10n = S.of(context);
-    return Scaffold(body: Center(child: Text('${l10n.notFoundRoute} ${state.error}')));
-  },
+          if (extra is UserPath) {
+            role = extra;
+          } else if (extra is Role) {
+            role = extra == Role.businessOwner ? UserPath.hire : UserPath.work;
+          } else if (extra is String) {
+            if (extra == 'business_owner') {
+              role = UserPath.hire;
+            } else {
+              role = UserPath.work;
+            }
+          }
 
-  routes: [
-    GoRoute(path: AppRoutes.splash, name: 'splash', builder: (context, state) => const SplashScreen()),
-    GoRoute(path: AppRoutes.login, name: 'login', builder: (context, state) => const LoginScreen()),
-    GoRoute(path: AppRoutes.choosePath, name: 'choose_path', builder: (context, state) => const ChoosePathScreen()),
-    GoRoute(path: AppRoutes.signup, name: 'signup', builder: (context, state) => SignupScreen()),
-    GoRoute(path: AppRoutes.home, name: 'home', builder: (context, state) => const HomeScreen()),
-    // (Path Parameters / Extra Object)
-    // GoRoute(
-    //   path: '${AppRoutes.jobDetails}/:id',
-    //   name: 'jobDetails',
-    //   builder: (context, state) {
-    //     final jobId = state.pathParameters['id']!;
-    //     return JobDetailsScreen(jobId: jobId);
-    //   },
-    // ),
-  ],
-);
+          return CustomTransitionPage(
+            key: state.pageKey,
+            child: CompleteProfileDetails(role: role),
+            transitionDuration: const Duration(milliseconds: 300),
+            transitionsBuilder: (context, animation, secondaryAnimation, child) {
+              return FadeTransition(opacity: animation, child: child);
+            },
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.postJob,
+        name: 'postJob',
+        builder: (context, state) => const PostJobScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.applyToJob,
+        name: 'applyToJob',
+        builder: (context, state) =>
+            ApplyToJobScreen(job: state.extra! as JobEntity),
+      ),
+    ],
+  );
+}

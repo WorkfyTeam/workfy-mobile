@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:workbridge/core/theme/theme_extension.dart';
+import 'package:workbridge/generated/l10n.dart';
 
 /// A reusable password strength indicator widget that tracks password complexity
 /// (minimum length, numbers/symbols, uppercase and lowercase letters) in real-time.
@@ -10,7 +11,7 @@ class PasswordStrengthBar extends StatefulWidget {
   const PasswordStrengthBar({
     super.key,
     required this.controller,
-    this.labelText = 'Password Strength',
+    this.labelText,
   });
 
   @override
@@ -67,14 +68,16 @@ class _PasswordStrengthBarState extends State<PasswordStrengthBar> {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final colors = Theme.of(context).colorScheme;
+    final l10n = S.of(context);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (widget.labelText != null) ...[
-          Text(widget.labelText!, style: textTheme.labelMedium),
-          const SizedBox(height: 6),
-        ],
+        Text(
+          widget.labelText ?? l10n.passwordStrength,
+          style: textTheme.labelMedium,
+        ),
+        const SizedBox(height: 6),
 
         // 4 Strength Bars
         Row(
@@ -87,7 +90,9 @@ class _PasswordStrengthBarState extends State<PasswordStrengthBar> {
                 height: 5,
                 margin: EdgeInsets.only(right: index < 3 ? 6 : 0),
                 decoration: BoxDecoration(
-                  color: isFilled ? colors.tertiary : colors.outline.withValues(alpha: 0.3),
+                  color: isFilled
+                      ? colors.tertiary
+                      : colors.outline.withValues(alpha: 0.3),
                   borderRadius: BorderRadius.circular(10),
                 ),
               ),
@@ -102,9 +107,12 @@ class _PasswordStrengthBarState extends State<PasswordStrengthBar> {
           spacing: 6,
           runSpacing: 6,
           children: [
-            _buildRuleBadge("8+ characters", _hasMinLength),
-            _buildRuleBadge("Contains number or symbol", _hasNumberOrSymbol),
-            _buildRuleBadge("Upper & lower case", _hasUpperAndLower),
+            _buildRuleBadge(l10n.passwordRuleMinLength, _hasMinLength),
+            _buildRuleBadge(
+              l10n.passwordRuleNumberOrSymbol,
+              _hasNumberOrSymbol,
+            ),
+            _buildRuleBadge(l10n.passwordRuleUpperAndLower, _hasUpperAndLower),
           ],
         ),
       ],
@@ -127,11 +135,7 @@ class _PasswordStrengthBarState extends State<PasswordStrengthBar> {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (isMet) ...[
-            Icon(
-              Icons.check,
-              size: 14,
-              color: palette.matchForeground,
-            ),
+            Icon(Icons.check, size: 14, color: palette.matchForeground),
             const SizedBox(width: 4),
           ],
           Text(

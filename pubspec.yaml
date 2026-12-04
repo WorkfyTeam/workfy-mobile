@@ -1,5 +1,5 @@
 name: workbridge
-description: "WorkBridge is a mobile application connecting job seekers, employers, and service requesters. Users can discover opportunities, apply or send proposals, manage contracts, and communicate through real-time messaging."
+description: "WorkBridge is a mobile application connecting job seekers, business owners, and service requesters. Users can discover opportunities, apply or send proposals, manage contracts, and communicate through real-time messaging."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.0+1
+version: 2.1.2
 
 environment:
   sdk: ^3.12.2
@@ -52,6 +52,7 @@ dependencies:
   material_ui: ^1.11.1
   cupertino_ui: ^1.1.7
   http: ^1.6.0
+  permission_handler: ^13.0.2
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -85,6 +86,7 @@ flutter:
     - assets/icon/dot/logo_dot_no_bg.png
     - assets/icon/text/logo_text_no_bg.png
     - assets/icon/dot/logo_dot_white_w_colored_dot_no_bg.png
+    - assets/images/user_profile.png
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
 

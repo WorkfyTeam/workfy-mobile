@@ -20,16 +20,32 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'en';
 
-  static String m0(step, finalStep) => "Step ${step} of ${finalStep}";
+  static String m0(skillNum) => "Skill ${skillNum}";
 
-  static String m1(userName) => "Welcome back, ${userName}!";
+  static String m1(step, finalStep) => "Step ${step} of ${finalStep}";
+
+  static String m2(userName) => "Welcome back, ${userName}!";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "PreferencesSkills": MessageLookupByLibrary.simpleMessage(
+      "Preferences & Skills",
+    ),
+    "addAnotherSkill": MessageLookupByLibrary.simpleMessage(
+      "Add another skill",
+    ),
     "appName": MessageLookupByLibrary.simpleMessage("WorkBridge"),
     "appTitle": MessageLookupByLibrary.simpleMessage("WorkBridge Platform"),
+    "applications": MessageLookupByLibrary.simpleMessage("Applications"),
+    "basicInformation": MessageLookupByLibrary.simpleMessage(
+      "Basic Information",
+    ),
     "changeLanguage": MessageLookupByLibrary.simpleMessage("Change language"),
     "choosePath": MessageLookupByLibrary.simpleMessage("Choose your path"),
+    "city": MessageLookupByLibrary.simpleMessage("City"),
+    "completeYourProfile": MessageLookupByLibrary.simpleMessage(
+      "Complete Your Profile",
+    ),
     "confirmPasswordField": MessageLookupByLibrary.simpleMessage(
       "Confirm password",
     ),
@@ -43,6 +59,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "createSecurePassword": MessageLookupByLibrary.simpleMessage(
       "Create a secure password",
     ),
+    "criminalRecord": MessageLookupByLibrary.simpleMessage("Criminal Record"),
+    "dateOfBirth": MessageLookupByLibrary.simpleMessage("Date of Birth"),
     "egyptPhoneCode": MessageLookupByLibrary.simpleMessage("Egypt (+20)"),
     "email": MessageLookupByLibrary.simpleMessage("Email"),
     "emailAddress": MessageLookupByLibrary.simpleMessage("Email Address"),
@@ -57,15 +75,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "errorCouldNotConnect": MessageLookupByLibrary.simpleMessage(
       "Error: Couldn\'t connect",
     ),
+    "errorEmailField": MessageLookupByLibrary.simpleMessage(
+      "Enter a valid email",
+    ),
     "errorFieldIsEmpty": MessageLookupByLibrary.simpleMessage(
       "This field can\'t be empty",
     ),
     "errorNameField": MessageLookupByLibrary.simpleMessage("Name is invalid"),
-    "errorPhoneOrEmailField": MessageLookupByLibrary.simpleMessage(
-      "Enter a valid phone number or email",
-    ),
     "firstName": MessageLookupByLibrary.simpleMessage("First name"),
     "forgotPassword": MessageLookupByLibrary.simpleMessage("Forgot password?"),
+    "gender": MessageLookupByLibrary.simpleMessage("Gender"),
     "haveLoginAccount": MessageLookupByLibrary.simpleMessage(
       "Already Registered?",
     ),
@@ -76,6 +95,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "If you are a Business owner or a Contractor",
     ),
     "hirePathTitle": MessageLookupByLibrary.simpleMessage("I Want to Hire"),
+    "home": MessageLookupByLibrary.simpleMessage("Home"),
+    "jobPreferencesSkills": MessageLookupByLibrary.simpleMessage(
+      "Job Preferences & Skills",
+    ),
+    "jobPreferencesSkillsSubtitle": MessageLookupByLibrary.simpleMessage(
+      "including the fields and skills you have mastered in each area.",
+    ),
     "jobs": MessageLookupByLibrary.simpleMessage("Jobs"),
     "lastName": MessageLookupByLibrary.simpleMessage("Last name"),
     "login": MessageLookupByLibrary.simpleMessage("Log in"),
@@ -85,8 +111,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "loginSubtitle": MessageLookupByLibrary.simpleMessage(
       "Welcome back! Sign in to access your jobs, gigs, and services",
     ),
+    "mainSkill": MessageLookupByLibrary.simpleMessage("Main Skill"),
     "makeSureInternetConnection": MessageLookupByLibrary.simpleMessage(
       "Check your internet connection and try again",
+    ),
+    "messages": MessageLookupByLibrary.simpleMessage("Messages"),
+    "nationalIDCard": MessageLookupByLibrary.simpleMessage("National ID Card"),
+    "networkConnectionError": MessageLookupByLibrary.simpleMessage(
+      "Network connection error",
     ),
     "networkError": MessageLookupByLibrary.simpleMessage(
       "Please check your internet connection",
@@ -99,6 +131,19 @@ class MessageLookup extends MessageLookupByLibrary {
       "Looks like you got lost!",
     ),
     "passwordField": MessageLookupByLibrary.simpleMessage("Password"),
+    "passwordRuleMinLength": MessageLookupByLibrary.simpleMessage(
+      "8+ characters",
+    ),
+    "passwordRuleNumberOrSymbol": MessageLookupByLibrary.simpleMessage(
+      "Contains number or symbol",
+    ),
+    "passwordRuleUpperAndLower": MessageLookupByLibrary.simpleMessage(
+      "Upper & lower case",
+    ),
+    "passwordStrength": MessageLookupByLibrary.simpleMessage(
+      "Password Strength",
+    ),
+    "phoneNumber": MessageLookupByLibrary.simpleMessage("Phone Number"),
     "phoneOrEmailField": MessageLookupByLibrary.simpleMessage(
       "Phone number or email",
     ),
@@ -106,13 +151,28 @@ class MessageLookup extends MessageLookupByLibrary {
       "01● ●●● ●●●● or email",
     ),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("Privacy Policy"),
+    "profile": MessageLookupByLibrary.simpleMessage("Profile"),
     "reEnterPassword": MessageLookupByLibrary.simpleMessage(
       "Re-enter your password",
     ),
     "rememberCheckbox": MessageLookupByLibrary.simpleMessage("Remember me"),
+    "requiredDocuments": MessageLookupByLibrary.simpleMessage(
+      "Required Documents",
+    ),
+    "requiredDocumentsSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Please upload clear photos to verify your identity",
+    ),
     "retry": MessageLookupByLibrary.simpleMessage("Retry"),
+    "save": MessageLookupByLibrary.simpleMessage("Save"),
+    "saved": MessageLookupByLibrary.simpleMessage("Saved"),
     "searchJobs": MessageLookupByLibrary.simpleMessage(
       "Search jobs, skills, or companies...",
+    ),
+    "selectYourGender": MessageLookupByLibrary.simpleMessage(
+      "Select Your Gender",
+    ),
+    "selectYourLocation": MessageLookupByLibrary.simpleMessage(
+      "Select Your Location",
     ),
     "serverError": MessageLookupByLibrary.simpleMessage(
       "A server error occurred",
@@ -143,6 +203,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "signupTitle3BusinessProfile": MessageLookupByLibrary.simpleMessage(
       "Set Up Business Profile",
     ),
+    "skill": m0,
+    "skipForNow": MessageLookupByLibrary.simpleMessage("Skip for now"),
+    "somethingWentWrong": MessageLookupByLibrary.simpleMessage(
+      "Something went wrong",
+    ),
     "splashLoadingState1": MessageLookupByLibrary.simpleMessage(
       "Starting WorkBridge",
     ),
@@ -156,12 +221,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "splashLoadingStateDefault": MessageLookupByLibrary.simpleMessage(
       "Initializing...",
     ),
-    "step": m0,
+    "step": m1,
     "step1": MessageLookupByLibrary.simpleMessage("Account Credentials"),
     "step2": MessageLookupByLibrary.simpleMessage("Select Your Role"),
     "step3": MessageLookupByLibrary.simpleMessage("Personal Details"),
+    "supportedFormats": MessageLookupByLibrary.simpleMessage(
+      "Supported formats: JPG, PNG, PDF (Max 5MB each)",
+    ),
     "termsOfService": MessageLookupByLibrary.simpleMessage("Terms of Service"),
-    "welcomeUser": m1,
+    "uploadDocuments": MessageLookupByLibrary.simpleMessage("Upload Documents"),
+    "uploadFile": MessageLookupByLibrary.simpleMessage("Upload File"),
+    "uploadID": MessageLookupByLibrary.simpleMessage("Upload ID Card"),
+    "welcomeUser": m2,
     "whatWeCallYouSignup": MessageLookupByLibrary.simpleMessage(
       "What shall we call you?",
     ),

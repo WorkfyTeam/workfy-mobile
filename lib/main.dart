@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -13,6 +15,12 @@ import 'package:workbridge/injection_container.dart' as di;
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Ensure system status bar overlays remain visible
+  SystemChrome.setEnabledSystemUIMode(
+    SystemUiMode.manual,
+    overlays: SystemUiOverlay.values,
+  );
 
   await Hive.initFlutter();
   await di.init();
@@ -49,34 +57,48 @@ class _WorkBridgeMaterialApp extends StatelessWidget {
 
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
-      themeMode: ThemeMode.light, // Change to use 'themeMode' to follow system and settings
+
+      /// Later (At Production): Change to 'themeMode' to modify theme and match system
+      themeMode: ThemeMode.light,
 
       locale: currentLocale,
       supportedLocales: S.delegate.supportedLocales,
-      localizationsDelegates: [S.delegate, GlobalMaterialLocalizations.delegate],
+      localizationsDelegates: [
+        S.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ],
 
       builder: (context, child) {
         final brightness = themeMode == ThemeMode.system
             ? MediaQuery.platformBrightnessOf(context)
             : themeMode == ThemeMode.dark
-            ? Brightness.dark
-            : Brightness.light;
+                ? Brightness.dark
+                : Brightness.light;
 
         final isDark = brightness == Brightness.dark;
 
         return AnnotatedRegion<SystemUiOverlayStyle>(
           value: SystemUiOverlayStyle(
-            statusBarColor: Colors.transparent,
-            statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
+            statusBarColor: isDark ? AppColors.darkBackground : AppColors.lightSurfaceHighest,
+            statusBarIconBrightness: isDark
+                ? Brightness.light
+                : Brightness.dark,
             statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
-            systemNavigationBarColor: isDark ? AppColors.darkBackground : AppColors.lightBackground,
-            systemNavigationBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
+            systemStatusBarContrastEnforced: true,
+            systemNavigationBarColor: isDark
+                ? AppColors.darkBackground
+                : AppColors.lightBackground,
+            systemNavigationBarIconBrightness: isDark
+                ? Brightness.light
+                : Brightness.dark,
+            systemNavigationBarContrastEnforced: false,
           ),
           child: child ?? const SizedBox.shrink(),
         );
       },
 
-      routerConfig: appRouter,
+      routerConfig: AppRouter.router,
     );
   }
 }

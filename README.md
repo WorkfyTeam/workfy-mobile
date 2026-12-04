@@ -1,6 +1,6 @@
 # workbridge
 
-WorkBridge is a mobile application connecting job seekers, employers, and service requesters. Users can discover opportunities, apply or send proposals, manage contracts, and communicate through real-time messaging.
+WorkBridge is a mobile application connecting job seekers, business owners, and service requesters. Users can discover opportunities, apply or send proposals, manage contracts, and communicate through real-time messaging.
 
 ## Getting Started
 

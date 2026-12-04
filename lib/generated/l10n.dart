@@ -240,11 +240,11 @@ class S {
     );
   }
 
-  /// `Enter a valid phone number or email`
-  String get errorPhoneOrEmailField {
+  /// `Enter a valid email`
+  String get errorEmailField {
     return Intl.message(
-      'Enter a valid phone number or email',
-      name: 'errorPhoneOrEmailField',
+      'Enter a valid email',
+      name: 'errorEmailField',
       desc: '',
       args: [],
     );
@@ -705,6 +705,301 @@ class S {
     return Intl.message(
       'What shall we call you?',
       name: 'whatWeCallYouSignup',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Password Strength`
+  String get passwordStrength {
+    return Intl.message(
+      'Password Strength',
+      name: 'passwordStrength',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `8+ characters`
+  String get passwordRuleMinLength {
+    return Intl.message(
+      '8+ characters',
+      name: 'passwordRuleMinLength',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Contains number or symbol`
+  String get passwordRuleNumberOrSymbol {
+    return Intl.message(
+      'Contains number or symbol',
+      name: 'passwordRuleNumberOrSymbol',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Upper & lower case`
+  String get passwordRuleUpperAndLower {
+    return Intl.message(
+      'Upper & lower case',
+      name: 'passwordRuleUpperAndLower',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Home`
+  String get home {
+    return Intl.message('Home', name: 'home', desc: '', args: []);
+  }
+
+  /// `Saved`
+  String get saved {
+    return Intl.message('Saved', name: 'saved', desc: '', args: []);
+  }
+
+  /// `Applications`
+  String get applications {
+    return Intl.message(
+      'Applications',
+      name: 'applications',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Messages`
+  String get messages {
+    return Intl.message('Messages', name: 'messages', desc: '', args: []);
+  }
+
+  /// `Profile`
+  String get profile {
+    return Intl.message('Profile', name: 'profile', desc: '', args: []);
+  }
+
+  /// `Complete Your Profile`
+  String get completeYourProfile {
+    return Intl.message(
+      'Complete Your Profile',
+      name: 'completeYourProfile',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Basic Information`
+  String get basicInformation {
+    return Intl.message(
+      'Basic Information',
+      name: 'basicInformation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Preferences & Skills`
+  String get PreferencesSkills {
+    return Intl.message(
+      'Preferences & Skills',
+      name: 'PreferencesSkills',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Job Preferences & Skills`
+  String get jobPreferencesSkills {
+    return Intl.message(
+      'Job Preferences & Skills',
+      name: 'jobPreferencesSkills',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `including the fields and skills you have mastered in each area.`
+  String get jobPreferencesSkillsSubtitle {
+    return Intl.message(
+      'including the fields and skills you have mastered in each area.',
+      name: 'jobPreferencesSkillsSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Required Documents`
+  String get requiredDocuments {
+    return Intl.message(
+      'Required Documents',
+      name: 'requiredDocuments',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Upload Documents`
+  String get uploadDocuments {
+    return Intl.message(
+      'Upload Documents',
+      name: 'uploadDocuments',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please upload clear photos to verify your identity`
+  String get requiredDocumentsSubtitle {
+    return Intl.message(
+      'Please upload clear photos to verify your identity',
+      name: 'requiredDocumentsSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `National ID Card`
+  String get nationalIDCard {
+    return Intl.message(
+      'National ID Card',
+      name: 'nationalIDCard',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Upload ID Card`
+  String get uploadID {
+    return Intl.message('Upload ID Card', name: 'uploadID', desc: '', args: []);
+  }
+
+  /// `Criminal Record`
+  String get criminalRecord {
+    return Intl.message(
+      'Criminal Record',
+      name: 'criminalRecord',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Upload File`
+  String get uploadFile {
+    return Intl.message('Upload File', name: 'uploadFile', desc: '', args: []);
+  }
+
+  /// `Supported formats: JPG, PNG, PDF (Max 5MB each)`
+  String get supportedFormats {
+    return Intl.message(
+      'Supported formats: JPG, PNG, PDF (Max 5MB each)',
+      name: 'supportedFormats',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `City`
+  String get city {
+    return Intl.message('City', name: 'city', desc: '', args: []);
+  }
+
+  /// `Select Your Location`
+  String get selectYourLocation {
+    return Intl.message(
+      'Select Your Location',
+      name: 'selectYourLocation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Phone Number`
+  String get phoneNumber {
+    return Intl.message(
+      'Phone Number',
+      name: 'phoneNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Gender`
+  String get gender {
+    return Intl.message('Gender', name: 'gender', desc: '', args: []);
+  }
+
+  /// `Select Your Gender`
+  String get selectYourGender {
+    return Intl.message(
+      'Select Your Gender',
+      name: 'selectYourGender',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Main Skill`
+  String get mainSkill {
+    return Intl.message('Main Skill', name: 'mainSkill', desc: '', args: []);
+  }
+
+  /// `Skill {skillNum}`
+  String skill(Object skillNum) {
+    return Intl.message(
+      'Skill $skillNum',
+      name: 'skill',
+      desc: '',
+      args: [skillNum],
+    );
+  }
+
+  /// `Add another skill`
+  String get addAnotherSkill {
+    return Intl.message(
+      'Add another skill',
+      name: 'addAnotherSkill',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Date of Birth`
+  String get dateOfBirth {
+    return Intl.message(
+      'Date of Birth',
+      name: 'dateOfBirth',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save`
+  String get save {
+    return Intl.message('Save', name: 'save', desc: '', args: []);
+  }
+
+  /// `Skip for now`
+  String get skipForNow {
+    return Intl.message('Skip for now', name: 'skipForNow', desc: '', args: []);
+  }
+
+  /// `Network connection error`
+  String get networkConnectionError {
+    return Intl.message(
+      'Network connection error',
+      name: 'networkConnectionError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Something went wrong`
+  String get somethingWentWrong {
+    return Intl.message(
+      'Something went wrong',
+      name: 'somethingWentWrong',
       desc: '',
       args: [],
     );

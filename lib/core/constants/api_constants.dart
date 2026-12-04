@@ -1,13 +1,29 @@
 class ApiConstants {
-  // Base URL
-  static const String baseUrl = "http://localhost:3000/api";
+  // Base URL (overridable via --dart-define=BASE_URL=http://10.0.2.2:3000/api/v1)
+  static const String baseUrl = String.fromEnvironment(
+    'BASE_URL',
+    defaultValue: 'https://workfy-backend-temp.vercel.app/api/v1',
+  );
 
   static const Duration connectionTimeout = Duration(seconds: 15);
   static const Duration receiveTimeout = Duration(seconds: 15);
 
-  // Endpoints
-  static const String login = '/auth/login';
+  // Auth Endpoints
   static const String register = '/auth/register';
-  static const String currentUserEssentialData = '/auth/me';
-  static const String profile = '/profiles/me';
+  static const String login = '/auth/login';
+  static const String me = '/auth/me';
+
+  // Seeker Endpoints
+  static const String seekerProfile = '/seeker/profile';
+
+  // Business Endpoints
+  static const String businessProfile = '/business/profile';
+  static const String businessJobs = '/business/jobs';
+
+  // Document Endpoints
+  static const String documents = '/documents';
+  static const String myDocuments = '/documents/me';
+
+  // Skills Endpoints
+  static const String skills = '/skills';
 }

@@ -109,8 +109,12 @@ class _AppTextFieldState extends State<AppTextField> {
     final effectiveRadius = BorderRadius.circular(widget.borderRadius);
 
     final fillColor = isDark
-        ? (widget.enabled ? colors.surfaceContainerHigh : colors.surfaceContainerLow)
-        : (widget.enabled ? colors.surfaceContainer : colors.surfaceContainerHigh);
+        ? (widget.enabled
+              ? colors.surfaceContainerHigh
+              : colors.surfaceContainerLow)
+        : (widget.enabled
+              ? colors.surfaceContainer
+              : colors.surfaceContainerHigh);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -205,34 +209,45 @@ class _AppTextFieldState extends State<AppTextField> {
               fontSize: 11,
               fontWeight: FontWeight.w500,
             ),
-            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
-            prefixIconConstraints: const BoxConstraints(minWidth: 44, minHeight: 44),
-            suffixIconConstraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 15,
+            ),
+            prefixIconConstraints: const BoxConstraints(
+              minWidth: 44,
+              minHeight: 44,
+            ),
+            suffixIconConstraints: const BoxConstraints(
+              minWidth: 44,
+              minHeight: 44,
+            ),
             prefixIcon: widget.prefixIcon != null
                 ? IconTheme(
-              data: IconThemeData(size: 20, color: colors.outline),
-              child: widget.prefixIcon!,
-            )
+                    data: IconThemeData(size: 20, color: colors.outline),
+                    child: widget.prefixIcon!,
+                  )
                 : null,
             suffixIcon: widget.isPassword
                 ? IconButton(
-              icon: Icon(
-                _obscureText ? Icons.visibility_outlined : Icons.visibility_off_outlined,
-                size: 20,
-                color: colors.outline,
-              ),
-              splashRadius: 20,
-              onPressed: () {
-                setState(() {
-                  _obscureText = !_obscureText;
-                });
-              },
-            )
+                    icon: Icon(
+                      _obscureText
+                          ? Icons.visibility_outlined
+                          : Icons.visibility_off_outlined,
+                      size: 20,
+                      color: colors.outline,
+                    ),
+                    splashRadius: 20,
+                    onPressed: () {
+                      setState(() {
+                        _obscureText = !_obscureText;
+                      });
+                    },
+                  )
                 : widget.suffixIcon != null
                 ? IconTheme(
-              data: IconThemeData(size: 20, color: colors.outline),
-              child: widget.suffixIcon!,
-            )
+                    data: IconThemeData(size: 20, color: colors.outline),
+                    child: widget.suffixIcon!,
+                  )
                 : null,
             border: OutlineInputBorder(
               borderRadius: effectiveRadius,
@@ -248,11 +263,17 @@ class _AppTextFieldState extends State<AppTextField> {
             ),
             errorBorder: OutlineInputBorder(
               borderRadius: effectiveRadius,
-              borderSide: BorderSide(color: palette.dangerForeground, width: 1.0),
+              borderSide: BorderSide(
+                color: palette.dangerForeground,
+                width: 1.0,
+              ),
             ),
             focusedErrorBorder: OutlineInputBorder(
               borderRadius: effectiveRadius,
-              borderSide: BorderSide(color: palette.dangerForeground, width: 1.5),
+              borderSide: BorderSide(
+                color: palette.dangerForeground,
+                width: 1.5,
+              ),
             ),
             disabledBorder: OutlineInputBorder(
               borderRadius: effectiveRadius,

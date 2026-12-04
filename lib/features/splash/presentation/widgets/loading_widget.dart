@@ -25,7 +25,10 @@ class LoadingWidget extends StatelessWidget {
     final effectiveBgColor = backgroundColor ?? colors.primaryContainer;
 
     final double? progressValue = loadingState != null
-        ? (loadingState! > 1.0 ? (loadingState! / 100.0) : loadingState!).clamp(0.0, 1.0)
+        ? (loadingState! > 1.0 ? (loadingState! / 100.0) : loadingState!).clamp(
+            0.0,
+            1.0,
+          )
         : null;
 
     Widget buildBar(double? value) => LinearProgressIndicator(
@@ -46,11 +49,11 @@ class LoadingWidget extends StatelessWidget {
           child: progressValue == null
               ? buildBar(null)
               : TweenAnimationBuilder<double>(
-            tween: Tween<double>(begin: 0.0, end: progressValue),
-            duration: const Duration(milliseconds: 350),
-            curve: Curves.easeInOut,
-            builder: (_, value, _) => buildBar(value),
-          ),
+                  tween: Tween<double>(begin: 0.0, end: progressValue),
+                  duration: const Duration(milliseconds: 350),
+                  curve: Curves.easeInOut,
+                  builder: (_, value, _) => buildBar(value),
+                ),
         ),
         if (loadingLabel.isNotEmpty) ...[
           const SizedBox(height: 12),

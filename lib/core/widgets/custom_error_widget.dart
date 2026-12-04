@@ -43,7 +43,8 @@ class CustomErrorWidget extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
-    final effectiveMessage = message ?? (_isNetwork ? l10n.networkError : l10n.serverError);
+    final effectiveMessage =
+        message ?? (_isNetwork ? l10n.networkError : l10n.serverError);
     final effectiveRetryText = retryText ?? l10n.retry;
 
     final content = Padding(
@@ -60,7 +61,10 @@ class CustomErrorWidget extends StatelessWidget {
               decoration: BoxDecoration(
                 color: colors.errorContainer,
                 shape: BoxShape.circle,
-                border: Border.all(color: colors.error.withValues(alpha: 0.2), width: 1.5),
+                border: Border.all(
+                  color: colors.error.withValues(alpha: 0.2),
+                  width: 1.5,
+                ),
               ),
               child: Icon(icon, color: colors.error, size: isCompact ? 26 : 32),
             ),
@@ -69,7 +73,9 @@ class CustomErrorWidget extends StatelessWidget {
               Text(
                 title!,
                 textAlign: TextAlign.center,
-                style: textTheme.titleMedium?.copyWith(fontSize: isCompact ? 15 : 16),
+                style: textTheme.titleMedium?.copyWith(
+                  fontSize: isCompact ? 15 : 16,
+                ),
               ),
               const SizedBox(height: 6),
             ],
