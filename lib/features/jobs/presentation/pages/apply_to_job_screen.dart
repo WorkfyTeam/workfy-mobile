@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:workbridge/core/theme/theme_extension.dart';
 import 'package:workbridge/core/widgets/app_button.dart';
-import 'package:workbridge/core/widgets/app_text_field.dart';
 import 'package:workbridge/features/jobs/domain/entities/job_entity.dart';
 
 class ApplyToJobScreen extends StatefulWidget {
@@ -175,28 +174,6 @@ class _ApplyToJobScreenState extends State<ApplyToJobScreen> {
                       style: theme.textTheme.titleLarge?.copyWith(
                         fontWeight: FontWeight.w700,
                       ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      'Share a cover letter and let the team know why you are a great fit.',
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: colors.onSurfaceVariant,
-                      ),
-                    ),
-                    const SizedBox(height: 22),
-                    AppTextField(
-                      label: 'Cover letter',
-                      hint: 'Share a little about your experience...',
-                      controller: _coverLetterController,
-                      isRequired: true,
-                      minLines: 5,
-                      maxLines: 7,
-                      validator: (val) {
-                        if (val == null || val.trim().isEmpty) {
-                          return 'This field is required';
-                        }
-                        return null;
-                      },
                     ),
                     const SizedBox(height: 24),
                     AppButton.primary(

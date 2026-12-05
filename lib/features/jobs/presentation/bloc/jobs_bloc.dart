@@ -11,6 +11,7 @@ class JobsBloc extends Bloc<JobsEvent, JobsState> {
     on<JobsFetched>(_onJobsFetched);
     on<JobsRefreshed>(_onJobsRefreshed);
     on<JobCreateRequested>(_onJobCreateRequested);
+    on<JobSkillsFetched>(_onJobSkillsFetched);
   }
 
   Future<void> _onMyJobsFetched(
@@ -72,6 +73,18 @@ class JobsBloc extends Bloc<JobsEvent, JobsState> {
     result.fold(
       (failure) => emit(JobsFailure(failure)),
       (job) => emit(JobCreatedSuccess(job)),
+    );
+  }
+
+  Future<void> _onJobSkillsFetched(
+    JobSkillsFetched event,
+    Emitter<JobsState> emit,
+  ) async {
+    emit(const JobSkillsLoading());
+    final result = await _jobRepository.getSkills(category: event.category);
+    result.fold(
+      (failure) => emit(JobSkillsFailure(failure)),
+      (skills) => emit(JobSkillsLoaded(skills)),
     );
   }
 }

@@ -90,9 +90,17 @@ class AppRouter {
             }
           }
 
+          final stepParam = int.tryParse(
+            state.uri.queryParameters['step'] ?? '',
+          );
+          final initialStep = stepParam ?? 0;
+
           return CustomTransitionPage(
             key: state.pageKey,
-            child: CompleteProfileDetails(role: role),
+            child: CompleteProfileDetails(
+              role: role,
+              initialStep: initialStep,
+            ),
             transitionDuration: const Duration(milliseconds: 300),
             transitionsBuilder: (context, animation, secondaryAnimation, child) {
               return FadeTransition(opacity: animation, child: child);

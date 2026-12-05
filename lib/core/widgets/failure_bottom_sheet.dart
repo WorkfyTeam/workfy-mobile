@@ -3,6 +3,7 @@ import 'package:workbridge/core/errors/failures.dart';
 import 'package:workbridge/core/widgets/custom_error_widget.dart';
 import 'package:workbridge/generated/l10n.dart';
 
+/// Displays a failure error popup dialog directly over the active screen elements.
 Future<void> showFailureBottomSheet(
   BuildContext context,
   Failure failure, {
@@ -11,35 +12,13 @@ Future<void> showFailureBottomSheet(
   final l10n = S.of(context);
   final isNetwork = failure is NetworkFailure;
 
-  return showModalBottomSheet<void>(
+  return CustomErrorWidget.show(
     context: context,
-    isScrollControlled: true,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-    ),
-    builder: (sheetContext) => Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: isNetwork
-          ? CustomErrorWidget.network(
-              title: l10n.errorCouldNotConnect,
-              message: failure.message.isNotEmpty
-                  ? failure.message
-                  : l10n.makeSureInternetConnection,
-              onRetry: () {
-                Navigator.pop(sheetContext);
-                onRetry?.call();
-              },
-            )
-          : CustomErrorWidget(
-              title: l10n.error,
-              message: failure.message.isNotEmpty
-                  ? failure.message
-                  : l10n.serverError,
-              onRetry: () {
-                Navigator.pop(sheetContext);
-                onRetry?.call();
-              },
-            ),
-    ),
+    isNetwork: isNetwork,
+    title: isNetwork ? l10n.errorCouldNotConnect : l10n.error,
+    message: failure.message.isNotEmpty
+        ? failure.message
+        : (isNetwork ? l10n.makeSureInternetConnection : l10n.serverError),
+    onRetry: onRetry,
   );
 }

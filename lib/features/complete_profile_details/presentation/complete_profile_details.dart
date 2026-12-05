@@ -14,22 +14,31 @@ import 'package:workbridge/injection_container.dart';
 
 class CompleteProfileDetails extends StatelessWidget {
   final UserPath role;
+  final int initialStep;
 
-  const CompleteProfileDetails({super.key, required this.role});
+  const CompleteProfileDetails({
+    super.key,
+    required this.role,
+    this.initialStep = 0,
+  });
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider<CompleteProfileBloc>(
       create: (_) => sl<CompleteProfileBloc>()..add(const FetchSkillsRequested()),
-      child: _CompleteProfileView(role: role),
+      child: _CompleteProfileView(role: role, initialStep: initialStep),
     );
   }
 }
 
 class _CompleteProfileView extends StatefulWidget {
   final UserPath role;
+  final int initialStep;
 
-  const _CompleteProfileView({required this.role});
+  const _CompleteProfileView({
+    required this.role,
+    required this.initialStep,
+  });
 
   @override
   State<_CompleteProfileView> createState() => _CompleteProfileViewState();
@@ -37,12 +46,14 @@ class _CompleteProfileView extends StatefulWidget {
 
 class _CompleteProfileViewState extends State<_CompleteProfileView> {
   late final PageController _pageController;
-  int _currentStep = 0;
+  late int _currentStep;
 
   @override
   void initState() {
     super.initState();
-    _pageController = PageController();
+    final clampedStep = widget.initialStep.clamp(0, _totalSteps - 1);
+    _currentStep = clampedStep;
+    _pageController = PageController(initialPage: clampedStep);
   }
 
   @override

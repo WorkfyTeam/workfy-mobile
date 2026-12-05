@@ -1,6 +1,8 @@
 import 'package:workbridge/core/constants/api_constants.dart';
 import 'package:workbridge/core/enums/enums.dart';
 import 'package:workbridge/core/network/dio_client.dart';
+import 'package:workbridge/features/auth/data/models/skill_model.dart';
+import 'package:workbridge/features/jobs/data/models/create_job_request.dart';
 import 'package:workbridge/features/jobs/data/models/job_model.dart';
 
 abstract class JobRemoteDataSource {
@@ -39,6 +41,8 @@ abstract class JobRemoteDataSource {
     List<String>? skillIds,
     JobStatus? status,
   });
+
+  Future<List<SkillModel>> getSkills({String? category});
 }
 
 class JobRemoteDataSourceImpl implements JobRemoteDataSource {
@@ -61,7 +65,7 @@ class JobRemoteDataSourceImpl implements JobRemoteDataSource {
     }
 
     final response = await _dioClient.get(
-      ApiConstants.businessJobs,
+      ApiConstants.businessGetJobs,
       queryParameters: queryParams,
     );
 
@@ -86,25 +90,23 @@ class JobRemoteDataSourceImpl implements JobRemoteDataSource {
     DateTime? endDate,
     required List<String> skillIds,
   }) async {
-    final body = <String, dynamic>{
-      'title': title,
-      'description': description,
-      'location': location,
-      'jobType': jobType.toJson(),
-      'payMin': payMin,
-      'payMax': payMax,
-      'payPeriod': payPeriod.toJson(),
-      'positionsCount': positionsCount,
-      'startDate': _formatDate(startDate),
-      'skillIds': skillIds,
-    };
-    if (endDate != null) {
-      body['endDate'] = _formatDate(endDate);
-    }
+    final request = CreateJobRequest(
+      title: title,
+      description: description,
+      location: location,
+      jobType: jobType,
+      payMin: payMin,
+      payMax: payMax,
+      payPeriod: payPeriod,
+      positionsCount: positionsCount,
+      startDate: startDate,
+      endDate: endDate,
+      skillIds: skillIds,
+    );
 
     final response = await _dioClient.post(
-      ApiConstants.businessJobs,
-      data: body,
+      ApiConstants.businessCreateJob,
+      data: request.toJson(),
     );
     return JobModel.fromJson(response.data as Map<String, dynamic>);
   }
@@ -134,19 +136,36 @@ class JobRemoteDataSourceImpl implements JobRemoteDataSource {
     if (payMax != null) body['payMax'] = payMax;
     if (payPeriod != null) body['payPeriod'] = payPeriod.toJson();
     if (positionsCount != null) body['positionsCount'] = positionsCount;
-    if (startDate != null) body['startDate'] = _formatDate(startDate);
-    if (endDate != null) body['endDate'] = _formatDate(endDate);
+    if (startDate != null) {
+      body['startDate'] = CreateJobRequest.formatDate(startDate);
+    }
+    if (endDate != null) {
+      body['endDate'] = CreateJobRequest.formatDate(endDate);
+    }
     if (skillIds != null) body['skillIds'] = skillIds;
     if (status != null) body['status'] = status.toJson();
 
     final response = await _dioClient.patch(
-      '${ApiConstants.businessJobs}/$id',
+      '${ApiConstants.businessGetJobs}/$id',
       data: body,
     );
     return JobModel.fromJson(response.data as Map<String, dynamic>);
   }
 
-  static String _formatDate(DateTime date) {
-    return '${date.year.toString().padLeft(4, '0')}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
+  @override
+  Future<List<SkillModel>> getSkills({String? category}) async {
+    final queryParams = <String, dynamic>{};
+    if (category != null && category.isNotEmpty) {
+      queryParams['category'] = category;
+    }
+
+    final response = await _dioClient.get(
+      ApiConstants.skills,
+      queryParameters: queryParams,
+    );
+    final list = response.data as List? ?? [];
+    return list
+        .map((e) => SkillModel.fromJson(e as Map<String, dynamic>))
+        .toList();
   }
 }

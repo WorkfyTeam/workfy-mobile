@@ -140,7 +140,7 @@ class _SignupViewState extends State<_SignupView> {
             extra: _selectedPath ?? UserPath.work,
           );
         } else if (state is EmailChecked) {
-          if (!state.exists) {
+          if (!state.emailExist) {
             _goToStep(2);
           }
         } else if (state is AuthFailure) {

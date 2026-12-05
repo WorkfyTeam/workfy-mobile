@@ -1004,6 +1004,621 @@ class S {
       args: [],
     );
   }
+
+  /// `Application sent`
+  String get applicationSent {
+    return Intl.message(
+      'Application sent',
+      name: 'applicationSent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Job details & Apply`
+  String get jobDetailsAndApply {
+    return Intl.message(
+      'Job details & Apply',
+      name: 'jobDetailsAndApply',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `About the job`
+  String get aboutTheJob {
+    return Intl.message(
+      'About the job',
+      name: 'aboutTheJob',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No description provided for this job role.`
+  String get noAvailableDescriptionForJob {
+    return Intl.message(
+      'No description provided for this job role.',
+      name: 'noAvailableDescriptionForJob',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Apply for this position`
+  String get applyForPosition {
+    return Intl.message(
+      'Apply for this position',
+      name: 'applyForPosition',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Send application`
+  String get sendApplication {
+    return Intl.message(
+      'Send application',
+      name: 'sendApplication',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You're all set!`
+  String get youAreAllSet {
+    return Intl.message(
+      'You\'re all set!',
+      name: 'youAreAllSet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Back to home`
+  String get backToHome {
+    return Intl.message('Back to home', name: 'backToHome', desc: '', args: []);
+  }
+
+  /// `Your application for {jobTitle} has been recorded.`
+  String yourApplicationForJobRecorded(String jobTitle) {
+    return Intl.message(
+      'Your application for $jobTitle has been recorded.',
+      name: 'yourApplicationForJobRecorded',
+      desc: '',
+      args: [jobTitle],
+    );
+  }
+
+  /// `Post Job`
+  String get postJob {
+    return Intl.message('Post Job', name: 'postJob', desc: '', args: []);
+  }
+
+  /// `Post a job`
+  String get postAJob {
+    return Intl.message('Post a job', name: 'postAJob', desc: '', args: []);
+  }
+
+  /// `Find your next great hire`
+  String get findYourNextGreatHire {
+    return Intl.message(
+      'Find your next great hire',
+      name: 'findYourNextGreatHire',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Share details and reach qualified candidates.`
+  String get shareDetailsAndReachCandidates {
+    return Intl.message(
+      'Share details and reach qualified candidates.',
+      name: 'shareDetailsAndReachCandidates',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Account Verification Required`
+  String get verificationRequiredTitle {
+    return Intl.message(
+      'Account Verification Required',
+      name: 'verificationRequiredTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Account verification is required before publishing jobs. Upload your verification documents to get verified.`
+  String get verificationRequiredBannerMessage {
+    return Intl.message(
+      'Account verification is required before publishing jobs. Upload your verification documents to get verified.',
+      name: 'verificationRequiredBannerMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your business account must be verified to post jobs. Please upload your verification documents to continue.`
+  String get verificationRequiredDialogMessage {
+    return Intl.message(
+      'Your business account must be verified to post jobs. Please upload your verification documents to continue.',
+      name: 'verificationRequiredDialogMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Upload Documents`
+  String get uploadDocumentsAction {
+    return Intl.message(
+      'Upload Documents',
+      name: 'uploadDocumentsAction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cancel`
+  String get cancel {
+    return Intl.message('Cancel', name: 'cancel', desc: '', args: []);
+  }
+
+  /// `Basic Info`
+  String get basicInfoSection {
+    return Intl.message(
+      'Basic Info',
+      name: 'basicInfoSection',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Job Title`
+  String get jobTitle {
+    return Intl.message('Job Title', name: 'jobTitle', desc: '', args: []);
+  }
+
+  /// `e.g. Product Designer`
+  String get jobTitleHint {
+    return Intl.message(
+      'e.g. Product Designer',
+      name: 'jobTitleHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Job title must be at least 3 characters`
+  String get jobTitleMinLengthError {
+    return Intl.message(
+      'Job title must be at least 3 characters',
+      name: 'jobTitleMinLengthError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Job Type`
+  String get jobTypeLabel {
+    return Intl.message('Job Type', name: 'jobTypeLabel', desc: '', args: []);
+  }
+
+  /// `Part Time`
+  String get jobTypePartTime {
+    return Intl.message(
+      'Part Time',
+      name: 'jobTypePartTime',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Temporary`
+  String get jobTypeTemp {
+    return Intl.message('Temporary', name: 'jobTypeTemp', desc: '', args: []);
+  }
+
+  /// `Side Gig`
+  String get jobTypeSide {
+    return Intl.message('Side Gig', name: 'jobTypeSide', desc: '', args: []);
+  }
+
+  /// `Informal Full Time`
+  String get jobTypeInformalFullTime {
+    return Intl.message(
+      'Informal Full Time',
+      name: 'jobTypeInformalFullTime',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Description`
+  String get jobDescription {
+    return Intl.message(
+      'Description',
+      name: 'jobDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Describe the role, responsibilities, and requirements...`
+  String get jobDescriptionHint {
+    return Intl.message(
+      'Describe the role, responsibilities, and requirements...',
+      name: 'jobDescriptionHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Description is required`
+  String get jobDescriptionRequiredError {
+    return Intl.message(
+      'Description is required',
+      name: 'jobDescriptionRequiredError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Location`
+  String get locationLabel {
+    return Intl.message('Location', name: 'locationLabel', desc: '', args: []);
+  }
+
+  /// `e.g. Cairo or Remote`
+  String get locationHint {
+    return Intl.message(
+      'e.g. Cairo or Remote',
+      name: 'locationHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Location is required`
+  String get locationRequiredError {
+    return Intl.message(
+      'Location is required',
+      name: 'locationRequiredError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Required Skills`
+  String get requiredSkillsSection {
+    return Intl.message(
+      'Required Skills',
+      name: 'requiredSkillsSection',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Failed to load skills. Please try again.`
+  String get skillsLoadFailed {
+    return Intl.message(
+      'Failed to load skills. Please try again.',
+      name: 'skillsLoadFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No skills available.`
+  String get noSkillsAvailable {
+    return Intl.message(
+      'No skills available.',
+      name: 'noSkillsAvailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please select at least 1 skill`
+  String get selectAtLeastOneSkill {
+    return Intl.message(
+      'Please select at least 1 skill',
+      name: 'selectAtLeastOneSkill',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Compensation & Positions`
+  String get compensationAndPositionsSection {
+    return Intl.message(
+      'Compensation & Positions',
+      name: 'compensationAndPositionsSection',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pay Min (EGP)`
+  String get payMinLabel {
+    return Intl.message(
+      'Pay Min (EGP)',
+      name: 'payMinLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pay Max (EGP)`
+  String get payMaxLabel {
+    return Intl.message(
+      'Pay Max (EGP)',
+      name: 'payMaxLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `e.g. 5000`
+  String get payMinHint {
+    return Intl.message('e.g. 5000', name: 'payMinHint', desc: '', args: []);
+  }
+
+  /// `e.g. 8000`
+  String get payMaxHint {
+    return Intl.message('e.g. 8000', name: 'payMaxHint', desc: '', args: []);
+  }
+
+  /// `Enter a valid number`
+  String get enterValidNumberError {
+    return Intl.message(
+      'Enter a valid number',
+      name: 'enterValidNumberError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Must be 0 or greater`
+  String get payNonNegativeError {
+    return Intl.message(
+      'Must be 0 or greater',
+      name: 'payNonNegativeError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Must be ≥ Pay Min`
+  String get payMaxLessThanMinError {
+    return Intl.message(
+      'Must be ≥ Pay Min',
+      name: 'payMaxLessThanMinError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pay Period`
+  String get payPeriodLabel {
+    return Intl.message(
+      'Pay Period',
+      name: 'payPeriodLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Per Hour`
+  String get payPeriodHour {
+    return Intl.message('Per Hour', name: 'payPeriodHour', desc: '', args: []);
+  }
+
+  /// `Per Day`
+  String get payPeriodDay {
+    return Intl.message('Per Day', name: 'payPeriodDay', desc: '', args: []);
+  }
+
+  /// `Per Week`
+  String get payPeriodWeek {
+    return Intl.message('Per Week', name: 'payPeriodWeek', desc: '', args: []);
+  }
+
+  /// `Per Month`
+  String get payPeriodMonth {
+    return Intl.message(
+      'Per Month',
+      name: 'payPeriodMonth',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Per Project`
+  String get payPeriodProject {
+    return Intl.message(
+      'Per Project',
+      name: 'payPeriodProject',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Positions Count`
+  String get positionsCountLabel {
+    return Intl.message(
+      'Positions Count',
+      name: 'positionsCountLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `At least 1 position is required`
+  String get positionsCountMinError {
+    return Intl.message(
+      'At least 1 position is required',
+      name: 'positionsCountMinError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Schedule`
+  String get scheduleSection {
+    return Intl.message(
+      'Schedule',
+      name: 'scheduleSection',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Start Date`
+  String get startDateLabel {
+    return Intl.message(
+      'Start Date',
+      name: 'startDateLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `End Date (Optional)`
+  String get endDateLabel {
+    return Intl.message(
+      'End Date (Optional)',
+      name: 'endDateLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select date`
+  String get selectDateHint {
+    return Intl.message(
+      'Select date',
+      name: 'selectDateHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Clear end date`
+  String get clearEndDateTooltip {
+    return Intl.message(
+      'Clear end date',
+      name: 'clearEndDateTooltip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `End date must be on or after start date`
+  String get endDateBeforeStartError {
+    return Intl.message(
+      'End date must be on or after start date',
+      name: 'endDateBeforeStartError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Job posted successfully!`
+  String get jobPostedSuccess {
+    return Intl.message(
+      'Job posted successfully!',
+      name: 'jobPostedSuccess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hello`
+  String get hello {
+    return Intl.message('Hello', name: 'hello', desc: '', args: []);
+  }
+
+  /// `My Posted Jobs`
+  String get myPostedJobs {
+    return Intl.message(
+      'My Posted Jobs',
+      name: 'myPostedJobs',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Explore opportunities`
+  String get exploreOpportunities {
+    return Intl.message(
+      'Explore opportunities',
+      name: 'exploreOpportunities',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Public Jobs Feed Coming Soon!`
+  String get publicJobsFeedComingSoon {
+    return Intl.message(
+      'Public Jobs Feed Coming Soon!',
+      name: 'publicJobsFeedComingSoon',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We are currently expanding the job marketplace for job seekers.`
+  String get weCurrentlyExpandingJobMarketplaceForJobSeekers {
+    return Intl.message(
+      'We are currently expanding the job marketplace for job seekers.',
+      name: 'weCurrentlyExpandingJobMarketplaceForJobSeekers',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No jobs posted yet.`
+  String get noJobsPostedYet {
+    return Intl.message(
+      'No jobs posted yet.',
+      name: 'noJobsPostedYet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{applicationsCount} Applied`
+  String currentlyAppliedCount(int applicationsCount) {
+    return Intl.message(
+      '$applicationsCount Applied',
+      name: 'currentlyAppliedCount',
+      desc: '',
+      args: [applicationsCount],
+    );
+  }
+
+  /// `Due`
+  String get due {
+    return Intl.message('Due', name: 'due', desc: '', args: []);
+  }
+
+  /// `Posted`
+  String get posted {
+    return Intl.message('Posted', name: 'posted', desc: '', args: []);
+  }
+
+  /// `No applies yet`
+  String get noAppliesYet {
+    return Intl.message(
+      'No applies yet',
+      name: 'noAppliesYet',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

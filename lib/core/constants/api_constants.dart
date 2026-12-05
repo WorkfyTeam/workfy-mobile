@@ -11,6 +11,7 @@ class ApiConstants {
   // Auth Endpoints
   static const String register = '/auth/register';
   static const String login = '/auth/login';
+  static const String emailAvailability = '/auth/email-availability';
   static const String me = '/auth/me';
 
   // Seeker Endpoints
@@ -18,7 +19,8 @@ class ApiConstants {
 
   // Business Endpoints
   static const String businessProfile = '/business/profile';
-  static const String businessJobs = '/business/jobs';
+  static const String businessCreateJob = '/business/create-job';
+  static const String businessGetJobs = '/business/jobs';
 
   // Document Endpoints
   static const String documents = '/documents';

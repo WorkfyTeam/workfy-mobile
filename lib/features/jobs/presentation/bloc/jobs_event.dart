@@ -78,3 +78,12 @@ class JobCreateRequested extends JobsEvent {
         skillIds,
       ];
 }
+
+class JobSkillsFetched extends JobsEvent {
+  final String? category;
+
+  const JobSkillsFetched({this.category});
+
+  @override
+  List<Object?> get props => [category];
+}

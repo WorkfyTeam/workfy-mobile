@@ -20,29 +20,48 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'en';
 
-  static String m0(skillNum) => "Skill ${skillNum}";
+  static String m0(applicationsCount) => "${applicationsCount} Applied";
 
-  static String m1(step, finalStep) => "Step ${step} of ${finalStep}";
+  static String m1(skillNum) => "Skill ${skillNum}";
 
-  static String m2(userName) => "Welcome back, ${userName}!";
+  static String m2(step, finalStep) => "Step ${step} of ${finalStep}";
+
+  static String m3(userName) => "Welcome back, ${userName}!";
+
+  static String m4(jobTitle) =>
+      "Your application for ${jobTitle} has been recorded.";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "PreferencesSkills": MessageLookupByLibrary.simpleMessage(
       "Preferences & Skills",
     ),
+    "aboutTheJob": MessageLookupByLibrary.simpleMessage("About the job"),
     "addAnotherSkill": MessageLookupByLibrary.simpleMessage(
       "Add another skill",
     ),
     "appName": MessageLookupByLibrary.simpleMessage("WorkBridge"),
     "appTitle": MessageLookupByLibrary.simpleMessage("WorkBridge Platform"),
+    "applicationSent": MessageLookupByLibrary.simpleMessage("Application sent"),
     "applications": MessageLookupByLibrary.simpleMessage("Applications"),
+    "applyForPosition": MessageLookupByLibrary.simpleMessage(
+      "Apply for this position",
+    ),
+    "backToHome": MessageLookupByLibrary.simpleMessage("Back to home"),
+    "basicInfoSection": MessageLookupByLibrary.simpleMessage("Basic Info"),
     "basicInformation": MessageLookupByLibrary.simpleMessage(
       "Basic Information",
     ),
+    "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
     "changeLanguage": MessageLookupByLibrary.simpleMessage("Change language"),
     "choosePath": MessageLookupByLibrary.simpleMessage("Choose your path"),
     "city": MessageLookupByLibrary.simpleMessage("City"),
+    "clearEndDateTooltip": MessageLookupByLibrary.simpleMessage(
+      "Clear end date",
+    ),
+    "compensationAndPositionsSection": MessageLookupByLibrary.simpleMessage(
+      "Compensation & Positions",
+    ),
     "completeYourProfile": MessageLookupByLibrary.simpleMessage(
       "Complete Your Profile",
     ),
@@ -60,11 +79,20 @@ class MessageLookup extends MessageLookupByLibrary {
       "Create a secure password",
     ),
     "criminalRecord": MessageLookupByLibrary.simpleMessage("Criminal Record"),
+    "currentlyAppliedCount": m0,
     "dateOfBirth": MessageLookupByLibrary.simpleMessage("Date of Birth"),
+    "due": MessageLookupByLibrary.simpleMessage("Due"),
     "egyptPhoneCode": MessageLookupByLibrary.simpleMessage("Egypt (+20)"),
     "email": MessageLookupByLibrary.simpleMessage("Email"),
     "emailAddress": MessageLookupByLibrary.simpleMessage("Email Address"),
     "emailExample": MessageLookupByLibrary.simpleMessage("email@exmaple.com"),
+    "endDateBeforeStartError": MessageLookupByLibrary.simpleMessage(
+      "End date must be on or after start date",
+    ),
+    "endDateLabel": MessageLookupByLibrary.simpleMessage("End Date (Optional)"),
+    "enterValidNumberError": MessageLookupByLibrary.simpleMessage(
+      "Enter a valid number",
+    ),
     "enterYourPassword": MessageLookupByLibrary.simpleMessage(
       "Enter your password",
     ),
@@ -82,6 +110,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "This field can\'t be empty",
     ),
     "errorNameField": MessageLookupByLibrary.simpleMessage("Name is invalid"),
+    "exploreOpportunities": MessageLookupByLibrary.simpleMessage(
+      "Explore opportunities",
+    ),
+    "findYourNextGreatHire": MessageLookupByLibrary.simpleMessage(
+      "Find your next great hire",
+    ),
     "firstName": MessageLookupByLibrary.simpleMessage("First name"),
     "forgotPassword": MessageLookupByLibrary.simpleMessage("Forgot password?"),
     "gender": MessageLookupByLibrary.simpleMessage("Gender"),
@@ -91,19 +125,54 @@ class MessageLookup extends MessageLookupByLibrary {
     "haveNoLoginAccount": MessageLookupByLibrary.simpleMessage(
       "Don\'t have an account?",
     ),
+    "hello": MessageLookupByLibrary.simpleMessage("Hello"),
     "hirePathSubtitle": MessageLookupByLibrary.simpleMessage(
       "If you are a Business owner or a Contractor",
     ),
     "hirePathTitle": MessageLookupByLibrary.simpleMessage("I Want to Hire"),
     "home": MessageLookupByLibrary.simpleMessage("Home"),
+    "jobDescription": MessageLookupByLibrary.simpleMessage("Description"),
+    "jobDescriptionHint": MessageLookupByLibrary.simpleMessage(
+      "Describe the role, responsibilities, and requirements...",
+    ),
+    "jobDescriptionRequiredError": MessageLookupByLibrary.simpleMessage(
+      "Description is required",
+    ),
+    "jobDetailsAndApply": MessageLookupByLibrary.simpleMessage(
+      "Job details & Apply",
+    ),
+    "jobPostedSuccess": MessageLookupByLibrary.simpleMessage(
+      "Job posted successfully!",
+    ),
     "jobPreferencesSkills": MessageLookupByLibrary.simpleMessage(
       "Job Preferences & Skills",
     ),
     "jobPreferencesSkillsSubtitle": MessageLookupByLibrary.simpleMessage(
       "including the fields and skills you have mastered in each area.",
     ),
+    "jobTitle": MessageLookupByLibrary.simpleMessage("Job Title"),
+    "jobTitleHint": MessageLookupByLibrary.simpleMessage(
+      "e.g. Product Designer",
+    ),
+    "jobTitleMinLengthError": MessageLookupByLibrary.simpleMessage(
+      "Job title must be at least 3 characters",
+    ),
+    "jobTypeInformalFullTime": MessageLookupByLibrary.simpleMessage(
+      "Informal Full Time",
+    ),
+    "jobTypeLabel": MessageLookupByLibrary.simpleMessage("Job Type"),
+    "jobTypePartTime": MessageLookupByLibrary.simpleMessage("Part Time"),
+    "jobTypeSide": MessageLookupByLibrary.simpleMessage("Side Gig"),
+    "jobTypeTemp": MessageLookupByLibrary.simpleMessage("Temporary"),
     "jobs": MessageLookupByLibrary.simpleMessage("Jobs"),
     "lastName": MessageLookupByLibrary.simpleMessage("Last name"),
+    "locationHint": MessageLookupByLibrary.simpleMessage(
+      "e.g. Cairo or Remote",
+    ),
+    "locationLabel": MessageLookupByLibrary.simpleMessage("Location"),
+    "locationRequiredError": MessageLookupByLibrary.simpleMessage(
+      "Location is required",
+    ),
     "login": MessageLookupByLibrary.simpleMessage("Log in"),
     "loginScreenFooterTerms": MessageLookupByLibrary.simpleMessage(
       "By logging in, you agree to WorkBridge’s",
@@ -116,6 +185,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Check your internet connection and try again",
     ),
     "messages": MessageLookupByLibrary.simpleMessage("Messages"),
+    "myPostedJobs": MessageLookupByLibrary.simpleMessage("My Posted Jobs"),
     "nationalIDCard": MessageLookupByLibrary.simpleMessage("National ID Card"),
     "networkConnectionError": MessageLookupByLibrary.simpleMessage(
       "Network connection error",
@@ -126,6 +196,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "next": MessageLookupByLibrary.simpleMessage("Next"),
     "nextSignupStep": MessageLookupByLibrary.simpleMessage(
       "Next: Complete some details",
+    ),
+    "noAppliesYet": MessageLookupByLibrary.simpleMessage("No applies yet"),
+    "noAvailableDescriptionForJob": MessageLookupByLibrary.simpleMessage(
+      "No description provided for this job role.",
+    ),
+    "noJobsPostedYet": MessageLookupByLibrary.simpleMessage(
+      "No jobs posted yet.",
+    ),
+    "noSkillsAvailable": MessageLookupByLibrary.simpleMessage(
+      "No skills available.",
     ),
     "notFoundRoute": MessageLookupByLibrary.simpleMessage(
       "Looks like you got lost!",
@@ -143,6 +223,22 @@ class MessageLookup extends MessageLookupByLibrary {
     "passwordStrength": MessageLookupByLibrary.simpleMessage(
       "Password Strength",
     ),
+    "payMaxHint": MessageLookupByLibrary.simpleMessage("e.g. 8000"),
+    "payMaxLabel": MessageLookupByLibrary.simpleMessage("Pay Max (EGP)"),
+    "payMaxLessThanMinError": MessageLookupByLibrary.simpleMessage(
+      "Must be ≥ Pay Min",
+    ),
+    "payMinHint": MessageLookupByLibrary.simpleMessage("e.g. 5000"),
+    "payMinLabel": MessageLookupByLibrary.simpleMessage("Pay Min (EGP)"),
+    "payNonNegativeError": MessageLookupByLibrary.simpleMessage(
+      "Must be 0 or greater",
+    ),
+    "payPeriodDay": MessageLookupByLibrary.simpleMessage("Per Day"),
+    "payPeriodHour": MessageLookupByLibrary.simpleMessage("Per Hour"),
+    "payPeriodLabel": MessageLookupByLibrary.simpleMessage("Pay Period"),
+    "payPeriodMonth": MessageLookupByLibrary.simpleMessage("Per Month"),
+    "payPeriodProject": MessageLookupByLibrary.simpleMessage("Per Project"),
+    "payPeriodWeek": MessageLookupByLibrary.simpleMessage("Per Week"),
     "phoneNumber": MessageLookupByLibrary.simpleMessage("Phone Number"),
     "phoneOrEmailField": MessageLookupByLibrary.simpleMessage(
       "Phone number or email",
@@ -150,8 +246,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "phoneOrEmailFieldHint": MessageLookupByLibrary.simpleMessage(
       "01● ●●● ●●●● or email",
     ),
+    "positionsCountLabel": MessageLookupByLibrary.simpleMessage(
+      "Positions Count",
+    ),
+    "positionsCountMinError": MessageLookupByLibrary.simpleMessage(
+      "At least 1 position is required",
+    ),
+    "postAJob": MessageLookupByLibrary.simpleMessage("Post a job"),
+    "postJob": MessageLookupByLibrary.simpleMessage("Post Job"),
+    "posted": MessageLookupByLibrary.simpleMessage("Posted"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("Privacy Policy"),
     "profile": MessageLookupByLibrary.simpleMessage("Profile"),
+    "publicJobsFeedComingSoon": MessageLookupByLibrary.simpleMessage(
+      "Public Jobs Feed Coming Soon!",
+    ),
     "reEnterPassword": MessageLookupByLibrary.simpleMessage(
       "Re-enter your password",
     ),
@@ -162,20 +270,32 @@ class MessageLookup extends MessageLookupByLibrary {
     "requiredDocumentsSubtitle": MessageLookupByLibrary.simpleMessage(
       "Please upload clear photos to verify your identity",
     ),
+    "requiredSkillsSection": MessageLookupByLibrary.simpleMessage(
+      "Required Skills",
+    ),
     "retry": MessageLookupByLibrary.simpleMessage("Retry"),
     "save": MessageLookupByLibrary.simpleMessage("Save"),
     "saved": MessageLookupByLibrary.simpleMessage("Saved"),
+    "scheduleSection": MessageLookupByLibrary.simpleMessage("Schedule"),
     "searchJobs": MessageLookupByLibrary.simpleMessage(
       "Search jobs, skills, or companies...",
     ),
+    "selectAtLeastOneSkill": MessageLookupByLibrary.simpleMessage(
+      "Please select at least 1 skill",
+    ),
+    "selectDateHint": MessageLookupByLibrary.simpleMessage("Select date"),
     "selectYourGender": MessageLookupByLibrary.simpleMessage(
       "Select Your Gender",
     ),
     "selectYourLocation": MessageLookupByLibrary.simpleMessage(
       "Select Your Location",
     ),
+    "sendApplication": MessageLookupByLibrary.simpleMessage("Send application"),
     "serverError": MessageLookupByLibrary.simpleMessage(
       "A server error occurred",
+    ),
+    "shareDetailsAndReachCandidates": MessageLookupByLibrary.simpleMessage(
+      "Share details and reach qualified candidates.",
     ),
     "signup": MessageLookupByLibrary.simpleMessage("Sign up"),
     "signupScreenFooterTerms": MessageLookupByLibrary.simpleMessage(
@@ -203,7 +323,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "signupTitle3BusinessProfile": MessageLookupByLibrary.simpleMessage(
       "Set Up Business Profile",
     ),
-    "skill": m0,
+    "skill": m1,
+    "skillsLoadFailed": MessageLookupByLibrary.simpleMessage(
+      "Failed to load skills. Please try again.",
+    ),
     "skipForNow": MessageLookupByLibrary.simpleMessage("Skip for now"),
     "somethingWentWrong": MessageLookupByLibrary.simpleMessage(
       "Something went wrong",
@@ -221,7 +344,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "splashLoadingStateDefault": MessageLookupByLibrary.simpleMessage(
       "Initializing...",
     ),
-    "step": m1,
+    "startDateLabel": MessageLookupByLibrary.simpleMessage("Start Date"),
+    "step": m2,
     "step1": MessageLookupByLibrary.simpleMessage("Account Credentials"),
     "step2": MessageLookupByLibrary.simpleMessage("Select Your Role"),
     "step3": MessageLookupByLibrary.simpleMessage("Personal Details"),
@@ -230,9 +354,25 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "termsOfService": MessageLookupByLibrary.simpleMessage("Terms of Service"),
     "uploadDocuments": MessageLookupByLibrary.simpleMessage("Upload Documents"),
+    "uploadDocumentsAction": MessageLookupByLibrary.simpleMessage(
+      "Upload Documents",
+    ),
     "uploadFile": MessageLookupByLibrary.simpleMessage("Upload File"),
     "uploadID": MessageLookupByLibrary.simpleMessage("Upload ID Card"),
-    "welcomeUser": m2,
+    "verificationRequiredBannerMessage": MessageLookupByLibrary.simpleMessage(
+      "Account verification is required before publishing jobs. Upload your verification documents to get verified.",
+    ),
+    "verificationRequiredDialogMessage": MessageLookupByLibrary.simpleMessage(
+      "Your business account must be verified to post jobs. Please upload your verification documents to continue.",
+    ),
+    "verificationRequiredTitle": MessageLookupByLibrary.simpleMessage(
+      "Account Verification Required",
+    ),
+    "weCurrentlyExpandingJobMarketplaceForJobSeekers":
+        MessageLookupByLibrary.simpleMessage(
+          "We are currently expanding the job marketplace for job seekers.",
+        ),
+    "welcomeUser": m3,
     "whatWeCallYouSignup": MessageLookupByLibrary.simpleMessage(
       "What shall we call you?",
     ),
@@ -240,6 +380,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "If you are seeking a flexible job opportunities",
     ),
     "workPathTitle": MessageLookupByLibrary.simpleMessage("I Want to Work"),
+    "youAreAllSet": MessageLookupByLibrary.simpleMessage("You\'re all set!"),
+    "yourApplicationForJobRecorded": m4,
     "yourEmail": MessageLookupByLibrary.simpleMessage("your@email.com"),
     "yourFirstName": MessageLookupByLibrary.simpleMessage("Your first name"),
     "yourLastName": MessageLookupByLibrary.simpleMessage("Your last name"),

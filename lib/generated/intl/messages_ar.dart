@@ -20,27 +20,50 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'ar';
 
-  static String m0(skillNum) => "المهارة ${skillNum}";
+  static String m0(applicationsCount) =>
+      "الطلبات المقدمة حاليًا: ${applicationsCount}";
 
-  static String m1(step, finalStep) => "الخطوة ${step} من ${finalStep}";
+  static String m1(skillNum) => "المهارة ${skillNum}";
 
-  static String m2(userName) => "أهلاً بعودتك، ${userName}!";
+  static String m2(step, finalStep) => "الخطوة ${step} من ${finalStep}";
+
+  static String m3(userName) => "أهلاً بعودتك، ${userName}!";
+
+  static String m4(jobTitle) => "تم تسجيل طلبك لوظيفة ${jobTitle}.";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "PreferencesSkills": MessageLookupByLibrary.simpleMessage(
       "التفضيلات والمهارات",
     ),
+    "aboutTheJob": MessageLookupByLibrary.simpleMessage("نبذة عن الوظيفة"),
     "addAnotherSkill": MessageLookupByLibrary.simpleMessage("أضف مهارة أخرى"),
     "appName": MessageLookupByLibrary.simpleMessage("WorkBridge"),
     "appTitle": MessageLookupByLibrary.simpleMessage("منصة WorkBridge"),
+    "applicationSent": MessageLookupByLibrary.simpleMessage("تم إرسال الطلب"),
     "applications": MessageLookupByLibrary.simpleMessage("الطلبات"),
+    "applyForPosition": MessageLookupByLibrary.simpleMessage(
+      "تقدّم لهذه الوظيفة",
+    ),
+    "backToHome": MessageLookupByLibrary.simpleMessage(
+      "العودة إلى الصفحة الرئيسية",
+    ),
+    "basicInfoSection": MessageLookupByLibrary.simpleMessage(
+      "المعلومات الأساسية",
+    ),
     "basicInformation": MessageLookupByLibrary.simpleMessage(
       "المعلومات الأساسية",
     ),
+    "cancel": MessageLookupByLibrary.simpleMessage("إلغاء"),
     "changeLanguage": MessageLookupByLibrary.simpleMessage("تغيير اللغة"),
     "choosePath": MessageLookupByLibrary.simpleMessage("اختر مسارك"),
     "city": MessageLookupByLibrary.simpleMessage("المدينة"),
+    "clearEndDateTooltip": MessageLookupByLibrary.simpleMessage(
+      "مسح تاريخ الانتهاء",
+    ),
+    "compensationAndPositionsSection": MessageLookupByLibrary.simpleMessage(
+      "الأجر وعدد الوظائف",
+    ),
     "completeYourProfile": MessageLookupByLibrary.simpleMessage(
       "أكمل ملفك الشخصي",
     ),
@@ -58,13 +81,24 @@ class MessageLookup extends MessageLookupByLibrary {
       "أنشئ كلمة مرور آمنة",
     ),
     "criminalRecord": MessageLookupByLibrary.simpleMessage("السجل الجنائي"),
+    "currentlyAppliedCount": m0,
     "dateOfBirth": MessageLookupByLibrary.simpleMessage("تاريخ الميلاد"),
+    "due": MessageLookupByLibrary.simpleMessage("مستحق"),
     "egyptPhoneCode": MessageLookupByLibrary.simpleMessage("مصر (+20)"),
     "email": MessageLookupByLibrary.simpleMessage("البريد الإلكتروني"),
     "emailAddress": MessageLookupByLibrary.simpleMessage(
       "عنوان البريد الإلكتروني",
     ),
     "emailExample": MessageLookupByLibrary.simpleMessage("email@exmaple.com"),
+    "endDateBeforeStartError": MessageLookupByLibrary.simpleMessage(
+      "يجب أن يكون تاريخ الانتهاء في أو بعد تاريخ البدء",
+    ),
+    "endDateLabel": MessageLookupByLibrary.simpleMessage(
+      "تاريخ الانتهاء (اختياري)",
+    ),
+    "enterValidNumberError": MessageLookupByLibrary.simpleMessage(
+      "أدخل رقمًا صحيحًا",
+    ),
     "enterYourPassword": MessageLookupByLibrary.simpleMessage(
       "أدخل كلمة المرور",
     ),
@@ -82,6 +116,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "لا يمكن ترك هذا الحقل فارغًا",
     ),
     "errorNameField": MessageLookupByLibrary.simpleMessage("الاسم غير صالح"),
+    "exploreOpportunities": MessageLookupByLibrary.simpleMessage(
+      "استكشف الفرص",
+    ),
+    "findYourNextGreatHire": MessageLookupByLibrary.simpleMessage(
+      "اعثر على موظفك المثالي القادم",
+    ),
     "firstName": MessageLookupByLibrary.simpleMessage("الاسم الأول"),
     "forgotPassword": MessageLookupByLibrary.simpleMessage("نسيت كلمة المرور؟"),
     "gender": MessageLookupByLibrary.simpleMessage("الجنس"),
@@ -91,19 +131,52 @@ class MessageLookup extends MessageLookupByLibrary {
     "haveNoLoginAccount": MessageLookupByLibrary.simpleMessage(
       "ليس لديك حساب؟",
     ),
+    "hello": MessageLookupByLibrary.simpleMessage("مرحبًا"),
     "hirePathSubtitle": MessageLookupByLibrary.simpleMessage(
       "إذا كنت صاحب عمل أو مقاولًا",
     ),
     "hirePathTitle": MessageLookupByLibrary.simpleMessage("أريد التوظيف"),
     "home": MessageLookupByLibrary.simpleMessage("الرئيسية"),
+    "jobDescription": MessageLookupByLibrary.simpleMessage("الوصف الوظيفي"),
+    "jobDescriptionHint": MessageLookupByLibrary.simpleMessage(
+      "صف الدور الوظيفي والمسؤوليات والمتطلبات...",
+    ),
+    "jobDescriptionRequiredError": MessageLookupByLibrary.simpleMessage(
+      "الوصف الوظيفي مطلوب",
+    ),
+    "jobDetailsAndApply": MessageLookupByLibrary.simpleMessage(
+      "تفاصيل الوظيفة والتقديم",
+    ),
+    "jobPostedSuccess": MessageLookupByLibrary.simpleMessage(
+      "تم نشر الوظيفة بنجاح!",
+    ),
     "jobPreferencesSkills": MessageLookupByLibrary.simpleMessage(
       "تفضيلات الوظائف والمهارات",
     ),
     "jobPreferencesSkillsSubtitle": MessageLookupByLibrary.simpleMessage(
       "بما في ذلك المجالات والمهارات التي أتقنتها في كل مجال.",
     ),
+    "jobTitle": MessageLookupByLibrary.simpleMessage("المسمى الوظيفي"),
+    "jobTitleHint": MessageLookupByLibrary.simpleMessage("مثال: مصمم منتجات"),
+    "jobTitleMinLengthError": MessageLookupByLibrary.simpleMessage(
+      "يجب أن يكون المسمى الوظيفي 3 أحرف على الأقل",
+    ),
+    "jobTypeInformalFullTime": MessageLookupByLibrary.simpleMessage(
+      "دوام كامل (غير رسمي)",
+    ),
+    "jobTypeLabel": MessageLookupByLibrary.simpleMessage("نوع الوظيفة"),
+    "jobTypePartTime": MessageLookupByLibrary.simpleMessage("دوام جزئي"),
+    "jobTypeSide": MessageLookupByLibrary.simpleMessage("عمل جانبي"),
+    "jobTypeTemp": MessageLookupByLibrary.simpleMessage("مؤقت"),
     "jobs": MessageLookupByLibrary.simpleMessage("الوظائف"),
     "lastName": MessageLookupByLibrary.simpleMessage("اسم العائلة"),
+    "locationHint": MessageLookupByLibrary.simpleMessage(
+      "مثال: القاهرة أو عن بُعد",
+    ),
+    "locationLabel": MessageLookupByLibrary.simpleMessage("الموقع"),
+    "locationRequiredError": MessageLookupByLibrary.simpleMessage(
+      "الموقع مطلوب",
+    ),
     "login": MessageLookupByLibrary.simpleMessage("الدخول"),
     "loginScreenFooterTerms": MessageLookupByLibrary.simpleMessage(
       "بتسجيل دخولك، أنت توافق على WorkBridge’s",
@@ -116,6 +189,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "تحقق من اتصالك بالإنترنت وحاول مرة أخرى",
     ),
     "messages": MessageLookupByLibrary.simpleMessage("الرسائل"),
+    "myPostedJobs": MessageLookupByLibrary.simpleMessage("وظائفي المنشورة"),
     "nationalIDCard": MessageLookupByLibrary.simpleMessage(
       "بطاقة الرقم القومي",
     ),
@@ -128,6 +202,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "next": MessageLookupByLibrary.simpleMessage("التالي"),
     "nextSignupStep": MessageLookupByLibrary.simpleMessage(
       "التالي: أكمل بعض التفاصيل",
+    ),
+    "noAppliesYet": MessageLookupByLibrary.simpleMessage(
+      "لا توجد طلبات تقديم بعد",
+    ),
+    "noAvailableDescriptionForJob": MessageLookupByLibrary.simpleMessage(
+      "لم يُقدَّم وصف لهذا الدور الوظيفي.",
+    ),
+    "noJobsPostedYet": MessageLookupByLibrary.simpleMessage(
+      "لم تنشر أي وظائف بعد.",
+    ),
+    "noSkillsAvailable": MessageLookupByLibrary.simpleMessage(
+      "لا توجد مهارات متاحة.",
     ),
     "notFoundRoute": MessageLookupByLibrary.simpleMessage(
       "يبدو أنك ضللت الطريق!",
@@ -143,6 +229,26 @@ class MessageLookup extends MessageLookupByLibrary {
       "أحرف كبيرة وصغيرة",
     ),
     "passwordStrength": MessageLookupByLibrary.simpleMessage("قوة كلمة المرور"),
+    "payMaxHint": MessageLookupByLibrary.simpleMessage("مثال: 8000"),
+    "payMaxLabel": MessageLookupByLibrary.simpleMessage(
+      "الحد الأقصى للأجر (ج.م)",
+    ),
+    "payMaxLessThanMinError": MessageLookupByLibrary.simpleMessage(
+      "يجب أن يكون ≥ الحد الأدنى",
+    ),
+    "payMinHint": MessageLookupByLibrary.simpleMessage("مثال: 5000"),
+    "payMinLabel": MessageLookupByLibrary.simpleMessage(
+      "الحد الأدنى للأجر (ج.م)",
+    ),
+    "payNonNegativeError": MessageLookupByLibrary.simpleMessage(
+      "يجب أن يكون 0 أو أكثر",
+    ),
+    "payPeriodDay": MessageLookupByLibrary.simpleMessage("باليوم"),
+    "payPeriodHour": MessageLookupByLibrary.simpleMessage("بالساعة"),
+    "payPeriodLabel": MessageLookupByLibrary.simpleMessage("فترة الأجر"),
+    "payPeriodMonth": MessageLookupByLibrary.simpleMessage("بالشهر"),
+    "payPeriodProject": MessageLookupByLibrary.simpleMessage("بالمشروع"),
+    "payPeriodWeek": MessageLookupByLibrary.simpleMessage("بالأسبوع"),
     "phoneNumber": MessageLookupByLibrary.simpleMessage("رقم الهاتف"),
     "phoneOrEmailField": MessageLookupByLibrary.simpleMessage(
       "رقم الهاتف أو البريد إلكتروني",
@@ -150,8 +256,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "phoneOrEmailFieldHint": MessageLookupByLibrary.simpleMessage(
       "01● ●●● ●●●● أو البريد الإلكتروني",
     ),
+    "positionsCountLabel": MessageLookupByLibrary.simpleMessage(
+      "عدد الوظائف المتاحة",
+    ),
+    "positionsCountMinError": MessageLookupByLibrary.simpleMessage(
+      "مطلوب وظيفة واحدة على الأقل",
+    ),
+    "postAJob": MessageLookupByLibrary.simpleMessage("نشر وظيفة"),
+    "postJob": MessageLookupByLibrary.simpleMessage("نشر الوظيفة"),
+    "posted": MessageLookupByLibrary.simpleMessage("تم النشر"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("سياسة الخصوصية"),
     "profile": MessageLookupByLibrary.simpleMessage("الملف الشخصي"),
+    "publicJobsFeedComingSoon": MessageLookupByLibrary.simpleMessage(
+      "قريبًا: موجز الوظائف العام!",
+    ),
     "reEnterPassword": MessageLookupByLibrary.simpleMessage(
       "أعد إدخال كلمة المرور",
     ),
@@ -162,16 +280,28 @@ class MessageLookup extends MessageLookupByLibrary {
     "requiredDocumentsSubtitle": MessageLookupByLibrary.simpleMessage(
       "يرجى رفع صور واضحة للتحقق من هويتك",
     ),
+    "requiredSkillsSection": MessageLookupByLibrary.simpleMessage(
+      "المهارات المطلوبة",
+    ),
     "retry": MessageLookupByLibrary.simpleMessage("إعادة المحاولة"),
     "save": MessageLookupByLibrary.simpleMessage("حفظ"),
     "saved": MessageLookupByLibrary.simpleMessage("المحفوظات"),
+    "scheduleSection": MessageLookupByLibrary.simpleMessage("الجدول الزمني"),
     "searchJobs": MessageLookupByLibrary.simpleMessage(
       "ابحث عن وظيفة، مهارة، أو شركة...",
     ),
+    "selectAtLeastOneSkill": MessageLookupByLibrary.simpleMessage(
+      "يرجى اختيار مهارة واحدة على الأقل",
+    ),
+    "selectDateHint": MessageLookupByLibrary.simpleMessage("اختر التاريخ"),
     "selectYourGender": MessageLookupByLibrary.simpleMessage("اختر جنسك"),
     "selectYourLocation": MessageLookupByLibrary.simpleMessage("اختر موقعك"),
+    "sendApplication": MessageLookupByLibrary.simpleMessage("إرسال الطلب"),
     "serverError": MessageLookupByLibrary.simpleMessage(
       "حدث خطأ في الاتصال بالسيرفر",
+    ),
+    "shareDetailsAndReachCandidates": MessageLookupByLibrary.simpleMessage(
+      "شارك تفاصيل الوظيفة وتواصل مع المرشحين المؤهلين.",
     ),
     "signup": MessageLookupByLibrary.simpleMessage("تسجيل"),
     "signupScreenFooterTerms": MessageLookupByLibrary.simpleMessage(
@@ -197,7 +327,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "signupTitle3BusinessProfile": MessageLookupByLibrary.simpleMessage(
       "إعداد ملف النشاط التجاري",
     ),
-    "skill": m0,
+    "skill": m1,
+    "skillsLoadFailed": MessageLookupByLibrary.simpleMessage(
+      "تعذر تحميل المهارات. يرجى المحاولة مرة أخرى.",
+    ),
     "skipForNow": MessageLookupByLibrary.simpleMessage("تخطي الآن"),
     "somethingWentWrong": MessageLookupByLibrary.simpleMessage("حدث خطأ ما"),
     "splashLoadingState1": MessageLookupByLibrary.simpleMessage(
@@ -213,7 +346,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "splashLoadingStateDefault": MessageLookupByLibrary.simpleMessage(
       "جارٍ الإعداد...",
     ),
-    "step": m1,
+    "startDateLabel": MessageLookupByLibrary.simpleMessage("تاريخ البدء"),
+    "step": m2,
     "step1": MessageLookupByLibrary.simpleMessage("بيانات اعتماد الحساب"),
     "step2": MessageLookupByLibrary.simpleMessage("اختر دورك"),
     "step3": MessageLookupByLibrary.simpleMessage("البيانات الشخصية"),
@@ -222,9 +356,25 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "termsOfService": MessageLookupByLibrary.simpleMessage("إتفاقية الإستخدام"),
     "uploadDocuments": MessageLookupByLibrary.simpleMessage("رفع المستندات"),
+    "uploadDocumentsAction": MessageLookupByLibrary.simpleMessage(
+      "رفع المستندات",
+    ),
     "uploadFile": MessageLookupByLibrary.simpleMessage("رفع ملف"),
     "uploadID": MessageLookupByLibrary.simpleMessage("ارفع بطاقة الهوية"),
-    "welcomeUser": m2,
+    "verificationRequiredBannerMessage": MessageLookupByLibrary.simpleMessage(
+      "توثيق الحساب مطلوب قبل نشر الوظائف. قم برفع مستندات التحقق لتوثيق حسابك.",
+    ),
+    "verificationRequiredDialogMessage": MessageLookupByLibrary.simpleMessage(
+      "يجب توثيق حساب عملك لنشر الوظائف. يرجى رفع مستندات التحقق للمتابعة.",
+    ),
+    "verificationRequiredTitle": MessageLookupByLibrary.simpleMessage(
+      "مطلوب توثيق الحساب",
+    ),
+    "weCurrentlyExpandingJobMarketplaceForJobSeekers":
+        MessageLookupByLibrary.simpleMessage(
+          "نعمل حاليًا على توسيع سوق الوظائف للباحثين عن عمل.",
+        ),
+    "welcomeUser": m3,
     "whatWeCallYouSignup": MessageLookupByLibrary.simpleMessage(
       "بماذا نناديك؟",
     ),
@@ -232,6 +382,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "إذا كنت تبحث عن فرص عمل مرنة",
     ),
     "workPathTitle": MessageLookupByLibrary.simpleMessage("أريد العمل"),
+    "youAreAllSet": MessageLookupByLibrary.simpleMessage("أنت جاهز تمامًا!"),
+    "yourApplicationForJobRecorded": m4,
     "yourEmail": MessageLookupByLibrary.simpleMessage("your@email.com"),
     "yourFirstName": MessageLookupByLibrary.simpleMessage("اسمك الأول"),
     "yourLastName": MessageLookupByLibrary.simpleMessage("اسم عائلتك"),

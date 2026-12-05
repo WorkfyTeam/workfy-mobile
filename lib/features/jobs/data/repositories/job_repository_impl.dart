@@ -2,6 +2,7 @@ import 'package:dartz/dartz.dart';
 import 'package:workbridge/core/enums/enums.dart';
 import 'package:workbridge/core/errors/exceptions.dart';
 import 'package:workbridge/core/errors/failures.dart';
+import 'package:workbridge/features/auth/domain/entities/skill_entity.dart';
 import 'package:workbridge/features/jobs/data/datasources/job_remote_data_source.dart';
 import 'package:workbridge/features/jobs/domain/entities/job_entity.dart';
 import 'package:workbridge/features/jobs/domain/repositories/job_repository.dart';
@@ -90,6 +91,11 @@ class JobRepositoryImpl implements JobRepository {
         status: status,
       ),
     );
+  }
+
+  @override
+  Future<Either<Failure, List<SkillEntity>>> getSkills({String? category}) {
+    return _guard(() => _remoteDataSource.getSkills(category: category));
   }
 
   @override

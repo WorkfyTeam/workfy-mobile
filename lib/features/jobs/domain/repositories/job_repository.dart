@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:workbridge/core/enums/enums.dart';
 import 'package:workbridge/core/errors/failures.dart';
+import 'package:workbridge/features/auth/domain/entities/skill_entity.dart';
 import 'package:workbridge/features/jobs/domain/entities/job_entity.dart';
 
 abstract class JobRepository {
@@ -11,7 +12,7 @@ abstract class JobRepository {
     int limit = 20,
   });
 
-  /// Creates a new job via `POST /business/jobs`.
+  /// Creates a new job via `POST /business/create-job`.
   Future<Either<Failure, JobEntity>> createJob({
     required String title,
     required String description,
@@ -42,6 +43,9 @@ abstract class JobRepository {
     List<String>? skillIds,
     JobStatus? status,
   });
+
+  /// Fetches available skills via `GET /skills`.
+  Future<Either<Failure, List<SkillEntity>>> getSkills({String? category});
 
   /// Interface stub for public job search.
   /// TODO: Replace when backend exposes `GET /jobs` public endpoint.

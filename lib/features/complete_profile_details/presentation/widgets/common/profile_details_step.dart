@@ -284,11 +284,7 @@ class _ProfileDetailsStepState extends State<ProfileDetailsStep> {
               child: TextButton(
                 onPressed: () {
                   FocusScope.of(context).unfocus();
-                  if (widget.onNext != null) {
-                    widget.onNext!();
-                  } else {
-                    context.go(AppRoutes.home);
-                  }
+                  context.go(AppRoutes.home);
                 },
                 child: Text(
                   '${l10n.skipForNow}?',
