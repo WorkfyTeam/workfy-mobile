@@ -107,6 +107,7 @@ class _LoginViewState extends State<_LoginView> {
           final userPath = (state.user.role == Role.businessOwner)
               ? UserPath.hire
               : UserPath.work;
+
           context.go(AppRoutes.completeProfileDetails, extra: userPath);
         } else if (state is AuthFailure) {
           showFailureBottomSheet(context, state.failure);
