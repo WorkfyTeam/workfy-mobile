@@ -27,6 +27,7 @@ class ApiConstants {
   static const String skills = '/skills';
 
   // Application Endpoints
+  static const String applications = '/applications';
   static const String myApplications = '/applications/me';
   static String applicationById(String id) => '/applications/$id';
   static String jobApplicants(String jobId) => '/business/jobs/$jobId/applicants';

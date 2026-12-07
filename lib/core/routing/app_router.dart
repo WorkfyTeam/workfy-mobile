@@ -11,6 +11,7 @@ import 'package:workbridge/features/auth/presentation/pages/login/login_screen.d
 import 'package:workbridge/features/auth/presentation/pages/signup/signup_screen.dart';
 import 'package:workbridge/features/auth/presentation/pages/signup/steps/choose_path_step.dart';
 import 'package:workbridge/features/complete_profile_details/presentation/complete_profile_details.dart';
+import 'package:workbridge/features/profile/presentation/pages/profile_screen.dart';
 import 'package:workbridge/features/home/presentation/pages/home_screen.dart';
 import 'package:workbridge/features/jobs/domain/entities/job_entity.dart';
 import 'package:workbridge/features/jobs/presentation/pages/job_details_screen.dart';
@@ -109,6 +110,18 @@ class AppRouter {
         pageBuilder: (context, state) => CustomTransitionPage(
           key: state.pageKey,
           child: const ApplicationsScreen(),
+          transitionDuration: const Duration(milliseconds: 300),
+          transitionsBuilder: (context, animation, secondaryAnimation, child) {
+            return FadeTransition(opacity: animation, child: child);
+          },
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.profile,
+        name: 'profile',
+        pageBuilder: (context, state) => CustomTransitionPage(
+          key: state.pageKey,
+          child: const ProfileScreen(),
           transitionDuration: const Duration(milliseconds: 300),
           transitionsBuilder: (context, animation, secondaryAnimation, child) {
             return FadeTransition(opacity: animation, child: child);

@@ -9,7 +9,7 @@ import 'package:workbridge/features/auth/domain/entities/user_document_entity.da
 abstract class ProfileRepository {
   Future<Either<Failure, SeekerProfileEntity>> getSeekerProfile();
 
-  Future<Either<Failure, SeekerProfileEntity>> updateSeekerProfile({String? location, List<JobType>? jobPreferences, List<String>? skillIds});
+  Future<Either<Failure, SeekerProfileEntity>> updateSeekerProfile({String? location, List<JobType>? jobPreferences, List<String>? skillIds, String? bio});
 
   Future<Either<Failure, BusinessProfileEntity>> getBusinessProfile();
 

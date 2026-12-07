@@ -255,5 +255,36 @@
         "type": "int"
       }
     }
-  }
+  },
+  "bio": "Bio",
+  "noBioAddedYet": "No bio added yet",
+  "editBio": "Edit Bio",
+  "businessName": "Business Name",
+  "industry": "Industry",
+  "appPreferences": "App Preferences",
+  "darkMode": "Dark Mode",
+  "arabic": "Arabic",
+  "english": "English",
+  "logout": "Log out",
+  "logoutConfirmTitle": "Log out?",
+  "logoutConfirmMessage": "Are you sure you want to log out of your account?",
+  "user": "User",
+  "businessOwner": "Business Owner",
+  "jobSeeker": "Job Seeker",
+  "notSpecified": "Not specified",
+  "theme": "Theme",
+  "light": "Light",
+  "dark": "Dark",
+  "system": "System",
+  "language": "Language",
+  "jobDetails": "Job Details",
+  "viewApplicants": "View Applicants ({count})",
+  "@viewApplicants": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatPrototype": "Chat (Prototype)"
 }

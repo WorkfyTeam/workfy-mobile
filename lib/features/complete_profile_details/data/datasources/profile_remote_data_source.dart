@@ -10,7 +10,7 @@ import 'package:workbridge/features/auth/data/models/user_document_model.dart';
 abstract class ProfileRemoteDataSource {
   Future<SeekerProfileModel> getSeekerProfile();
 
-  Future<SeekerProfileModel> updateSeekerProfile({String? location, List<JobType>? jobPreferences, List<String>? skillIds});
+  Future<SeekerProfileModel> updateSeekerProfile({String? location, List<JobType>? jobPreferences, List<String>? skillIds, String? bio});
 
   Future<BusinessProfileModel> getBusinessProfile();
 
@@ -35,9 +35,10 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
   }
 
   @override
-  Future<SeekerProfileModel> updateSeekerProfile({String? location, List<JobType>? jobPreferences, List<String>? skillIds}) async {
+  Future<SeekerProfileModel> updateSeekerProfile({String? location, List<JobType>? jobPreferences, List<String>? skillIds, String? bio}) async {
     final body = <String, dynamic>{};
     if (location != null) body['location'] = location;
+    if (bio != null) body['bio'] = bio;
     if (jobPreferences != null) {
       body['jobPreferences'] = jobPreferences.map((e) => e.toJson()).toList();
     }

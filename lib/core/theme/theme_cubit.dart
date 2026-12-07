@@ -16,8 +16,11 @@ class ThemeCubit extends Cubit<ThemeMode> {
       case 'dark':
         return ThemeMode.dark;
       case 'system':
-      default:
         return ThemeMode.system;
+      case null:
+      case '':
+      default:
+        return ThemeMode.light;
     }
   }
 

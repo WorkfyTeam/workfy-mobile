@@ -4,6 +4,8 @@ import 'package:workbridge/core/errors/failures.dart';
 import 'package:workbridge/features/applications/domain/entities/application_entity.dart';
 
 abstract class ApplicationsRepository {
+  Future<Either<Failure, ApplicationEntity>> applyToJob(String jobId);
+
   Future<Either<Failure, List<ApplicationEntity>>> getMyApplications({ApplicationStatus? status, int page = 1, int limit = 20});
 
   Future<Either<Failure, void>> withdrawApplication(String applicationId);

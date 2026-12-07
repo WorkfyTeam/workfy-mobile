@@ -4,6 +4,8 @@ import 'package:workbridge/core/network/dio_client.dart';
 import 'package:workbridge/features/applications/data/models/application_model.dart';
 
 abstract class ApplicationsRemoteDataSource {
+  Future<ApplicationModel> applyToJob(String jobId);
+
   Future<List<ApplicationModel>> getMyApplications({ApplicationStatus? status, int page = 1, int limit = 20});
 
   Future<void> withdrawApplication(String applicationId);
@@ -17,6 +19,14 @@ class ApplicationsRemoteDataSourceImpl implements ApplicationsRemoteDataSource {
   final DioClient _dioClient;
 
   ApplicationsRemoteDataSourceImpl(this._dioClient);
+
+  @override
+  Future<ApplicationModel> applyToJob(String jobId) async {
+    final response = await _dioClient.post(ApiConstants.applications, data: {'jobId': jobId});
+    final rawData = response.data;
+    final jsonMap = rawData is Map<String, dynamic> ? (rawData['data'] is Map<String, dynamic> ? rawData['data'] as Map<String, dynamic> : rawData) : <String, dynamic>{};
+    return ApplicationModel.fromJson(jsonMap);
+  }
 
   @override
   Future<List<ApplicationModel>> getMyApplications({ApplicationStatus? status, int page = 1, int limit = 20}) async {

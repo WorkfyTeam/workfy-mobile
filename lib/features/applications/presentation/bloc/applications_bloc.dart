@@ -9,9 +9,19 @@ class ApplicationsBloc extends Bloc<ApplicationsEvent, ApplicationsState> {
 
   ApplicationsBloc(this._applicationsRepository) : super(const ApplicationsInitial()) {
     on<LoadMyApplicationsEvent>(_onLoadMyApplications);
+    on<ApplyToJobEvent>(_onApplyToJob);
     on<WithdrawApplicationEvent>(_onWithdrawApplication);
     on<LoadJobApplicantsEvent>(_onLoadJobApplicants);
     on<UpdateApplicationStatusEvent>(_onUpdateApplicationStatus);
+  }
+
+  Future<void> _onApplyToJob(ApplyToJobEvent event, Emitter<ApplicationsState> emit) async {
+    emit(const ApplicationsLoading());
+    final result = await _applicationsRepository.applyToJob(event.jobId);
+    result.fold(
+      (failure) => emit(ApplicationsFailure(failure)),
+      (application) => emit(ApplicationActionSuccess(message: 'Application sent successfully', updatedApplication: application)),
+    );
   }
 
   Future<void> _onLoadMyApplications(LoadMyApplicationsEvent event, Emitter<ApplicationsState> emit) async {

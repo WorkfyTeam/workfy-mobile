@@ -13,7 +13,13 @@ class LocaleCubit extends Cubit<Locale> {
     if (languageCode != null && languageCode.isNotEmpty) {
       return Locale(languageCode);
     }
-    // Default language (English)
+    // Match device language
+    try {
+      final deviceLocale = WidgetsBinding.instance.platformDispatcher.locale;
+      if (deviceLocale.languageCode.toLowerCase().startsWith('ar')) {
+        return const Locale('ar');
+      }
+    } catch (_) {}
     return const Locale('en');
   }
 

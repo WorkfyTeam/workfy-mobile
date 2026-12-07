@@ -12,6 +12,11 @@ class ApplicationsRepositoryImpl implements ApplicationsRepository {
   ApplicationsRepositoryImpl(this._remoteDataSource);
 
   @override
+  Future<Either<Failure, ApplicationEntity>> applyToJob(String jobId) {
+    return _guard(() => _remoteDataSource.applyToJob(jobId));
+  }
+
+  @override
   Future<Either<Failure, List<ApplicationEntity>>> getMyApplications({ApplicationStatus? status, int page = 1, int limit = 20}) {
     return _guard(() => _remoteDataSource.getMyApplications(status: status, page: page, limit: limit));
   }

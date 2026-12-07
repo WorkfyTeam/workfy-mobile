@@ -20,8 +20,8 @@ class ProfileRepositoryImpl implements ProfileRepository {
   }
 
   @override
-  Future<Either<Failure, SeekerProfileEntity>> updateSeekerProfile({String? location, List<JobType>? jobPreferences, List<String>? skillIds}) {
-    return _guard(() => _remoteDataSource.updateSeekerProfile(location: location, jobPreferences: jobPreferences, skillIds: skillIds));
+  Future<Either<Failure, SeekerProfileEntity>> updateSeekerProfile({String? location, List<JobType>? jobPreferences, List<String>? skillIds, String? bio}) {
+    return _guard(() => _remoteDataSource.updateSeekerProfile(location: location, jobPreferences: jobPreferences, skillIds: skillIds, bio: bio));
   }
 
   @override

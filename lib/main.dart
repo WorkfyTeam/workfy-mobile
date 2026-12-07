@@ -61,7 +61,7 @@ class _WorkBridgeMaterialApp extends StatelessWidget {
       darkTheme: AppTheme.darkTheme,
 
       /// Later (At Production): Change to 'themeMode' to modify theme and match system
-      themeMode: ThemeMode.light,
+      themeMode: themeMode,
 
       locale: currentLocale,
       supportedLocales: S.delegate.supportedLocales,

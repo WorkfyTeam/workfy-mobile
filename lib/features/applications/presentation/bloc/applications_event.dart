@@ -17,6 +17,15 @@ class LoadMyApplicationsEvent extends ApplicationsEvent {
   List<Object?> get props => [status];
 }
 
+class ApplyToJobEvent extends ApplicationsEvent {
+  final String jobId;
+
+  const ApplyToJobEvent(this.jobId);
+
+  @override
+  List<Object?> get props => [jobId];
+}
+
 class WithdrawApplicationEvent extends ApplicationsEvent {
   final String applicationId;
 

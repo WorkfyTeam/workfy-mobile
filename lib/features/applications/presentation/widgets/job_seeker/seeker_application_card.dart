@@ -57,17 +57,20 @@ class SeekerApplicationCard extends StatelessWidget {
                 ),
               ],
               const SizedBox(height: 8),
-              Row(
+              Wrap(
                 children: [
                   if (application.jobLocation != null && application.jobLocation!.isNotEmpty) ...[Icon(Icons.location_on_outlined, size: 16, color: colors.outline), const SizedBox(width: 4), Text(application.jobLocation!, style: textTheme.bodySmall?.copyWith(color: colors.outline)), const SizedBox(width: 12)],
-                  if (application.salaryText.isNotEmpty) ...[
-                    Icon(Icons.payments_outlined, size: 16, color: colors.primary),
-                    const SizedBox(width: 4),
-                    Text(
-                      application.salaryText,
-                      style: textTheme.bodySmall?.copyWith(color: colors.primary, fontWeight: FontWeight.w600),
+                  if (application.salaryText.isNotEmpty)
+                    Row(
+                      children: [
+                        Icon(Icons.payments_outlined, size: 16, color: colors.primary),
+                        const SizedBox(width: 4),
+                        Text(
+                          application.salaryText,
+                          style: textTheme.bodySmall?.copyWith(color: colors.primary, fontWeight: FontWeight.w600),
+                        ),
+                      ],
                     ),
-                  ],
                 ],
               ),
               const SizedBox(height: 10),

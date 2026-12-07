@@ -17,7 +17,7 @@ class AppNavigationBar extends StatelessWidget {
       _NavigationDestination(path: AppRoutes.saved, icon: Icons.bookmark_outline_rounded, label: l10n.saved),
       _NavigationDestination(path: AppRoutes.applications, icon: Icons.feed_outlined, label: l10n.applications, enabled: true),
       _NavigationDestination(path: AppRoutes.messages, icon: Icons.message_outlined, label: l10n.messages),
-      _NavigationDestination(path: AppRoutes.profile, icon: Icons.person_outline_rounded, label: l10n.profile),
+      _NavigationDestination(path: AppRoutes.profile, icon: Icons.person_outline_rounded, label: l10n.profile, enabled: true),
     ];
 
     return Container(

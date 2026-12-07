@@ -62,7 +62,13 @@ class _HomeViewState extends State<_HomeView> {
   }
 
   void _openApplication(BuildContext context, JobEntity job) {
-    context.push<void>(AppRoutes.applyToJob, extra: job);
+    final authState = context.read<AuthBloc>().state;
+    final isBusinessOwner = authState is AuthAuthenticated && authState.user.role == Role.businessOwner;
+    if (isBusinessOwner) {
+      context.push<void>(AppRoutes.jobApplicants, extra: job);
+    } else {
+      context.push<void>(AppRoutes.applyToJob, extra: job);
+    }
   }
 
   void _fetchJobsForPage(int page) {
@@ -76,7 +82,7 @@ class _HomeViewState extends State<_HomeView> {
     _fetchJobsForPage(1);
   }
 
-  void _onSearchChanged(String value) {
+  void _onSearchSubmitted(String value) {
     _fetchJobsForPage(1);
   }
 
@@ -200,7 +206,7 @@ class _HomeViewState extends State<_HomeView> {
                     Row(
                       children: [
                         Expanded(
-                          child: AppTextField.search(hint: l10n.searchJobs, controller: _searchController, onChanged: _onSearchChanged, onFieldSubmitted: _onSearchChanged),
+                          child: AppTextField.search(hint: l10n.searchJobs, controller: _searchController, onFieldSubmitted: _onSearchSubmitted),
                         ),
                         const SizedBox(width: 10),
                         IconButton(
