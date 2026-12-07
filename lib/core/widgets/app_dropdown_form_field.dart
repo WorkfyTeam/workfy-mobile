@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 class AppDropdownFormField<T> extends StatelessWidget {
-  final T? value;
   final T? initialValue;
   final List<DropdownMenuItem<T>> items;
   final ValueChanged<T?>? onChanged;
@@ -13,7 +12,6 @@ class AppDropdownFormField<T> extends StatelessWidget {
 
   const AppDropdownFormField({
     super.key,
-    this.value,
     this.initialValue,
     required this.items,
     this.onChanged,
@@ -46,7 +44,6 @@ class AppDropdownFormField<T> extends StatelessWidget {
     );
 
     return DropdownButtonFormField<T>(
-      value: value,
       initialValue: initialValue,
       items: items,
       onChanged: enabled ? onChanged : null,

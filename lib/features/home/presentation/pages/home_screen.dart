@@ -11,6 +11,7 @@ import 'package:workbridge/core/widgets/shimmer_loading.dart';
 import 'package:workbridge/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:workbridge/features/auth/presentation/bloc/auth_event.dart';
 import 'package:workbridge/features/auth/presentation/bloc/auth_state.dart';
+import 'package:workbridge/features/home/presentation/pages/widgets/app_navigation_bar.dart';
 import 'package:workbridge/features/home/presentation/pages/widgets/job_card.dart';
 import 'package:workbridge/features/jobs/domain/entities/job_entity.dart';
 import 'package:workbridge/features/jobs/presentation/bloc/jobs_bloc.dart';
@@ -78,72 +79,7 @@ class _HomeViewState extends State<_HomeView> {
         }
       },
       child: Scaffold(
-        bottomNavigationBar: Container(
-          height: 80,
-          decoration: BoxDecoration(
-            color: colors.surface,
-            boxShadow: [BoxShadow(color: colors.shadow.withAlpha(20), blurRadius: 10, offset: const Offset(0, -5))],
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  children: [
-                    IconButton(
-                      onPressed: () {},
-                      icon: Icon(Icons.home_rounded, color: colors.primary),
-                    ),
-                    Text(l10n.home, style: textTheme.bodySmall?.copyWith(color: colors.primary)),
-                  ],
-                ),
-              ),
-              Expanded(
-                child: Column(
-                  children: [
-                    IconButton(
-                      onPressed: () {},
-                      icon: Icon(Icons.bookmark_outline_rounded, color: colors.outline),
-                    ),
-                    Text(l10n.saved, style: textTheme.bodySmall?.copyWith(color: colors.outline)),
-                  ],
-                ),
-              ),
-              Expanded(
-                child: Column(
-                  children: [
-                    IconButton(
-                      onPressed: () {},
-                      icon: Icon(Icons.feed_outlined, color: colors.outline),
-                    ),
-                    Text(l10n.applications, style: textTheme.bodySmall?.copyWith(color: colors.outline)),
-                  ],
-                ),
-              ),
-              Expanded(
-                child: Column(
-                  children: [
-                    IconButton(
-                      onPressed: () {},
-                      icon: Icon(Icons.message_outlined, color: colors.outline),
-                    ),
-                    Text(l10n.messages, style: textTheme.bodySmall?.copyWith(color: colors.outline)),
-                  ],
-                ),
-              ),
-              Expanded(
-                child: Column(
-                  children: [
-                    IconButton(
-                      onPressed: () {},
-                      icon: Icon(Icons.person_outline_rounded, color: colors.outline),
-                    ),
-                    Text(l10n.profile, style: textTheme.bodySmall?.copyWith(color: colors.outline)),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
+        bottomNavigationBar: const AppNavigationBar(),
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
