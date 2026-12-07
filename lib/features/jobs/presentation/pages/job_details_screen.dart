@@ -38,13 +38,7 @@ class _ApplyToJobScreenState extends State<ApplyToJobScreen> {
       appBar: AppBar(
         title: Text(_submitted ? 'Application sent' : 'Job details & Apply'),
         centerTitle: false,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.chat_bubble_outline_rounded),
-            tooltip: 'Chat (Prototype)',
-            onPressed: () {},
-          ),
-        ],
+        actions: [IconButton(icon: const Icon(Icons.chat_bubble_outline_rounded), tooltip: 'Chat (Prototype)', onPressed: () {})],
       ),
       body: SafeArea(
         child: _submitted
@@ -69,33 +63,17 @@ class _ApplyToJobScreenState extends State<ApplyToJobScreen> {
                               Container(
                                 width: 50,
                                 height: 50,
-                                decoration: BoxDecoration(
-                                  color: palette.tagBackground,
-                                  borderRadius: BorderRadius.circular(14),
-                                ),
-                                child: Icon(
-                                  Icons.work_outline_rounded,
-                                  color: colors.primary,
-                                ),
+                                decoration: BoxDecoration(color: palette.tagBackground, borderRadius: BorderRadius.circular(14)),
+                                child: Icon(Icons.work_outline_rounded, color: colors.primary),
                               ),
                               const SizedBox(width: 14),
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(
-                                      widget.job.title,
-                                      style: theme.textTheme.titleMedium?.copyWith(
-                                        fontWeight: FontWeight.w700,
-                                      ),
-                                    ),
+                                    Text(widget.job.title, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
                                     const SizedBox(height: 4),
-                                    Text(
-                                      '${widget.job.businessName} • ${widget.job.location}',
-                                      style: theme.textTheme.bodySmall?.copyWith(
-                                        color: colors.onSurfaceVariant,
-                                      ),
-                                    ),
+                                    Text('${widget.job.businessName} • ${widget.job.location}', style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant)),
                                   ],
                                 ),
                               ),
@@ -108,18 +86,9 @@ class _ApplyToJobScreenState extends State<ApplyToJobScreen> {
                             spacing: 8,
                             runSpacing: 8,
                             children: [
-                              _DetailChip(
-                                icon: Icons.payments_outlined,
-                                label: widget.job.salaryText,
-                              ),
-                              _DetailChip(
-                                icon: Icons.access_time_rounded,
-                                label: widget.job.jobType.label,
-                              ),
-                              _DetailChip(
-                                icon: Icons.verified_rounded,
-                                label: widget.job.status.value.toUpperCase(),
-                              ),
+                              _DetailChip(icon: Icons.payments_outlined, label: widget.job.salaryText),
+                              _DetailChip(icon: Icons.access_time_rounded, label: widget.job.jobType.label),
+                              _DetailChip(icon: Icons.verified_rounded, label: widget.job.status.value.toUpperCase()),
                             ],
                           ),
                           if (widget.job.skills.isNotEmpty) ...[
@@ -129,20 +98,11 @@ class _ApplyToJobScreenState extends State<ApplyToJobScreen> {
                               runSpacing: 6,
                               children: widget.job.skills.map((skill) {
                                 return Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 10,
-                                    vertical: 4,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: palette.tagBackground,
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
+                                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                  decoration: BoxDecoration(color: palette.tagBackground, borderRadius: BorderRadius.circular(8)),
                                   child: Text(
                                     skill.name,
-                                    style: theme.textTheme.labelSmall?.copyWith(
-                                      color: colors.primary,
-                                      fontWeight: FontWeight.w500,
-                                    ),
+                                    style: theme.textTheme.labelSmall?.copyWith(color: colors.primary, fontWeight: FontWeight.w500),
                                   ),
                                 );
                               }).toList(),
@@ -152,35 +112,13 @@ class _ApplyToJobScreenState extends State<ApplyToJobScreen> {
                       ),
                     ),
                     const SizedBox(height: 24),
-                    Text(
-                      'About the job',
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
+                    Text('About the job', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
                     const SizedBox(height: 8),
-                    Text(
-                      widget.job.description.isNotEmpty
-                          ? widget.job.description
-                          : 'No description provided for this job role.',
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: colors.onSurfaceVariant,
-                        height: 1.4,
-                      ),
-                    ),
+                    Text(widget.job.description.isNotEmpty ? widget.job.description : 'No description provided for this job role.', style: theme.textTheme.bodyMedium?.copyWith(color: colors.onSurfaceVariant, height: 1.4)),
                     const SizedBox(height: 28),
-                    Text(
-                      'Apply for this position',
-                      style: theme.textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
+                    Text('Apply for this position', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
                     const SizedBox(height: 24),
-                    AppButton.primary(
-                      text: 'Send application',
-                      leadingIcon: const Icon(Icons.send_rounded),
-                      onPressed: _submitApplication,
-                    ),
+                    AppButton.primary(text: 'Send application', leadingIcon: const Icon(Icons.send_rounded), onPressed: _submitApplication),
                   ],
                 ),
               ),
@@ -203,10 +141,7 @@ class _DetailChip extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-      decoration: BoxDecoration(
-        color: palette.tagBackground,
-        borderRadius: BorderRadius.circular(10),
-      ),
+      decoration: BoxDecoration(color: palette.tagBackground, borderRadius: BorderRadius.circular(10)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -214,10 +149,7 @@ class _DetailChip extends StatelessWidget {
           const SizedBox(width: 6),
           Text(
             label,
-            style: theme.textTheme.labelMedium?.copyWith(
-              fontWeight: FontWeight.w600,
-              color: colors.onSurface,
-            ),
+            style: theme.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600, color: colors.onSurface),
           ),
         ],
       ),
@@ -245,37 +177,23 @@ class _SuccessView extends StatelessWidget {
             Container(
               width: 88,
               height: 88,
-              decoration: BoxDecoration(
-                color: palette.successBackground,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.check_rounded,
-                size: 46,
-                color: palette.successForeground,
-              ),
+              decoration: BoxDecoration(color: palette.successBackground, shape: BoxShape.circle),
+              child: Icon(Icons.check_rounded, size: 46, color: palette.successForeground),
             ),
             const SizedBox(height: 24),
             Text(
               "You're all set!",
               textAlign: TextAlign.center,
-              style: theme.textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
+              style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 10),
             Text(
               'Your application for $jobTitle has been recorded.',
               textAlign: TextAlign.center,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: colors.onSurfaceVariant,
-              ),
+              style: theme.textTheme.bodyMedium?.copyWith(color: colors.onSurfaceVariant),
             ),
             const SizedBox(height: 28),
-            AppButton.primary(
-              text: 'Back to home',
-              onPressed: () => Navigator.of(context).pop(),
-            ),
+            AppButton.primary(text: 'Back to home', onPressed: () => Navigator.of(context).pop()),
           ],
         ),
       ),

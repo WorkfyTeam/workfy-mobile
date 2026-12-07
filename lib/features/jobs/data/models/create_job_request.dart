@@ -14,19 +14,7 @@ class CreateJobRequest extends Equatable {
   final DateTime? endDate;
   final List<String> skillIds;
 
-  const CreateJobRequest({
-    required this.title,
-    required this.description,
-    required this.location,
-    required this.jobType,
-    required this.payMin,
-    required this.payMax,
-    required this.payPeriod,
-    this.positionsCount = 1,
-    required this.startDate,
-    this.endDate,
-    required this.skillIds,
-  });
+  const CreateJobRequest({required this.title, required this.description, required this.location, required this.jobType, required this.payMin, required this.payMax, required this.payPeriod, this.positionsCount = 1, required this.startDate, this.endDate, required this.skillIds});
 
   static String formatDate(DateTime date) {
     final year = date.year.toString().padLeft(4, '0');
@@ -36,33 +24,9 @@ class CreateJobRequest extends Equatable {
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'title': title.trim(),
-      'description': description.trim(),
-      'location': location.trim(),
-      'jobType': jobType.toJson(),
-      'payMin': payMin,
-      'payMax': payMax,
-      'payPeriod': payPeriod.toJson(),
-      'positionsCount': positionsCount,
-      'startDate': formatDate(startDate),
-      'endDate': endDate != null ? formatDate(endDate!) : null,
-      'skillIds': skillIds,
-    };
+    return {'title': title.trim(), 'description': description.trim(), 'location': location.trim(), 'jobType': jobType.toJson(), 'payMin': payMin, 'payMax': payMax, 'payPeriod': payPeriod.toJson(), 'positionsCount': positionsCount, 'startDate': formatDate(startDate), 'endDate': endDate != null ? formatDate(endDate!) : null, 'skillIds': skillIds};
   }
 
   @override
-  List<Object?> get props => [
-        title,
-        description,
-        location,
-        jobType,
-        payMin,
-        payMax,
-        payPeriod,
-        positionsCount,
-        startDate,
-        endDate,
-        skillIds,
-      ];
+  List<Object?> get props => [title, description, location, jobType, payMin, payMax, payPeriod, positionsCount, startDate, endDate, skillIds];
 }

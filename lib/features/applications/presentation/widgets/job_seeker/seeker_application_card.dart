@@ -6,11 +6,7 @@ class SeekerApplicationCard extends StatelessWidget {
   final ApplicationEntity application;
   final VoidCallback onTap;
 
-  const SeekerApplicationCard({
-    super.key,
-    required this.application,
-    required this.onTap,
-  });
+  const SeekerApplicationCard({super.key, required this.application, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -18,8 +14,7 @@ class SeekerApplicationCard extends StatelessWidget {
     final textTheme = theme.textTheme;
     final colors = theme.colorScheme;
 
-    final formattedDate =
-        '${application.appliedAt.day}/${application.appliedAt.month}/${application.appliedAt.year}';
+    final formattedDate = '${application.appliedAt.day}/${application.appliedAt.month}/${application.appliedAt.year}';
 
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
@@ -42,9 +37,7 @@ class SeekerApplicationCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       application.jobTitle ?? 'Job Position',
-                      style: textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -53,47 +46,26 @@ class SeekerApplicationCard extends StatelessWidget {
                   ApplicationStatusBadge(status: application.status),
                 ],
               ),
-              if (application.businessName != null &&
-                  application.businessName!.isNotEmpty) ...[
+              if (application.businessName != null && application.businessName!.isNotEmpty) ...[
                 const SizedBox(height: 4),
                 Row(
                   children: [
-                    Icon(Icons.business_rounded,
-                        size: 16, color: colors.outline),
+                    Icon(Icons.business_rounded, size: 16, color: colors.outline),
                     const SizedBox(width: 4),
-                    Text(
-                      application.businessName!,
-                      style: textTheme.bodyMedium?.copyWith(
-                        color: colors.onSurfaceVariant,
-                      ),
-                    ),
+                    Text(application.businessName!, style: textTheme.bodyMedium?.copyWith(color: colors.onSurfaceVariant)),
                   ],
                 ),
               ],
               const SizedBox(height: 8),
               Row(
                 children: [
-                  if (application.jobLocation != null &&
-                      application.jobLocation!.isNotEmpty) ...[
-                    Icon(Icons.location_on_outlined,
-                        size: 16, color: colors.outline),
-                    const SizedBox(width: 4),
-                    Text(
-                      application.jobLocation!,
-                      style: textTheme.bodySmall?.copyWith(color: colors.outline),
-                    ),
-                    const SizedBox(width: 12),
-                  ],
+                  if (application.jobLocation != null && application.jobLocation!.isNotEmpty) ...[Icon(Icons.location_on_outlined, size: 16, color: colors.outline), const SizedBox(width: 4), Text(application.jobLocation!, style: textTheme.bodySmall?.copyWith(color: colors.outline)), const SizedBox(width: 12)],
                   if (application.salaryText.isNotEmpty) ...[
-                    Icon(Icons.payments_outlined,
-                        size: 16, color: colors.primary),
+                    Icon(Icons.payments_outlined, size: 16, color: colors.primary),
                     const SizedBox(width: 4),
                     Text(
                       application.salaryText,
-                      style: textTheme.bodySmall?.copyWith(
-                        color: colors.primary,
-                        fontWeight: FontWeight.w600,
-                      ),
+                      style: textTheme.bodySmall?.copyWith(color: colors.primary, fontWeight: FontWeight.w600),
                     ),
                   ],
                 ],
@@ -104,21 +76,14 @@ class SeekerApplicationCard extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    'Applied on $formattedDate',
-                    style: textTheme.bodySmall?.copyWith(color: colors.outline),
-                  ),
+                  Text('Applied on $formattedDate', style: textTheme.bodySmall?.copyWith(color: colors.outline)),
                   Row(
                     children: [
                       Text(
                         'Details',
-                        style: textTheme.labelMedium?.copyWith(
-                          color: colors.primary,
-                          fontWeight: FontWeight.bold,
-                        ),
+                        style: textTheme.labelMedium?.copyWith(color: colors.primary, fontWeight: FontWeight.bold),
                       ),
-                      Icon(Icons.chevron_right_rounded,
-                          size: 18, color: colors.primary),
+                      Icon(Icons.chevron_right_rounded, size: 18, color: colors.primary),
                     ],
                   ),
                 ],

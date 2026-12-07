@@ -71,9 +71,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
   Future<bool> _requestCurrentUser() async {
     final authBloc = context.read<AuthBloc>();
-    final result = authBloc.stream.firstWhere(
-      (state) => state is AuthAuthenticated || state is AuthFailure,
-    );
+    final result = authBloc.stream.firstWhere((state) => state is AuthAuthenticated || state is AuthFailure);
     authBloc.add(const AuthCurrentUserRequested());
     final state = await result;
     return state is AuthAuthenticated;
@@ -134,14 +132,7 @@ class _SplashScreenState extends State<SplashScreen> {
               children: [
                 const Spacer(flex: 2),
                 Center(
-                  child: Image.asset(
-                    AppAssets.appIconDotNoBG,
-                    height: 172,
-                    width: 172,
-                    fit: BoxFit.contain,
-                    alignment: Alignment.center,
-                    semanticLabel: l10n.appName,
-                  ),
+                  child: Image.asset(AppAssets.appIconDotNoBG, height: 172, width: 172, fit: BoxFit.contain, alignment: Alignment.center, semanticLabel: l10n.appName),
                 ),
                 const Spacer(flex: 2),
                 SizedBox(
@@ -149,12 +140,7 @@ class _SplashScreenState extends State<SplashScreen> {
                   child: AnimatedOpacity(
                     opacity: _showProgress ? 1.0 : 0.0,
                     duration: const Duration(milliseconds: 250),
-                    child: _showProgress
-                        ? LoadingWidget(
-                            loadingState: _progress,
-                            loadingLabel: _getLoadingLabel(l10n),
-                          )
-                        : const SizedBox.shrink(),
+                    child: _showProgress ? LoadingWidget(loadingState: _progress, loadingLabel: _getLoadingLabel(l10n)) : const SizedBox.shrink(),
                   ),
                 ),
               ],

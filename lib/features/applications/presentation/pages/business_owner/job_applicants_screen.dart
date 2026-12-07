@@ -16,10 +16,7 @@ import 'package:workbridge/features/jobs/domain/entities/job_entity.dart';
 class JobApplicantsScreen extends StatefulWidget {
   final JobEntity job;
 
-  const JobApplicantsScreen({
-    super.key,
-    required this.job,
-  });
+  const JobApplicantsScreen({super.key, required this.job});
 
   @override
   State<JobApplicantsScreen> createState() => _JobApplicantsScreenState();
@@ -28,12 +25,7 @@ class JobApplicantsScreen extends StatefulWidget {
 class _JobApplicantsScreenState extends State<JobApplicantsScreen> {
   ApplicationStatus? _selectedStatus;
 
-  final List<(String label, ApplicationStatus? status)> _filters = const [
-    ('All', null),
-    ('Applied', ApplicationStatus.applied),
-    ('Accepted', ApplicationStatus.accepted),
-    ('Rejected', ApplicationStatus.rejected),
-  ];
+  final List<(String label, ApplicationStatus? status)> _filters = const [('All', null), ('Applied', ApplicationStatus.applied), ('Accepted', ApplicationStatus.accepted), ('Rejected', ApplicationStatus.rejected)];
 
   @override
   void initState() {
@@ -42,12 +34,7 @@ class _JobApplicantsScreenState extends State<JobApplicantsScreen> {
   }
 
   void _fetchApplicants() {
-    context.read<ApplicationsBloc>().add(
-          LoadJobApplicantsEvent(
-            jobId: widget.job.id,
-            status: _selectedStatus,
-          ),
-        );
+    context.read<ApplicationsBloc>().add(LoadJobApplicantsEvent(jobId: widget.job.id, status: _selectedStatus));
   }
 
   void _onFilterSelected(ApplicationStatus? status) {
@@ -58,10 +45,7 @@ class _JobApplicantsScreenState extends State<JobApplicantsScreen> {
   }
 
   void _openApplicantDetails(ApplicationEntity application) {
-    context.push<void>(
-      AppRoutes.applicantDetails,
-      extra: application,
-    );
+    context.push<void>(AppRoutes.applicantDetails, extra: application);
   }
 
   @override
@@ -76,10 +60,7 @@ class _JobApplicantsScreenState extends State<JobApplicantsScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text('Job Applicants'),
-            Text(
-              widget.job.title,
-              style: textTheme.bodySmall?.copyWith(color: colors.outline),
-            ),
+            Text(widget.job.title, style: textTheme.bodySmall?.copyWith(color: colors.outline)),
           ],
         ),
       ),
@@ -100,13 +81,7 @@ class _JobApplicantsScreenState extends State<JobApplicantsScreen> {
                     selected: isSelected,
                     onSelected: (_) => _onFilterSelected(filter.$2),
                     selectedColor: colors.primaryContainer,
-                    labelStyle: TextStyle(
-                      color: isSelected
-                          ? colors.onPrimaryContainer
-                          : colors.onSurfaceVariant,
-                      fontWeight:
-                          isSelected ? FontWeight.bold : FontWeight.normal,
-                    ),
+                    labelStyle: TextStyle(color: isSelected ? colors.onPrimaryContainer : colors.onSurfaceVariant, fontWeight: isSelected ? FontWeight.bold : FontWeight.normal),
                   ),
                 );
               }).toList(),
@@ -117,37 +92,18 @@ class _JobApplicantsScreenState extends State<JobApplicantsScreen> {
             child: BlocConsumer<ApplicationsBloc, ApplicationsState>(
               listener: (context, state) {
                 if (state is ApplicationActionSuccess) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(state.message)),
-                  );
+                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(state.message)));
                 }
               },
-              buildWhen: (previous, current) =>
-                  current is ApplicationsLoading ||
-                  current is JobApplicantsLoaded ||
-                  current is ApplicationsFailure,
+              buildWhen: (previous, current) => current is ApplicationsLoading || current is JobApplicantsLoaded || current is ApplicationsFailure,
               builder: (context, state) {
                 if (state is ApplicationsLoading) {
-                  return ListView.builder(
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: 4,
-                    itemBuilder: (_, index) => const JobCardSkeleton(),
-                  );
+                  return ListView.builder(physics: const NeverScrollableScrollPhysics(), itemCount: 4, itemBuilder: (_, index) => const JobCardSkeleton());
                 }
 
                 if (state is ApplicationsFailure) {
                   final isNetwork = state.failure is NetworkFailure;
-                  return isNetwork
-                      ? CustomErrorWidget.network(
-                          title: "Couldn't connect",
-                          message: state.failure.message,
-                          onRetry: _fetchApplicants,
-                        )
-                      : CustomErrorWidget(
-                          title: 'Error',
-                          message: state.failure.message,
-                          onRetry: _fetchApplicants,
-                        );
+                  return isNetwork ? CustomErrorWidget.network(title: "Couldn't connect", message: state.failure.message, onRetry: _fetchApplicants) : CustomErrorWidget(title: 'Error', message: state.failure.message, onRetry: _fetchApplicants);
                 }
 
                 if (state is JobApplicantsLoaded) {
@@ -158,25 +114,14 @@ class _JobApplicantsScreenState extends State<JobApplicantsScreen> {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(
-                              Icons.people_outline_rounded,
-                              size: 64,
-                              color: colors.outline,
-                            ),
+                            Icon(Icons.people_outline_rounded, size: 64, color: colors.outline),
                             const SizedBox(height: 16),
-                            Text(
-                              'No Applicants Found',
-                              style: textTheme.titleMedium?.copyWith(
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
+                            Text('No Applicants Found', style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
                             const SizedBox(height: 8),
                             Text(
                               'No candidates match this filter for "${widget.job.title}".',
                               textAlign: TextAlign.center,
-                              style: textTheme.bodySmall?.copyWith(
-                                color: colors.outline,
-                              ),
+                              style: textTheme.bodySmall?.copyWith(color: colors.outline),
                             ),
                           ],
                         ),
@@ -191,10 +136,7 @@ class _JobApplicantsScreenState extends State<JobApplicantsScreen> {
                       itemCount: state.applicants.length,
                       itemBuilder: (context, index) {
                         final applicant = state.applicants[index];
-                        return ApplicantCard(
-                          application: applicant,
-                          onTap: () => _openApplicantDetails(applicant),
-                        );
+                        return ApplicantCard(application: applicant, onTap: () => _openApplicantDetails(applicant));
                       },
                     ),
                   );

@@ -41,19 +41,11 @@ class AppRouter {
     debugLogDiagnostics: true,
     errorBuilder: (context, state) => Scaffold(
       body: SafeArea(
-        child: CustomErrorWidget(
-          title: S.of(context).error,
-          message: S.of(context).notFoundRoute,
-          onRetry: () => context.go(AppRoutes.splash),
-        ),
+        child: CustomErrorWidget(title: S.of(context).error, message: S.of(context).notFoundRoute, onRetry: () => context.go(AppRoutes.splash)),
       ),
     ),
     routes: [
-      GoRoute(
-        path: AppRoutes.splash,
-        name: 'splash',
-        builder: (context, state) => const SplashScreen(),
-      ),
+      GoRoute(path: AppRoutes.splash, name: 'splash', builder: (context, state) => const SplashScreen()),
       GoRoute(
         path: AppRoutes.login,
         name: 'login',
@@ -66,11 +58,7 @@ class AppRouter {
           },
         ),
       ),
-      GoRoute(
-        path: AppRoutes.signup,
-        name: 'signup',
-        builder: (context, state) => const SignupScreen(),
-      ),
+      GoRoute(path: AppRoutes.signup, name: 'signup', builder: (context, state) => const SignupScreen()),
       GoRoute(
         path: AppRoutes.completeProfileDetails,
         name: 'completeProfileDetails',
@@ -90,17 +78,12 @@ class AppRouter {
             }
           }
 
-          final stepParam = int.tryParse(
-            state.uri.queryParameters['step'] ?? '',
-          );
+          final stepParam = int.tryParse(state.uri.queryParameters['step'] ?? '');
           final initialStep = stepParam ?? 0;
 
           return CustomTransitionPage(
             key: state.pageKey,
-            child: CompleteProfileDetails(
-              role: role,
-              initialStep: initialStep,
-            ),
+            child: CompleteProfileDetails(role: role, initialStep: initialStep),
             transitionDuration: const Duration(milliseconds: 300),
             transitionsBuilder: (context, animation, secondaryAnimation, child) {
               return FadeTransition(opacity: animation, child: child);
@@ -135,34 +118,23 @@ class AppRouter {
       GoRoute(
         path: AppRoutes.seekerApplicationDetails,
         name: 'seekerApplicationDetails',
-        builder: (context, state) => SeekerApplicationDetailsScreen(
-          application: state.extra! as ApplicationEntity,
-        ),
+        builder: (context, state) => SeekerApplicationDetailsScreen(application: state.extra! as ApplicationEntity),
       ),
       GoRoute(
         path: AppRoutes.jobApplicants,
         name: 'jobApplicants',
-        builder: (context, state) => JobApplicantsScreen(
-          job: state.extra! as JobEntity,
-        ),
+        builder: (context, state) => JobApplicantsScreen(job: state.extra! as JobEntity),
       ),
       GoRoute(
         path: AppRoutes.applicantDetails,
         name: 'applicantDetails',
-        builder: (context, state) => ApplicantDetailsScreen(
-          application: state.extra! as ApplicationEntity,
-        ),
+        builder: (context, state) => ApplicantDetailsScreen(application: state.extra! as ApplicationEntity),
       ),
-      GoRoute(
-        path: AppRoutes.postJob,
-        name: 'postJob',
-        builder: (context, state) => const PostJobScreen(),
-      ),
+      GoRoute(path: AppRoutes.postJob, name: 'postJob', builder: (context, state) => const PostJobScreen()),
       GoRoute(
         path: AppRoutes.applyToJob,
         name: 'applyToJob',
-        builder: (context, state) =>
-            ApplyToJobScreen(job: state.extra! as JobEntity),
+        builder: (context, state) => ApplyToJobScreen(job: state.extra! as JobEntity),
       ),
     ],
   );

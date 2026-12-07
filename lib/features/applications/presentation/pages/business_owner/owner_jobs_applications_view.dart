@@ -15,12 +15,10 @@ class OwnerJobsApplicationsView extends StatefulWidget {
   const OwnerJobsApplicationsView({super.key});
 
   @override
-  State<OwnerJobsApplicationsView> createState() =>
-      _OwnerJobsApplicationsViewState();
+  State<OwnerJobsApplicationsView> createState() => _OwnerJobsApplicationsViewState();
 }
 
-class _OwnerJobsApplicationsViewState
-    extends State<OwnerJobsApplicationsView> {
+class _OwnerJobsApplicationsViewState extends State<OwnerJobsApplicationsView> {
   @override
   void initState() {
     super.initState();
@@ -32,10 +30,7 @@ class _OwnerJobsApplicationsViewState
   }
 
   void _openJobApplicants(JobEntity job) {
-    context.push<void>(
-      AppRoutes.jobApplicants,
-      extra: job,
-    );
+    context.push<void>(AppRoutes.jobApplicants, extra: job);
   }
 
   @override
@@ -52,50 +47,24 @@ class _OwnerJobsApplicationsViewState
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                'Posted Jobs & Applicants',
-                style: textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
+              Text('Posted Jobs & Applicants', style: textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
               const SizedBox(height: 4),
-              Text(
-                'Select a job to view and manage candidate applications.',
-                style: textTheme.bodySmall?.copyWith(color: colors.outline),
-              ),
+              Text('Select a job to view and manage candidate applications.', style: textTheme.bodySmall?.copyWith(color: colors.outline)),
             ],
           ),
         ),
         const SizedBox(height: 8),
         Expanded(
           child: BlocBuilder<JobsBloc, JobsState>(
-            buildWhen: (previous, current) =>
-                current is JobsInitial ||
-                current is JobsLoading ||
-                current is JobsLoaded ||
-                current is JobsFailure,
+            buildWhen: (previous, current) => current is JobsInitial || current is JobsLoading || current is JobsLoaded || current is JobsFailure,
             builder: (context, state) {
               if (state is JobsInitial || state is JobsLoading) {
-                return ListView.builder(
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: 4,
-                  itemBuilder: (_, index) => const JobCardSkeleton(),
-                );
+                return ListView.builder(physics: const NeverScrollableScrollPhysics(), itemCount: 4, itemBuilder: (_, index) => const JobCardSkeleton());
               }
 
               if (state is JobsFailure) {
                 final isNetwork = state.failure is NetworkFailure;
-                return isNetwork
-                    ? CustomErrorWidget.network(
-                        title: "Couldn't connect",
-                        message: state.failure.message,
-                        onRetry: _fetchMyJobs,
-                      )
-                    : CustomErrorWidget(
-                        title: 'Error',
-                        message: state.failure.message,
-                        onRetry: _fetchMyJobs,
-                      );
+                return isNetwork ? CustomErrorWidget.network(title: "Couldn't connect", message: state.failure.message, onRetry: _fetchMyJobs) : CustomErrorWidget(title: 'Error', message: state.failure.message, onRetry: _fetchMyJobs);
               }
 
               if (state is JobsLoaded) {
@@ -106,25 +75,14 @@ class _OwnerJobsApplicationsViewState
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(
-                            Icons.business_center_outlined,
-                            size: 64,
-                            color: colors.outline,
-                          ),
+                          Icon(Icons.business_center_outlined, size: 64, color: colors.outline),
                           const SizedBox(height: 16),
-                          Text(
-                            'No Jobs Posted Yet',
-                            style: textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
+                          Text('No Jobs Posted Yet', style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
                           const SizedBox(height: 8),
                           Text(
                             'Post a job to start receiving applicant submissions.',
                             textAlign: TextAlign.center,
-                            style: textTheme.bodySmall?.copyWith(
-                              color: colors.outline,
-                            ),
+                            style: textTheme.bodySmall?.copyWith(color: colors.outline),
                           ),
                         ],
                       ),
@@ -139,10 +97,7 @@ class _OwnerJobsApplicationsViewState
                     itemCount: state.jobs.length,
                     itemBuilder: (context, index) {
                       final job = state.jobs[index];
-                      return _OwnerJobCard(
-                        job: job,
-                        onTap: () => _openJobApplicants(job),
-                      );
+                      return _OwnerJobCard(job: job, onTap: () => _openJobApplicants(job));
                     },
                   ),
                 );
@@ -161,10 +116,7 @@ class _OwnerJobCard extends StatelessWidget {
   final JobEntity job;
   final VoidCallback onTap;
 
-  const _OwnerJobCard({
-    required this.job,
-    required this.onTap,
-  });
+  const _OwnerJobCard({required this.job, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -172,23 +124,10 @@ class _OwnerJobCard extends StatelessWidget {
     final textTheme = theme.textTheme;
     final colors = theme.colorScheme;
 
-    final (Color statusBg, Color statusColor, String statusLabel) =
-        switch (job.status) {
-      JobStatus.open => (
-          Colors.green.withAlpha(30),
-          Colors.green.shade700,
-          'OPEN',
-        ),
-      JobStatus.filled => (
-          Colors.blue.withAlpha(30),
-          Colors.blue.shade700,
-          'FILLED',
-        ),
-      JobStatus.closed => (
-          colors.surfaceContainerHighest,
-          colors.outline,
-          'CLOSED',
-        ),
+    final (Color statusBg, Color statusColor, String statusLabel) = switch (job.status) {
+      JobStatus.open => (Colors.green.withAlpha(30), Colors.green.shade700, 'OPEN'),
+      JobStatus.filled => (Colors.blue.withAlpha(30), Colors.blue.shade700, 'FILLED'),
+      JobStatus.closed => (colors.surfaceContainerHighest, colors.outline, 'CLOSED'),
     };
 
     return Card(
@@ -212,28 +151,18 @@ class _OwnerJobCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       job.title,
-                      style: textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
                   const SizedBox(width: 8),
                   Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                    decoration: BoxDecoration(
-                      color: statusBg,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    decoration: BoxDecoration(color: statusBg, borderRadius: BorderRadius.circular(8)),
                     child: Text(
                       statusLabel,
-                      style: TextStyle(
-                        color: statusColor,
-                        fontSize: 11,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: TextStyle(color: statusColor, fontSize: 11, fontWeight: FontWeight.bold),
                     ),
                   ),
                 ],
@@ -241,21 +170,13 @@ class _OwnerJobCard extends StatelessWidget {
               const SizedBox(height: 6),
               Row(
                 children: [
-                  Icon(Icons.location_on_outlined,
-                      size: 16, color: colors.outline),
+                  Icon(Icons.location_on_outlined, size: 16, color: colors.outline),
                   const SizedBox(width: 4),
-                  Text(
-                    job.location,
-                    style: textTheme.bodySmall?.copyWith(color: colors.outline),
-                  ),
+                  Text(job.location, style: textTheme.bodySmall?.copyWith(color: colors.outline)),
                   const SizedBox(width: 12),
-                  Icon(Icons.work_outline_rounded,
-                      size: 16, color: colors.outline),
+                  Icon(Icons.work_outline_rounded, size: 16, color: colors.outline),
                   const SizedBox(width: 4),
-                  Text(
-                    job.jobType.label,
-                    style: textTheme.bodySmall?.copyWith(color: colors.outline),
-                  ),
+                  Text(job.jobType.label, style: textTheme.bodySmall?.copyWith(color: colors.outline)),
                 ],
               ),
               const SizedBox(height: 12),
@@ -265,23 +186,15 @@ class _OwnerJobCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 10, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: colors.primaryContainer.withAlpha(120),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    decoration: BoxDecoration(color: colors.primaryContainer.withAlpha(120), borderRadius: BorderRadius.circular(20)),
                     child: Row(
                       children: [
-                        Icon(Icons.people_alt_outlined,
-                            size: 16, color: colors.onPrimaryContainer),
+                        Icon(Icons.people_alt_outlined, size: 16, color: colors.onPrimaryContainer),
                         const SizedBox(width: 6),
                         Text(
                           '${job.applicationsCount} Applicants',
-                          style: textTheme.labelMedium?.copyWith(
-                            color: colors.onPrimaryContainer,
-                            fontWeight: FontWeight.bold,
-                          ),
+                          style: textTheme.labelMedium?.copyWith(color: colors.onPrimaryContainer, fontWeight: FontWeight.bold),
                         ),
                       ],
                     ),
@@ -290,13 +203,9 @@ class _OwnerJobCard extends StatelessWidget {
                     children: [
                       Text(
                         'View Applicants',
-                        style: textTheme.labelMedium?.copyWith(
-                          color: colors.primary,
-                          fontWeight: FontWeight.bold,
-                        ),
+                        style: textTheme.labelMedium?.copyWith(color: colors.primary, fontWeight: FontWeight.bold),
                       ),
-                      Icon(Icons.chevron_right_rounded,
-                          size: 18, color: colors.primary),
+                      Icon(Icons.chevron_right_rounded, size: 18, color: colors.primary),
                     ],
                   ),
                 ],

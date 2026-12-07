@@ -129,30 +129,5 @@ class ApplicationEntity extends Equatable {
   }
 
   @override
-  List<Object?> get props => [
-        id,
-        jobId,
-        seekerId,
-        status,
-        appliedAt,
-        decidedAt,
-        jobTitle,
-        businessName,
-        jobLocation,
-        jobType,
-        payMin,
-        payMax,
-        payPeriod,
-        jobDescription,
-        contactEmail,
-        applicantFirstName,
-        applicantLastName,
-        applicantEmail,
-        applicantIsVerified,
-        applicantBio,
-        applicantLocation,
-        applicantJobPreferences,
-        applicantSkills,
-        applicantAvailability,
-      ];
+  List<Object?> get props => [id, jobId, seekerId, status, appliedAt, decidedAt, jobTitle, businessName, jobLocation, jobType, payMin, payMax, payPeriod, jobDescription, contactEmail, applicantFirstName, applicantLastName, applicantEmail, applicantIsVerified, applicantBio, applicantLocation, applicantJobPreferences, applicantSkills, applicantAvailability];
 }

@@ -20,20 +20,23 @@ class MyJobsFetched extends JobsEvent {
 
 class JobsFetched extends JobsEvent {
   final String? search;
+  final int page;
+  final bool isMyJobsOnly;
 
-  const JobsFetched({this.search});
+  const JobsFetched({this.search, this.page = 1, this.isMyJobsOnly = false});
 
   @override
-  List<Object?> get props => [search];
+  List<Object?> get props => [search, page, isMyJobsOnly];
 }
 
 class JobsRefreshed extends JobsEvent {
   final String? search;
+  final bool isMyJobsOnly;
 
-  const JobsRefreshed({this.search});
+  const JobsRefreshed({this.search, this.isMyJobsOnly = false});
 
   @override
-  List<Object?> get props => [search];
+  List<Object?> get props => [search, isMyJobsOnly];
 }
 
 class JobCreateRequested extends JobsEvent {
@@ -49,34 +52,10 @@ class JobCreateRequested extends JobsEvent {
   final DateTime? endDate;
   final List<String> skillIds;
 
-  const JobCreateRequested({
-    required this.title,
-    required this.description,
-    required this.location,
-    required this.jobType,
-    required this.payMin,
-    required this.payMax,
-    required this.payPeriod,
-    required this.positionsCount,
-    required this.startDate,
-    this.endDate,
-    required this.skillIds,
-  });
+  const JobCreateRequested({required this.title, required this.description, required this.location, required this.jobType, required this.payMin, required this.payMax, required this.payPeriod, required this.positionsCount, required this.startDate, this.endDate, required this.skillIds});
 
   @override
-  List<Object?> get props => [
-        title,
-        description,
-        location,
-        jobType,
-        payMin,
-        payMax,
-        payPeriod,
-        positionsCount,
-        startDate,
-        endDate,
-        skillIds,
-      ];
+  List<Object?> get props => [title, description, location, jobType, payMin, payMax, payPeriod, positionsCount, startDate, endDate, skillIds];
 }
 
 class JobSkillsFetched extends JobsEvent {

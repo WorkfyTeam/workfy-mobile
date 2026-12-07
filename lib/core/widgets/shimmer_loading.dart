@@ -8,14 +8,7 @@ class Shimmer extends StatefulWidget {
   final Duration duration;
   final bool enabled;
 
-  const Shimmer({
-    super.key,
-    required this.child,
-    this.baseColor,
-    this.highlightColor,
-    this.duration = const Duration(milliseconds: 1400),
-    this.enabled = true,
-  });
+  const Shimmer({super.key, required this.child, this.baseColor, this.highlightColor, this.duration = const Duration(milliseconds: 1400), this.enabled = true});
 
   @override
   State<Shimmer> createState() => _ShimmerState();
@@ -27,8 +20,7 @@ class _ShimmerState extends State<Shimmer> with SingleTickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this, duration: widget.duration)
-      ..repeat();
+    _controller = AnimationController(vsync: this, duration: widget.duration)..repeat();
   }
 
   @override
@@ -47,9 +39,7 @@ class _ShimmerState extends State<Shimmer> with SingleTickerProviderStateMixin {
     if (!widget.enabled) return widget.child;
 
     final base = widget.baseColor ?? palette.tagBackground;
-    final highlight =
-        widget.highlightColor ??
-        (isDark ? colors.surfaceContainerHighest : colors.surface);
+    final highlight = widget.highlightColor ?? (isDark ? colors.surfaceContainerHighest : colors.surface);
 
     return AnimatedBuilder(
       animation: _controller,
@@ -62,9 +52,7 @@ class _ShimmerState extends State<Shimmer> with SingleTickerProviderStateMixin {
               end: Alignment.bottomRight,
               colors: [base, highlight, base],
               stops: const [0.1, 0.45, 0.9],
-              transform: _SlidingGradientTransform(
-                slidePercent: _controller.value,
-              ),
+              transform: _SlidingGradientTransform(slidePercent: _controller.value),
             ).createShader(bounds);
           },
           child: child,
@@ -82,11 +70,7 @@ class _SlidingGradientTransform extends GradientTransform {
 
   @override
   Matrix4? transform(Rect bounds, {TextDirection? textDirection}) {
-    return Matrix4.translationValues(
-      bounds.width * (slidePercent * 2 - 1),
-      0.0,
-      0.0,
-    );
+    return Matrix4.translationValues(bounds.width * (slidePercent * 2 - 1), 0.0, 0.0);
   }
 }
 
@@ -97,28 +81,11 @@ class ShimmerBox extends StatelessWidget {
   final Color? color;
   final ShapeBorder? shape;
 
-  const ShimmerBox({
-    super.key,
-    this.width,
-    required this.height,
-    this.borderRadius = 8.0,
-    this.color,
-    this.shape,
-  });
+  const ShimmerBox({super.key, this.width, required this.height, this.borderRadius = 8.0, this.color, this.shape});
 
-  const ShimmerBox.circle({super.key, required double size, this.color})
-    : width = size,
-      height = size,
-      borderRadius = 9999,
-      shape = const CircleBorder();
+  const ShimmerBox.circle({super.key, required double size, this.color}) : width = size, height = size, borderRadius = 9999, shape = const CircleBorder();
 
-  const ShimmerBox.pill({
-    super.key,
-    this.width,
-    required this.height,
-    this.color,
-  }) : borderRadius = 9999,
-       shape = const StadiumBorder();
+  const ShimmerBox.pill({super.key, this.width, required this.height, this.color}) : borderRadius = 9999, shape = const StadiumBorder();
 
   @override
   Widget build(BuildContext context) {
@@ -126,16 +93,8 @@ class ShimmerBox extends StatelessWidget {
       width: width,
       height: height,
       decoration: ShapeDecoration(
-        color:
-            color ??
-            Theme.of(
-              context,
-            ).extension<WorkBridgeThemeExtension>()!.tagBackground,
-        shape:
-            shape ??
-            RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(borderRadius),
-            ),
+        color: color ?? Theme.of(context).extension<WorkBridgeThemeExtension>()!.tagBackground,
+        shape: shape ?? RoundedRectangleBorder(borderRadius: BorderRadius.circular(borderRadius)),
       ),
     );
   }
@@ -166,48 +125,19 @@ class JobCardSkeleton extends StatelessWidget {
                 ShimmerBox(width: 48, height: 48, borderRadius: 12),
                 SizedBox(width: 12),
                 Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      ShimmerBox(width: 150, height: 16, borderRadius: 4),
-                      SizedBox(height: 8),
-                      ShimmerBox(width: 95, height: 12, borderRadius: 4),
-                    ],
-                  ),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [ShimmerBox(width: 150, height: 16, borderRadius: 4), SizedBox(height: 8), ShimmerBox(width: 95, height: 12, borderRadius: 4)]),
                 ),
                 ShimmerBox(width: 32, height: 32, borderRadius: 8),
               ],
             ),
             const SizedBox(height: 14),
-            const Row(
-              children: [
-                ShimmerBox.pill(width: 84, height: 22),
-                SizedBox(width: 10),
-                ShimmerBox(width: 110, height: 14, borderRadius: 4),
-              ],
-            ),
+            const Row(children: [ShimmerBox.pill(width: 84, height: 22), SizedBox(width: 10), ShimmerBox(width: 110, height: 14, borderRadius: 4)]),
             const SizedBox(height: 12),
-            const Row(
-              children: [
-                ShimmerBox(width: 74, height: 12, borderRadius: 4),
-                SizedBox(width: 14),
-                ShimmerBox(width: 68, height: 12, borderRadius: 4),
-                SizedBox(width: 14),
-                ShimmerBox(width: 55, height: 12, borderRadius: 4),
-              ],
-            ),
+            const Row(children: [ShimmerBox(width: 74, height: 12, borderRadius: 4), SizedBox(width: 14), ShimmerBox(width: 68, height: 12, borderRadius: 4), SizedBox(width: 14), ShimmerBox(width: 55, height: 12, borderRadius: 4)]),
             const SizedBox(height: 14),
             Container(height: 1.0, color: colors.outlineVariant),
             const SizedBox(height: 12),
-            const Row(
-              children: [
-                ShimmerBox.pill(width: 60, height: 24),
-                SizedBox(width: 8),
-                ShimmerBox.pill(width: 72, height: 24),
-                SizedBox(width: 8),
-                ShimmerBox.pill(width: 54, height: 24),
-              ],
-            ),
+            const Row(children: [ShimmerBox.pill(width: 60, height: 24), SizedBox(width: 8), ShimmerBox.pill(width: 72, height: 24), SizedBox(width: 8), ShimmerBox.pill(width: 54, height: 24)]),
           ],
         ),
       ),
@@ -240,14 +170,7 @@ class ContractAgreementSkeleton extends StatelessWidget {
                 children: [
                   ShimmerBox.circle(size: 32),
                   SizedBox(width: 12),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      ShimmerBox(width: 110, height: 14, borderRadius: 4),
-                      SizedBox(height: 6),
-                      ShimmerBox(width: 190, height: 11, borderRadius: 4),
-                    ],
-                  ),
+                  Column(crossAxisAlignment: CrossAxisAlignment.start, children: [ShimmerBox(width: 110, height: 14, borderRadius: 4), SizedBox(height: 6), ShimmerBox(width: 190, height: 11, borderRadius: 4)]),
                 ],
               ),
             ),
@@ -269,44 +192,16 @@ class ContractAgreementSkeleton extends StatelessWidget {
                       Expanded(
                         child: Container(
                           padding: const EdgeInsets.all(12),
-                          decoration: BoxDecoration(
-                            color: palette.tagBackground,
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: const Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              ShimmerBox(width: 50, height: 10),
-                              SizedBox(height: 8),
-                              ShimmerBox(
-                                width: 36,
-                                height: 36,
-                                borderRadius: 8,
-                              ),
-                              SizedBox(height: 8),
-                              ShimmerBox(width: 75, height: 12),
-                            ],
-                          ),
+                          decoration: BoxDecoration(color: palette.tagBackground, borderRadius: BorderRadius.circular(12)),
+                          child: const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [ShimmerBox(width: 50, height: 10), SizedBox(height: 8), ShimmerBox(width: 36, height: 36, borderRadius: 8), SizedBox(height: 8), ShimmerBox(width: 75, height: 12)]),
                         ),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Container(
                           padding: const EdgeInsets.all(12),
-                          decoration: BoxDecoration(
-                            color: palette.tagBackground,
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: const Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              ShimmerBox(width: 50, height: 10),
-                              SizedBox(height: 8),
-                              ShimmerBox.circle(size: 36),
-                              SizedBox(height: 8),
-                              ShimmerBox(width: 75, height: 12),
-                            ],
-                          ),
+                          decoration: BoxDecoration(color: palette.tagBackground, borderRadius: BorderRadius.circular(12)),
+                          child: const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [ShimmerBox(width: 50, height: 10), SizedBox(height: 8), ShimmerBox.circle(size: 36), SizedBox(height: 8), ShimmerBox(width: 75, height: 12)]),
                         ),
                       ),
                     ],
@@ -325,13 +220,7 @@ class ContractAgreementSkeleton extends StatelessWidget {
               child: const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      ShimmerBox(width: 120, height: 12),
-                      ShimmerBox.pill(width: 90, height: 20),
-                    ],
-                  ),
+                  Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [ShimmerBox(width: 120, height: 12), ShimmerBox.pill(width: 90, height: 20)]),
                   SizedBox(height: 12),
                   ShimmerBox(width: 140, height: 28, borderRadius: 4),
                   SizedBox(height: 10),

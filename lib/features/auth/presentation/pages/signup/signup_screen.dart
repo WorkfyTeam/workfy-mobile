@@ -77,11 +77,7 @@ class _SignupViewState extends State<_SignupView> {
       if (email.isNotEmpty && password.isNotEmpty) {
         FocusScope.of(context).unfocus();
 
-        context.read<AuthBloc>().add(
-          IsEmailExist(
-            email: email,
-          ),
-        );
+        context.read<AuthBloc>().add(IsEmailExist(email: email));
       }
     } else if (_currentStep == 2) {
       _handleSignup();
@@ -107,15 +103,7 @@ class _SignupViewState extends State<_SignupView> {
     }
 
     final role = _getRole(_selectedPath ?? UserPath.work);
-    context.read<AuthBloc>().add(
-          AuthRegisterRequested(
-            firstName: firstName,
-            lastName: lastName,
-            email: email,
-            password: password,
-            role: role,
-          ),
-        );
+    context.read<AuthBloc>().add(AuthRegisterRequested(firstName: firstName, lastName: lastName, email: email, password: password, role: role));
   }
 
   Role _getRole(UserPath userPath) {
@@ -135,10 +123,7 @@ class _SignupViewState extends State<_SignupView> {
     return BlocConsumer<AuthBloc, AuthState>(
       listener: (context, state) {
         if (state is AuthAuthenticated) {
-          context.go(
-            AppRoutes.completeProfileDetails,
-            extra: _selectedPath ?? UserPath.work,
-          );
+          context.go(AppRoutes.completeProfileDetails, extra: _selectedPath ?? UserPath.work);
         } else if (state is EmailChecked) {
           if (!state.emailExist) {
             _goToStep(2);

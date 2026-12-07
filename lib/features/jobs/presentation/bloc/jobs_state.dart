@@ -21,11 +21,16 @@ class JobsLoading extends JobsState {
 class JobsLoaded extends JobsState {
   final List<JobEntity> jobs;
   final String? searchQuery;
+  final int currentPage;
+  final int totalJobs;
+  final bool isMyJobsOnly;
 
-  const JobsLoaded(this.jobs, {this.searchQuery});
+  const JobsLoaded(this.jobs, {this.searchQuery, this.currentPage = 1, this.totalJobs = 0, this.isMyJobsOnly = false});
+
+  int get totalPages => (totalJobs / 10).ceil() < 1 ? 1 : (totalJobs / 10).ceil();
 
   @override
-  List<Object?> get props => [jobs, searchQuery];
+  List<Object?> get props => [jobs, searchQuery, currentPage, totalJobs, isMyJobsOnly];
 }
 
 class JobSkillsLoading extends JobsState {

@@ -5,42 +5,18 @@ class ApplicationStatusBadge extends StatelessWidget {
   final ApplicationStatus status;
   final double fontSize;
 
-  const ApplicationStatusBadge({
-    super.key,
-    required this.status,
-    this.fontSize = 12.0,
-  });
+  const ApplicationStatusBadge({super.key, required this.status, this.fontSize = 12.0});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
     final (Color bgColor, Color textColor, String label) = switch (status) {
-      ApplicationStatus.applied => (
-          Colors.blue.withAlpha(30),
-          Colors.blue.shade700,
-          'Applied',
-        ),
-      ApplicationStatus.accepted => (
-          Colors.green.withAlpha(30),
-          Colors.green.shade700,
-          'Accepted',
-        ),
-      ApplicationStatus.rejected => (
-          Colors.red.withAlpha(30),
-          Colors.red.shade700,
-          'Rejected',
-        ),
-      ApplicationStatus.withdrawn => (
-          theme.colorScheme.surfaceContainerHighest,
-          theme.colorScheme.outline,
-          'Withdrawn',
-        ),
-      ApplicationStatus.completed => (
-          Colors.teal.withAlpha(30),
-          Colors.teal.shade700,
-          'Completed',
-        ),
+      ApplicationStatus.applied => (Colors.blue.withAlpha(30), Colors.blue.shade700, 'Applied'),
+      ApplicationStatus.accepted => (Colors.green.withAlpha(30), Colors.green.shade700, 'Accepted'),
+      ApplicationStatus.rejected => (Colors.red.withAlpha(30), Colors.red.shade700, 'Rejected'),
+      ApplicationStatus.withdrawn => (theme.colorScheme.surfaceContainerHighest, theme.colorScheme.outline, 'Withdrawn'),
+      ApplicationStatus.completed => (Colors.teal.withAlpha(30), Colors.teal.shade700, 'Completed'),
     };
 
     return Container(
@@ -52,11 +28,7 @@ class ApplicationStatusBadge extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: TextStyle(
-          color: textColor,
-          fontSize: fontSize,
-          fontWeight: FontWeight.w600,
-        ),
+        style: TextStyle(color: textColor, fontSize: fontSize, fontWeight: FontWeight.w600),
       ),
     );
   }

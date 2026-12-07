@@ -16,11 +16,7 @@ class CompleteProfileDetails extends StatelessWidget {
   final UserPath role;
   final int initialStep;
 
-  const CompleteProfileDetails({
-    super.key,
-    required this.role,
-    this.initialStep = 0,
-  });
+  const CompleteProfileDetails({super.key, required this.role, this.initialStep = 0});
 
   @override
   Widget build(BuildContext context) {
@@ -35,10 +31,7 @@ class _CompleteProfileView extends StatefulWidget {
   final UserPath role;
   final int initialStep;
 
-  const _CompleteProfileView({
-    required this.role,
-    required this.initialStep,
-  });
+  const _CompleteProfileView({required this.role, required this.initialStep});
 
   @override
   State<_CompleteProfileView> createState() => _CompleteProfileViewState();
@@ -67,11 +60,7 @@ class _CompleteProfileViewState extends State<_CompleteProfileView> {
   void _goToStep(int step) {
     if (step < 0 || step >= _totalSteps) return;
     FocusScope.of(context).unfocus();
-    _pageController.animateToPage(
-      step,
-      duration: const Duration(milliseconds: 300),
-      curve: Curves.easeInOut,
-    );
+    _pageController.animateToPage(step, duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
   }
 
   void _nextStep() {
@@ -96,9 +85,7 @@ class _CompleteProfileViewState extends State<_CompleteProfileView> {
     return BlocListener<CompleteProfileBloc, CompleteProfileState>(
       listener: (context, state) {
         if (state is CompleteProfileFailure) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(state.failure.message)),
-          );
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(state.failure.message)));
         }
       },
       child: PopScope(
@@ -115,36 +102,17 @@ class _CompleteProfileViewState extends State<_CompleteProfileView> {
             child: Column(
               children: [
                 Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16.0,
-                    vertical: 12.0,
-                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
                   child: Row(
                     children: [
                       Ink(
-                        decoration: ShapeDecoration(
-                          shape: const CircleBorder(),
-                          color: _currentStep != 0
-                              ? colors.surfaceContainerLowest.withAlpha(90)
-                              : colors.surfaceContainerLowest.withAlpha(20),
-                        ),
-                        child: IconButton(
-                          onPressed: _currentStep == 0
-                              ? null
-                              : () => _goToStep(_currentStep - 1),
-                          icon: const Icon(Icons.keyboard_arrow_left_rounded),
-                          disabledColor: Colors.white54,
-                          color: Colors.white,
-                          iconSize: 32,
-                        ),
+                        decoration: ShapeDecoration(shape: const CircleBorder(), color: _currentStep != 0 ? colors.surfaceContainerLowest.withAlpha(90) : colors.surfaceContainerLowest.withAlpha(20)),
+                        child: IconButton(onPressed: _currentStep == 0 ? null : () => _goToStep(_currentStep - 1), icon: const Icon(Icons.keyboard_arrow_left_rounded), disabledColor: Colors.white54, color: Colors.white, iconSize: 32),
                       ),
                       const SizedBox(width: 10),
                       Text(
                         l10n.completeYourProfile,
-                        style: textTheme.headlineSmall?.copyWith(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                        ),
+                        style: textTheme.headlineSmall?.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
                       ),
                     ],
                   ),
@@ -155,14 +123,10 @@ class _CompleteProfileViewState extends State<_CompleteProfileView> {
                     width: double.infinity,
                     decoration: const BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.vertical(
-                        top: Radius.circular(32),
-                      ),
+                      borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
                     ),
                     child: ClipRRect(
-                      borderRadius: const BorderRadius.vertical(
-                        top: Radius.circular(32),
-                      ),
+                      borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
                       child: PageView(
                         controller: _pageController,
                         physics: const NeverScrollableScrollPhysics(),
@@ -173,28 +137,16 @@ class _CompleteProfileViewState extends State<_CompleteProfileView> {
                         },
                         children: [
                           SingleChildScrollView(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 24.0,
-                              vertical: 28.0,
-                            ),
-                            child: ProfileDetailsStep(
-                              role: widget.role,
-                              onNext: _nextStep,
-                            ),
+                            padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 28.0),
+                            child: ProfileDetailsStep(role: widget.role, onNext: _nextStep),
                           ),
                           if (widget.role == UserPath.work)
                             SingleChildScrollView(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 24.0,
-                                vertical: 28.0,
-                              ),
+                              padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 28.0),
                               child: SkillsAndPreferences(onNext: _nextStep),
                             ),
                           SingleChildScrollView(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 24.0,
-                              vertical: 28.0,
-                            ),
+                            padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 28.0),
                             child: DocumentUpload(onSave: _handleFinish),
                           ),
                         ],

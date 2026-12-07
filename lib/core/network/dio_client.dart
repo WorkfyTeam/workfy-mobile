@@ -13,10 +13,7 @@ class DioClient {
       ..options.baseUrl = ApiConstants.baseUrl
       ..options.connectTimeout = ApiConstants.connectionTimeout
       ..options.receiveTimeout = ApiConstants.receiveTimeout
-      ..options.headers = {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-      };
+      ..options.headers = {'Content-Type': 'application/json', 'Accept': 'application/json'};
 
     _dio.interceptors.add(
       InterceptorsWrapper(
@@ -49,11 +46,7 @@ class DioClient {
     }
   }
 
-  Future<Response> get(
-    String path, {
-    Map<String, dynamic>? queryParameters,
-    Options? options,
-  }) async {
+  Future<Response> get(String path, {Map<String, dynamic>? queryParameters, Options? options}) async {
     try {
       return await _dio.get(path, queryParameters: queryParameters, options: options);
     } on DioException catch (e) {
@@ -61,12 +54,7 @@ class DioClient {
     }
   }
 
-  Future<Response> post(
-    String path, {
-    dynamic data,
-    Map<String, dynamic>? queryParameters,
-    Options? options,
-  }) async {
+  Future<Response> post(String path, {dynamic data, Map<String, dynamic>? queryParameters, Options? options}) async {
     try {
       return await _dio.post(path, data: data, queryParameters: queryParameters, options: options);
     } on DioException catch (e) {
@@ -74,12 +62,7 @@ class DioClient {
     }
   }
 
-  Future<Response> put(
-    String path, {
-    dynamic data,
-    Map<String, dynamic>? queryParameters,
-    Options? options,
-  }) async {
+  Future<Response> put(String path, {dynamic data, Map<String, dynamic>? queryParameters, Options? options}) async {
     try {
       return await _dio.put(path, data: data, queryParameters: queryParameters, options: options);
     } on DioException catch (e) {
@@ -87,12 +70,7 @@ class DioClient {
     }
   }
 
-  Future<Response> patch(
-    String path, {
-    dynamic data,
-    Map<String, dynamic>? queryParameters,
-    Options? options,
-  }) async {
+  Future<Response> patch(String path, {dynamic data, Map<String, dynamic>? queryParameters, Options? options}) async {
     try {
       return await _dio.patch(path, data: data, queryParameters: queryParameters, options: options);
     } on DioException catch (e) {
@@ -100,12 +78,7 @@ class DioClient {
     }
   }
 
-  Future<Response> delete(
-    String path, {
-    dynamic data,
-    Map<String, dynamic>? queryParameters,
-    Options? options,
-  }) async {
+  Future<Response> delete(String path, {dynamic data, Map<String, dynamic>? queryParameters, Options? options}) async {
     try {
       return await _dio.delete(path, data: data, queryParameters: queryParameters, options: options);
     } on DioException catch (e) {

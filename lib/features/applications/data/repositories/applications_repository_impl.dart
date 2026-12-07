@@ -12,18 +12,8 @@ class ApplicationsRepositoryImpl implements ApplicationsRepository {
   ApplicationsRepositoryImpl(this._remoteDataSource);
 
   @override
-  Future<Either<Failure, List<ApplicationEntity>>> getMyApplications({
-    ApplicationStatus? status,
-    int page = 1,
-    int limit = 20,
-  }) {
-    return _guard(
-      () => _remoteDataSource.getMyApplications(
-        status: status,
-        page: page,
-        limit: limit,
-      ),
-    );
+  Future<Either<Failure, List<ApplicationEntity>>> getMyApplications({ApplicationStatus? status, int page = 1, int limit = 20}) {
+    return _guard(() => _remoteDataSource.getMyApplications(status: status, page: page, limit: limit));
   }
 
   @override
@@ -32,33 +22,13 @@ class ApplicationsRepositoryImpl implements ApplicationsRepository {
   }
 
   @override
-  Future<Either<Failure, List<ApplicationEntity>>> getJobApplicants({
-    required String jobId,
-    ApplicationStatus? status,
-    int page = 1,
-    int limit = 20,
-  }) {
-    return _guard(
-      () => _remoteDataSource.getJobApplicants(
-        jobId: jobId,
-        status: status,
-        page: page,
-        limit: limit,
-      ),
-    );
+  Future<Either<Failure, List<ApplicationEntity>>> getJobApplicants({required String jobId, ApplicationStatus? status, int page = 1, int limit = 20}) {
+    return _guard(() => _remoteDataSource.getJobApplicants(jobId: jobId, status: status, page: page, limit: limit));
   }
 
   @override
-  Future<Either<Failure, ApplicationEntity>> updateApplicationStatus({
-    required String applicationId,
-    required ApplicationStatus status,
-  }) {
-    return _guard(
-      () => _remoteDataSource.updateApplicationStatus(
-        applicationId: applicationId,
-        status: status,
-      ),
-    );
+  Future<Either<Failure, ApplicationEntity>> updateApplicationStatus({required String applicationId, required ApplicationStatus status}) {
+    return _guard(() => _remoteDataSource.updateApplicationStatus(applicationId: applicationId, status: status));
   }
 
   Future<Either<Failure, T>> _guard<T>(Future<T> Function() action) async {
@@ -72,9 +42,7 @@ class ApplicationsRepositoryImpl implements ApplicationsRepository {
     } on NetworkException catch (e) {
       return Left(NetworkFailure(e.message ?? 'Network connection error'));
     } on ServerException catch (e) {
-      return Left(
-        ServerFailure(e.message ?? 'Server error', statusCode: e.statusCode),
-      );
+      return Left(ServerFailure(e.message ?? 'Server error', statusCode: e.statusCode));
     } on CacheException catch (e) {
       return Left(CacheFailure(e.message ?? 'Cache error'));
     } catch (e) {

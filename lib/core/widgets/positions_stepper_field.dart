@@ -11,16 +11,7 @@ class PositionsStepperField extends StatelessWidget {
   final ValueChanged<String> onChanged;
   final String? Function(String?) validator;
 
-  const PositionsStepperField({
-    super.key,
-    required this.controller,
-    required this.positionsCount,
-    required this.enabled,
-    required this.onDecrement,
-    required this.onIncrement,
-    required this.onChanged,
-    required this.validator,
-  });
+  const PositionsStepperField({super.key, required this.controller, required this.positionsCount, required this.enabled, required this.onDecrement, required this.onIncrement, required this.onChanged, required this.validator});
 
   @override
   Widget build(BuildContext context) {
@@ -31,10 +22,7 @@ class PositionsStepperField extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        StepperButton(
-          icon: Icons.remove_rounded,
-          onPressed: enabled && positionsCount > 1 ? onDecrement : null,
-        ),
+        StepperButton(icon: Icons.remove_rounded, onPressed: enabled && positionsCount > 1 ? onDecrement : null),
         const SizedBox(width: 10),
         Expanded(
           child: TextFormField(
@@ -74,10 +62,7 @@ class PositionsStepperField extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 10),
-        StepperButton(
-          icon: Icons.add_rounded,
-          onPressed: enabled ? onIncrement : null,
-        ),
+        StepperButton(icon: Icons.add_rounded, onPressed: enabled ? onIncrement : null),
       ],
     );
   }
@@ -87,11 +72,7 @@ class StepperButton extends StatelessWidget {
   final IconData icon;
   final VoidCallback? onPressed;
 
-  const StepperButton({
-    super.key,
-    required this.icon,
-    this.onPressed,
-  });
+  const StepperButton({super.key, required this.icon, this.onPressed});
 
   @override
   Widget build(BuildContext context) {

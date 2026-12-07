@@ -239,5 +239,20 @@
   "contactCandidate": "التواصل مع المرشح (عبر البريد)",
   "applicantProfile": "ملف المتقدم",
   "availabilitySchedule": "جدول التفرغ",
-  "applicationTimeline": "الجدول الزمني للطلب"
+  "applicationTimeline": "الجدول الزمني للطلب",
+  "allJobs": "جميع الوظائف",
+  "myPostedJobsOnly": "وظائفي المنشورة",
+  "previousPage": "السابق",
+  "nextPage": "التالي",
+  "pageInfo": "صفحة {currentPage} من {totalPages}",
+  "@pageInfo": {
+    "placeholders": {
+      "currentPage": {
+        "type": "int"
+      },
+      "totalPages": {
+        "type": "int"
+      }
+    }
+  }
 }

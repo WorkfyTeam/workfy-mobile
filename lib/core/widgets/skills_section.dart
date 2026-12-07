@@ -17,20 +17,7 @@ class SkillsSection extends StatelessWidget {
   final String noSkillsMessage;
   final String retryLabel;
 
-  const SkillsSection({
-    super.key,
-    required this.availableSkills,
-    required this.selectedSkillIds,
-    this.isLoading = false,
-    this.failure,
-    this.enabled = true,
-    this.onRetry,
-    required this.onChanged,
-    this.validator,
-    required this.defaultErrorMessage,
-    required this.noSkillsMessage,
-    required this.retryLabel,
-  });
+  const SkillsSection({super.key, required this.availableSkills, required this.selectedSkillIds, this.isLoading = false, this.failure, this.enabled = true, this.onRetry, required this.onChanged, this.validator, required this.defaultErrorMessage, required this.noSkillsMessage, required this.retryLabel});
 
   @override
   Widget build(BuildContext context) {
@@ -56,27 +43,17 @@ class SkillsSection extends StatelessWidget {
             Icon(Icons.error_outline_rounded, color: colors.error),
             const SizedBox(width: 10),
             Expanded(
-              child: Text(
-                failure!.message.isNotEmpty ? failure!.message : defaultErrorMessage,
-                style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
-              ),
+              child: Text(failure!.message.isNotEmpty ? failure!.message : defaultErrorMessage, style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant)),
             ),
             const SizedBox(width: 8),
-            TextButton.icon(
-              onPressed: enabled ? onRetry : null,
-              icon: const Icon(Icons.refresh_rounded, size: 18),
-              label: Text(retryLabel),
-            ),
+            TextButton.icon(onPressed: enabled ? onRetry : null, icon: const Icon(Icons.refresh_rounded, size: 18), label: Text(retryLabel)),
           ],
         ),
       );
     }
 
     if (availableSkills.isEmpty) {
-      return Text(
-        noSkillsMessage,
-        style: theme.textTheme.bodySmall?.copyWith(color: colors.outline),
-      );
+      return Text(noSkillsMessage, style: theme.textTheme.bodySmall?.copyWith(color: colors.outline));
     }
 
     return FormField<Set<String>>(
@@ -108,13 +85,8 @@ class SkillsSection extends StatelessWidget {
                       : null,
                   selectedColor: palette.activeFilterBackground,
                   checkmarkColor: colors.primary,
-                  side: BorderSide(
-                    color: isSelected ? palette.activeFilterBorder : colors.outlineVariant,
-                  ),
-                  labelStyle: theme.textTheme.labelMedium?.copyWith(
-                    color: isSelected ? colors.primary : colors.onSurface,
-                    fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                  ),
+                  side: BorderSide(color: isSelected ? palette.activeFilterBorder : colors.outlineVariant),
+                  labelStyle: theme.textTheme.labelMedium?.copyWith(color: isSelected ? colors.primary : colors.onSurface, fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500),
                 );
               }).toList(),
             ),
@@ -122,10 +94,7 @@ class SkillsSection extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 fieldState.errorText!,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: palette.dangerForeground,
-                  fontWeight: FontWeight.w500,
-                ),
+                style: theme.textTheme.bodySmall?.copyWith(color: palette.dangerForeground, fontWeight: FontWeight.w500),
               ),
             ],
           ],
@@ -140,18 +109,6 @@ class _SkillsShimmer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Shimmer(
-      child: Wrap(
-        spacing: 8,
-        runSpacing: 8,
-        children: [
-          ShimmerBox.pill(width: 84, height: 34),
-          ShimmerBox.pill(width: 112, height: 34),
-          ShimmerBox.pill(width: 72, height: 34),
-          ShimmerBox.pill(width: 96, height: 34),
-          ShimmerBox.pill(width: 88, height: 34),
-        ],
-      ),
-    );
+    return const Shimmer(child: Wrap(spacing: 8, runSpacing: 8, children: [ShimmerBox.pill(width: 84, height: 34), ShimmerBox.pill(width: 112, height: 34), ShimmerBox.pill(width: 72, height: 34), ShimmerBox.pill(width: 96, height: 34), ShimmerBox.pill(width: 88, height: 34)]));
   }
 }

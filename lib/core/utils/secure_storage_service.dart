@@ -3,9 +3,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 class SecureStorageService {
   final FlutterSecureStorage _storage;
 
-  SecureStorageService({FlutterSecureStorage? storage})
-    : _storage =
-          storage ?? const FlutterSecureStorage(aOptions: AndroidOptions());
+  SecureStorageService({FlutterSecureStorage? storage}) : _storage = storage ?? const FlutterSecureStorage(aOptions: AndroidOptions());
 
   static const String _tokenKey = 'auth_token';
   static const String _refreshTokenKey = 'auth_refresh_token';
@@ -118,12 +116,7 @@ class SecureStorageService {
 
   // Clear only auth session data while preserving device/onboarding flags
   Future<void> clearSession() async {
-    await Future.wait([
-      _storage.delete(key: _tokenKey),
-      _storage.delete(key: _refreshTokenKey),
-      _storage.delete(key: _tokenExpirationKey),
-      _storage.delete(key: _userRoleKey),
-    ]);
+    await Future.wait([_storage.delete(key: _tokenKey), _storage.delete(key: _refreshTokenKey), _storage.delete(key: _tokenExpirationKey), _storage.delete(key: _userRoleKey)]);
   }
 
   // Clear All Storage Data

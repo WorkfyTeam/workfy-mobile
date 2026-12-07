@@ -31,12 +31,7 @@ class _SkillsAndPreferencesState extends State<SkillsAndPreferences> {
 
   void _submitPreferences() {
     final skillIds = _selectedSkills.map((s) => s.id).toList();
-    context.read<CompleteProfileBloc>().add(
-          UpdateSeekerProfileRequested(
-            jobPreferences: _selectedJobTypes,
-            skillIds: skillIds,
-          ),
-        );
+    context.read<CompleteProfileBloc>().add(UpdateSeekerProfileRequested(jobPreferences: _selectedJobTypes, skillIds: skillIds));
   }
 
   void _toggleJobType(JobType type) {
@@ -51,15 +46,10 @@ class _SkillsAndPreferencesState extends State<SkillsAndPreferences> {
     });
   }
 
-  void _showSkillPicker({
-    required BuildContext context,
-    required List<SkillEntity> availableSkills,
-  }) {
+  void _showSkillPicker({required BuildContext context, required List<SkillEntity> availableSkills}) {
     showModalBottomSheet<void>(
       context: context,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
       builder: (sheetContext) {
         return Container(
           padding: const EdgeInsets.symmetric(vertical: 16),
@@ -69,18 +59,10 @@ class _SkillsAndPreferencesState extends State<SkillsAndPreferences> {
               Container(
                 width: 40,
                 height: 4,
-                decoration: BoxDecoration(
-                  color: Theme.of(context).colorScheme.outlineVariant,
-                  borderRadius: BorderRadius.circular(2),
-                ),
+                decoration: BoxDecoration(color: Theme.of(context).colorScheme.outlineVariant, borderRadius: BorderRadius.circular(2)),
               ),
               const SizedBox(height: 16),
-              Text(
-                'Select Skills',
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
-              ),
+              Text('Select Skills', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
               const SizedBox(height: 12),
               const Divider(),
               Expanded(
@@ -92,12 +74,7 @@ class _SkillsAndPreferencesState extends State<SkillsAndPreferences> {
                     return ListTile(
                       title: Text(skill.name),
                       subtitle: skill.category != null ? Text(skill.category!) : null,
-                      trailing: isSelected
-                          ? const Icon(
-                              Icons.check_circle_rounded,
-                              color: AppColors.primary,
-                            )
-                          : null,
+                      trailing: isSelected ? const Icon(Icons.check_circle_rounded, color: AppColors.primary) : null,
                       onTap: () {
                         setState(() {
                           if (isSelected) {
@@ -145,25 +122,13 @@ class _SkillsAndPreferencesState extends State<SkillsAndPreferences> {
             children: [
               Text(
                 l10n.jobPreferencesSkills,
-                style: textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: colors.onSurface,
-                ),
+                style: textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold, color: colors.onSurface),
               ),
               const SizedBox(height: 6),
-              Text(
-                l10n.jobPreferencesSkillsSubtitle,
-                style: textTheme.bodyMedium?.copyWith(
-                  color: colors.outline,
-                  height: 1.35,
-                ),
-              ),
+              Text(l10n.jobPreferencesSkillsSubtitle, style: textTheme.bodyMedium?.copyWith(color: colors.outline, height: 1.35)),
               const SizedBox(height: 24),
 
-              Text(
-                'Job Types Preferred',
-                style: textTheme.labelLarge?.copyWith(fontWeight: FontWeight.bold),
-              ),
+              Text('Job Types Preferred', style: textTheme.labelLarge?.copyWith(fontWeight: FontWeight.bold)),
               const SizedBox(height: 10),
               Wrap(
                 spacing: 8,
@@ -175,25 +140,16 @@ class _SkillsAndPreferencesState extends State<SkillsAndPreferences> {
                     selected: isSelected,
                     onSelected: (_) => _toggleJobType(type),
                     selectedColor: colors.primaryContainer,
-                    labelStyle: TextStyle(
-                      color: isSelected ? colors.primary : colors.onSurface,
-                      fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                    ),
+                    labelStyle: TextStyle(color: isSelected ? colors.primary : colors.onSurface, fontWeight: isSelected ? FontWeight.bold : FontWeight.normal),
                   );
                 }).toList(),
               ),
               const SizedBox(height: 28),
 
-              Text(
-                'Your Skills',
-                style: textTheme.labelLarge?.copyWith(fontWeight: FontWeight.bold),
-              ),
+              Text('Your Skills', style: textTheme.labelLarge?.copyWith(fontWeight: FontWeight.bold)),
               const SizedBox(height: 10),
               if (_selectedSkills.isEmpty)
-                Text(
-                  'No skills selected yet. Tap below to pick from available skills.',
-                  style: textTheme.bodySmall?.copyWith(color: colors.outline),
-                )
+                Text('No skills selected yet. Tap below to pick from available skills.', style: textTheme.bodySmall?.copyWith(color: colors.outline))
               else
                 Wrap(
                   spacing: 8,
@@ -214,34 +170,20 @@ class _SkillsAndPreferencesState extends State<SkillsAndPreferences> {
               const SizedBox(height: 16),
 
               CustomPaint(
-                painter: const _DashedBorderPainter(
-                  color: AppColors.primary,
-                  borderRadius: 14,
-                ),
+                painter: const _DashedBorderPainter(color: AppColors.primary, borderRadius: 14),
                 child: InkWell(
-                  onTap: () => _showSkillPicker(
-                    context: context,
-                    availableSkills: availableSkills,
-                  ),
+                  onTap: () => _showSkillPicker(context: context, availableSkills: availableSkills),
                   borderRadius: BorderRadius.circular(14),
                   child: SizedBox(
                     height: 52,
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Icon(
-                          Icons.add_circle_outline_rounded,
-                          color: AppColors.primary,
-                          size: 20,
-                        ),
+                        const Icon(Icons.add_circle_outline_rounded, color: AppColors.primary, size: 20),
                         const SizedBox(width: 8),
                         Text(
                           l10n.addAnotherSkill,
-                          style: const TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.primary,
-                          ),
+                          style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.primary),
                         ),
                       ],
                     ),
@@ -251,13 +193,7 @@ class _SkillsAndPreferencesState extends State<SkillsAndPreferences> {
 
               const SizedBox(height: 40),
 
-              AppButton.primary(
-                text: l10n.continueKeyword,
-                isLoading: isLoading,
-                onPressed: _submitPreferences,
-                borderRadius: BorderRadius.circular(28),
-                height: 52,
-              ),
+              AppButton.primary(text: l10n.continueKeyword, isLoading: isLoading, onPressed: _submitPreferences, borderRadius: BorderRadius.circular(28), height: 52),
             ],
           );
         },
@@ -273,10 +209,7 @@ class _DashedBorderPainter extends CustomPainter {
   final double dashWidth;
   final double dashSpace;
 
-  const _DashedBorderPainter({
-    required this.color,
-    this.borderRadius = 14.0,
-  }) : dashSpace = 4.0, dashWidth = 6.0, strokeWidth = 1.2;
+  const _DashedBorderPainter({required this.color, this.borderRadius = 14.0}) : dashSpace = 4.0, dashWidth = 6.0, strokeWidth = 1.2;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -285,10 +218,7 @@ class _DashedBorderPainter extends CustomPainter {
       ..strokeWidth = strokeWidth
       ..style = PaintingStyle.stroke;
 
-    final RRect rrect = RRect.fromRectAndRadius(
-      Rect.fromLTWH(0, 0, size.width, size.height),
-      Radius.circular(borderRadius),
-    );
+    final RRect rrect = RRect.fromRectAndRadius(Rect.fromLTWH(0, 0, size.width, size.height), Radius.circular(borderRadius));
 
     final Path path = Path()..addRRect(rrect);
     final Path dashPath = Path();
@@ -296,10 +226,7 @@ class _DashedBorderPainter extends CustomPainter {
     for (final PathMetric metric in path.computeMetrics()) {
       double distance = 0.0;
       while (distance < metric.length) {
-        dashPath.addPath(
-          metric.extractPath(distance, distance + dashWidth),
-          Offset.zero,
-        );
+        dashPath.addPath(metric.extractPath(distance, distance + dashWidth), Offset.zero);
         distance += dashWidth + dashSpace;
       }
     }
@@ -309,8 +236,6 @@ class _DashedBorderPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _DashedBorderPainter oldDelegate) {
-    return oldDelegate.color != color ||
-        oldDelegate.strokeWidth != strokeWidth ||
-        oldDelegate.borderRadius != borderRadius;
+    return oldDelegate.color != color || oldDelegate.strokeWidth != strokeWidth || oldDelegate.borderRadius != borderRadius;
   }
 }

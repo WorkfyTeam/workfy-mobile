@@ -40,10 +40,7 @@ class UpdateApplicationStatusEvent extends ApplicationsEvent {
   final String applicationId;
   final ApplicationStatus status;
 
-  const UpdateApplicationStatusEvent({
-    required this.applicationId,
-    required this.status,
-  });
+  const UpdateApplicationStatusEvent({required this.applicationId, required this.status});
 
   @override
   List<Object?> get props => [applicationId, status];

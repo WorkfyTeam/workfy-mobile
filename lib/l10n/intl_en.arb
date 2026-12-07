@@ -240,5 +240,20 @@
   "contactCandidate": "Contact Candidate (Email)",
   "applicantProfile": "Applicant Profile",
   "availabilitySchedule": "Availability Schedule",
-  "applicationTimeline": "Application Timeline"
+  "applicationTimeline": "Application Timeline",
+  "allJobs": "All Jobs",
+  "myPostedJobsOnly": "My Posted Jobs",
+  "previousPage": "Previous",
+  "nextPage": "Next",
+  "pageInfo": "Page {currentPage} of {totalPages}",
+  "@pageInfo": {
+    "placeholders": {
+      "currentPage": {
+        "type": "int"
+      },
+      "totalPages": {
+        "type": "int"
+      }
+    }
+  }
 }

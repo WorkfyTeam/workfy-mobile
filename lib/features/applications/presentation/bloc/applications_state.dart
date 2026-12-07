@@ -22,19 +22,10 @@ class MyApplicationsLoaded extends ApplicationsState {
   final List<ApplicationEntity> applications;
   final ApplicationStatus? selectedStatusFilter;
 
-  const MyApplicationsLoaded({
-    required this.applications,
-    this.selectedStatusFilter,
-  });
+  const MyApplicationsLoaded({required this.applications, this.selectedStatusFilter});
 
-  MyApplicationsLoaded copyWith({
-    List<ApplicationEntity>? applications,
-    ApplicationStatus? selectedStatusFilter,
-  }) {
-    return MyApplicationsLoaded(
-      applications: applications ?? this.applications,
-      selectedStatusFilter: selectedStatusFilter ?? this.selectedStatusFilter,
-    );
+  MyApplicationsLoaded copyWith({List<ApplicationEntity>? applications, ApplicationStatus? selectedStatusFilter}) {
+    return MyApplicationsLoaded(applications: applications ?? this.applications, selectedStatusFilter: selectedStatusFilter ?? this.selectedStatusFilter);
   }
 
   @override
@@ -46,22 +37,10 @@ class JobApplicantsLoaded extends ApplicationsState {
   final List<ApplicationEntity> applicants;
   final ApplicationStatus? selectedStatusFilter;
 
-  const JobApplicantsLoaded({
-    required this.jobId,
-    required this.applicants,
-    this.selectedStatusFilter,
-  });
+  const JobApplicantsLoaded({required this.jobId, required this.applicants, this.selectedStatusFilter});
 
-  JobApplicantsLoaded copyWith({
-    String? jobId,
-    List<ApplicationEntity>? applicants,
-    ApplicationStatus? selectedStatusFilter,
-  }) {
-    return JobApplicantsLoaded(
-      jobId: jobId ?? this.jobId,
-      applicants: applicants ?? this.applicants,
-      selectedStatusFilter: selectedStatusFilter ?? this.selectedStatusFilter,
-    );
+  JobApplicantsLoaded copyWith({String? jobId, List<ApplicationEntity>? applicants, ApplicationStatus? selectedStatusFilter}) {
+    return JobApplicantsLoaded(jobId: jobId ?? this.jobId, applicants: applicants ?? this.applicants, selectedStatusFilter: selectedStatusFilter ?? this.selectedStatusFilter);
   }
 
   @override
@@ -81,10 +60,7 @@ class ApplicationActionSuccess extends ApplicationsState {
   final String message;
   final ApplicationEntity? updatedApplication;
 
-  const ApplicationActionSuccess({
-    required this.message,
-    this.updatedApplication,
-  });
+  const ApplicationActionSuccess({required this.message, this.updatedApplication});
 
   @override
   List<Object?> get props => [message, updatedApplication];

@@ -33,28 +33,17 @@ class ApplicationModel extends ApplicationEntity {
 
   factory ApplicationModel.fromJson(Map<String, dynamic> json) {
     final rawAppliedAt = json['appliedAt'] ?? json['createdAt'];
-    final appliedAtParsed = rawAppliedAt != null
-        ? DateTime.parse(rawAppliedAt.toString())
-        : DateTime.now();
+    final appliedAtParsed = rawAppliedAt != null ? DateTime.parse(rawAppliedAt.toString()) : DateTime.now();
 
     final rawDecidedAt = json['decidedAt'] ?? json['updatedAt'];
-    final decidedAtParsed = rawDecidedAt != null && json['status'] != 'applied'
-        ? DateTime.tryParse(rawDecidedAt.toString())
-        : null;
+    final decidedAtParsed = rawDecidedAt != null && json['status'] != 'applied' ? DateTime.tryParse(rawDecidedAt.toString()) : null;
 
     // Parse Job fields safely
-    final jobMap = json['job'] is Map<String, dynamic>
-        ? json['job'] as Map<String, dynamic>
-        : json;
-    final businessMap = jobMap['business'] is Map<String, dynamic>
-        ? jobMap['business'] as Map<String, dynamic>
-        : null;
+    final jobMap = json['job'] is Map<String, dynamic> ? json['job'] as Map<String, dynamic> : json;
+    final businessMap = jobMap['business'] is Map<String, dynamic> ? jobMap['business'] as Map<String, dynamic> : null;
 
     final jobTitleParsed = jobMap['title']?.toString() ?? json['jobTitle']?.toString();
-    final businessNameParsed = jobMap['businessName']?.toString() ??
-        businessMap?['name']?.toString() ??
-        businessMap?['companyName']?.toString() ??
-        json['businessName']?.toString();
+    final businessNameParsed = jobMap['businessName']?.toString() ?? businessMap?['name']?.toString() ?? businessMap?['companyName']?.toString() ?? json['businessName']?.toString();
     final jobLocationParsed = jobMap['location']?.toString() ?? json['jobLocation']?.toString();
 
     final rawJobType = jobMap['jobType']?.toString() ?? json['jobType']?.toString();
@@ -67,38 +56,19 @@ class ApplicationModel extends ApplicationEntity {
     final payPeriodParsed = rawPayPeriod != null ? PayPeriod.fromJson(rawPayPeriod) : null;
 
     final jobDescriptionParsed = jobMap['description']?.toString() ?? json['jobDescription']?.toString();
-    final contactEmailParsed = jobMap['contactEmail']?.toString() ??
-        businessMap?['email']?.toString() ??
-        json['contactEmail']?.toString();
+    final contactEmailParsed = jobMap['contactEmail']?.toString() ?? businessMap?['email']?.toString() ?? json['contactEmail']?.toString();
 
     // Parse Applicant / Seeker fields safely
-    final seekerMap = json['seeker'] is Map<String, dynamic>
-        ? json['seeker'] as Map<String, dynamic>
-        : (json['applicant'] is Map<String, dynamic>
-            ? json['applicant'] as Map<String, dynamic>
-            : (json['user'] is Map<String, dynamic>
-                ? json['user'] as Map<String, dynamic>
-                : json));
+    final seekerMap = json['seeker'] is Map<String, dynamic> ? json['seeker'] as Map<String, dynamic> : (json['applicant'] is Map<String, dynamic> ? json['applicant'] as Map<String, dynamic> : (json['user'] is Map<String, dynamic> ? json['user'] as Map<String, dynamic> : json));
 
-    final userMap = seekerMap['user'] is Map<String, dynamic>
-        ? seekerMap['user'] as Map<String, dynamic>
-        : seekerMap;
+    final userMap = seekerMap['user'] is Map<String, dynamic> ? seekerMap['user'] as Map<String, dynamic> : seekerMap;
 
-    final seekerProfileMap = seekerMap['seekerProfile'] is Map<String, dynamic>
-        ? seekerMap['seekerProfile'] as Map<String, dynamic>
-        : seekerMap;
+    final seekerProfileMap = seekerMap['seekerProfile'] is Map<String, dynamic> ? seekerMap['seekerProfile'] as Map<String, dynamic> : seekerMap;
 
-    final applicantFirstNameParsed = userMap['firstName']?.toString() ??
-        userMap['firstname']?.toString() ??
-        json['applicantFirstName']?.toString();
-    final applicantLastNameParsed = userMap['lastName']?.toString() ??
-        userMap['lastname']?.toString() ??
-        json['applicantLastName']?.toString();
+    final applicantFirstNameParsed = userMap['firstName']?.toString() ?? userMap['firstname']?.toString() ?? json['applicantFirstName']?.toString();
+    final applicantLastNameParsed = userMap['lastName']?.toString() ?? userMap['lastname']?.toString() ?? json['applicantLastName']?.toString();
     final applicantEmailParsed = userMap['email']?.toString() ?? json['applicantEmail']?.toString();
-    final applicantIsVerifiedParsed = (userMap['isVerified'] as bool?) ??
-        (seekerMap['isVerified'] as bool?) ??
-        (json['applicantIsVerified'] as bool?) ??
-        false;
+    final applicantIsVerifiedParsed = (userMap['isVerified'] as bool?) ?? (seekerMap['isVerified'] as bool?) ?? (json['applicantIsVerified'] as bool?) ?? false;
 
     final applicantBioParsed = seekerProfileMap['bio']?.toString() ?? json['applicantBio']?.toString();
     final applicantLocationParsed = seekerProfileMap['location']?.toString() ?? json['applicantLocation']?.toString();
@@ -109,17 +79,11 @@ class ApplicationModel extends ApplicationEntity {
 
     // Skills
     final rawSkills = (seekerProfileMap['skills'] ?? json['applicantSkills']) as List? ?? [];
-    final skillsList = rawSkills
-        .whereType<Map<String, dynamic>>()
-        .map((e) => SkillModel.fromJson(e))
-        .toList();
+    final skillsList = rawSkills.whereType<Map<String, dynamic>>().map((e) => SkillModel.fromJson(e)).toList();
 
     // Availability
     final rawAvail = (seekerProfileMap['availability'] ?? json['applicantAvailability']) as List? ?? [];
-    final availList = rawAvail
-        .whereType<Map<String, dynamic>>()
-        .map((e) => AvailabilityModel.fromJson(e))
-        .toList();
+    final availList = rawAvail.whereType<Map<String, dynamic>>().map((e) => AvailabilityModel.fromJson(e)).toList();
 
     return ApplicationModel(
       id: (json['id'] ?? '').toString(),

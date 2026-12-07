@@ -9,13 +9,7 @@ class NameStep extends StatefulWidget {
   final VoidCallback onSubmit;
   final bool isLoading;
 
-  const NameStep({
-    super.key,
-    required this.firstNameController,
-    required this.lastNameController,
-    required this.onSubmit,
-    this.isLoading = false,
-  });
+  const NameStep({super.key, required this.firstNameController, required this.lastNameController, required this.onSubmit, this.isLoading = false});
 
   @override
   State<NameStep> createState() => _NameStepState();
@@ -64,42 +58,16 @@ class _NameStepState extends State<NameStep> {
             Text(
               l10n.whatWeCallYouSignup,
               textAlign: TextAlign.center,
-              style: textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
+              style: textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
             ),
 
             const SizedBox(height: 36),
-            AppTextField(
-              controller: widget.firstNameController,
-              label: l10n.firstName,
-              hint: l10n.yourFirstName,
-              isRequired: true,
-              enabled: !widget.isLoading,
-              keyboardType: TextInputType.name,
-              textInputAction: TextInputAction.next,
-              validator: (value) => _validateName(value, l10n),
-            ),
+            AppTextField(controller: widget.firstNameController, label: l10n.firstName, hint: l10n.yourFirstName, isRequired: true, enabled: !widget.isLoading, keyboardType: TextInputType.name, textInputAction: TextInputAction.next, validator: (value) => _validateName(value, l10n)),
             const SizedBox(height: 24),
-            AppTextField(
-              controller: widget.lastNameController,
-              label: l10n.lastName,
-              hint: l10n.yourLastName,
-              isRequired: true,
-              enabled: !widget.isLoading,
-              keyboardType: TextInputType.name,
-              textInputAction: TextInputAction.next,
-              validator: (value) => _validateName(value, l10n),
-            ),
+            AppTextField(controller: widget.lastNameController, label: l10n.lastName, hint: l10n.yourLastName, isRequired: true, enabled: !widget.isLoading, keyboardType: TextInputType.name, textInputAction: TextInputAction.next, validator: (value) => _validateName(value, l10n)),
 
             const SizedBox(height: 36),
-            AppButton.primary(
-              text: l10n.signup,
-              trailingIcon: const Icon(Icons.arrow_forward_rounded),
-              isLoading: widget.isLoading,
-              onPressed: _handleSubmit,
-              height: 50,
-            ),
+            AppButton.primary(text: l10n.signup, trailingIcon: const Icon(Icons.arrow_forward_rounded), isLoading: widget.isLoading, onPressed: _handleSubmit, height: 50),
           ],
         ),
       ),

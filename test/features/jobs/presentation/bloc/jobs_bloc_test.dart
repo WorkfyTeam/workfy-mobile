@@ -64,7 +64,11 @@ class _StubJobRepository implements JobRepository {
       skillsResult;
 
   @override
-  Future<Either<Failure, List<JobEntity>>> getJobs({String? search}) async =>
+  Future<Either<Failure, List<JobEntity>>> getJobs({
+    String? search,
+    int page = 1,
+    int limit = 20,
+  }) async =>
       myJobsResult;
 
   @override
@@ -128,7 +132,7 @@ void main() {
         bloc.stream,
         emitsInOrder([
           const JobsLoading(),
-          JobsLoaded([job1]),
+          JobsLoaded([job1], currentPage: 1, totalJobs: 1, isMyJobsOnly: true),
         ]),
       );
 

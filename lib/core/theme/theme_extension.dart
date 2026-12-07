@@ -2,23 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'app_colors.dart';
 
 @immutable
-class WorkBridgeThemeExtension
-    extends ThemeExtension<WorkBridgeThemeExtension> {
-  const WorkBridgeThemeExtension({
-    required this.tagBackground,
-    required this.tagForeground,
-    required this.matchBackground,
-    required this.matchForeground,
-    required this.activeFilterBackground,
-    required this.activeFilterBorder,
-    required this.warningBackground,
-    required this.warningForeground,
-    required this.warningBorder,
-    required this.successBackground,
-    required this.successForeground,
-    required this.dangerBackground,
-    required this.dangerForeground,
-  });
+class WorkBridgeThemeExtension extends ThemeExtension<WorkBridgeThemeExtension> {
+  const WorkBridgeThemeExtension({required this.tagBackground, required this.tagForeground, required this.matchBackground, required this.matchForeground, required this.activeFilterBackground, required this.activeFilterBorder, required this.warningBackground, required this.warningForeground, required this.warningBorder, required this.successBackground, required this.successForeground, required this.dangerBackground, required this.dangerForeground});
 
   final Color tagBackground;
   final Color tagForeground;
@@ -72,28 +57,13 @@ class WorkBridgeThemeExtension
   );
 
   @override
-  WorkBridgeThemeExtension copyWith({
-    Color? tagBackground,
-    Color? tagForeground,
-    Color? matchBackground,
-    Color? matchForeground,
-    Color? activeFilterBackground,
-    Color? activeFilterBorder,
-    Color? warningBackground,
-    Color? warningForeground,
-    Color? warningBorder,
-    Color? successBackground,
-    Color? successForeground,
-    Color? dangerBackground,
-    Color? dangerForeground,
-  }) {
+  WorkBridgeThemeExtension copyWith({Color? tagBackground, Color? tagForeground, Color? matchBackground, Color? matchForeground, Color? activeFilterBackground, Color? activeFilterBorder, Color? warningBackground, Color? warningForeground, Color? warningBorder, Color? successBackground, Color? successForeground, Color? dangerBackground, Color? dangerForeground}) {
     return WorkBridgeThemeExtension(
       tagBackground: tagBackground ?? this.tagBackground,
       tagForeground: tagForeground ?? this.tagForeground,
       matchBackground: matchBackground ?? this.matchBackground,
       matchForeground: matchForeground ?? this.matchForeground,
-      activeFilterBackground:
-          activeFilterBackground ?? this.activeFilterBackground,
+      activeFilterBackground: activeFilterBackground ?? this.activeFilterBackground,
       activeFilterBorder: activeFilterBorder ?? this.activeFilterBorder,
       warningBackground: warningBackground ?? this.warningBackground,
       warningForeground: warningForeground ?? this.warningForeground,
@@ -106,10 +76,7 @@ class WorkBridgeThemeExtension
   }
 
   @override
-  WorkBridgeThemeExtension lerp(
-    covariant WorkBridgeThemeExtension? other,
-    double t,
-  ) {
+  WorkBridgeThemeExtension lerp(covariant WorkBridgeThemeExtension? other, double t) {
     if (other == null) return this;
 
     Color mix(Color a, Color b) => Color.lerp(a, b, t)!;
@@ -119,10 +86,7 @@ class WorkBridgeThemeExtension
       tagForeground: mix(tagForeground, other.tagForeground),
       matchBackground: mix(matchBackground, other.matchBackground),
       matchForeground: mix(matchForeground, other.matchForeground),
-      activeFilterBackground: mix(
-        activeFilterBackground,
-        other.activeFilterBackground,
-      ),
+      activeFilterBackground: mix(activeFilterBackground, other.activeFilterBackground),
       activeFilterBorder: mix(activeFilterBorder, other.activeFilterBorder),
       warningBackground: mix(warningBackground, other.warningBackground),
       warningForeground: mix(warningForeground, other.warningForeground),

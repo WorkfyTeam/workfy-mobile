@@ -16,69 +16,13 @@ class AppButton extends StatelessWidget {
   final double? width;
   final BorderRadius? borderRadius;
 
-  const AppButton({
-    super.key,
-    required this.text,
-    this.onPressed,
-    this.isLoading = false,
-    bool isOutlined = false,
-    AppButtonVariant? variant,
-    this.leadingIcon,
-    this.trailingIcon,
-    this.backgroundColor,
-    this.textColor,
-    this.borderColor,
-    this.height = 50.0,
-    this.width,
-    this.borderRadius,
-  }) : variant =
-           variant ??
-           (isOutlined ? AppButtonVariant.secondary : AppButtonVariant.primary);
+  const AppButton({super.key, required this.text, this.onPressed, this.isLoading = false, bool isOutlined = false, AppButtonVariant? variant, this.leadingIcon, this.trailingIcon, this.backgroundColor, this.textColor, this.borderColor, this.height = 50.0, this.width, this.borderRadius}) : variant = variant ?? (isOutlined ? AppButtonVariant.secondary : AppButtonVariant.primary);
 
-  const AppButton.primary({
-    super.key,
-    required this.text,
-    this.onPressed,
-    this.isLoading = false,
-    this.leadingIcon,
-    this.trailingIcon,
-    this.backgroundColor,
-    this.textColor,
-    this.height = 50.0,
-    this.width,
-    this.borderRadius,
-  }) : variant = AppButtonVariant.primary,
-       borderColor = null;
+  const AppButton.primary({super.key, required this.text, this.onPressed, this.isLoading = false, this.leadingIcon, this.trailingIcon, this.backgroundColor, this.textColor, this.height = 50.0, this.width, this.borderRadius}) : variant = AppButtonVariant.primary, borderColor = null;
 
-  const AppButton.secondary({
-    super.key,
-    required this.text,
-    this.onPressed,
-    this.isLoading = false,
-    this.leadingIcon,
-    this.trailingIcon,
-    this.backgroundColor,
-    this.textColor,
-    this.borderColor,
-    this.height = 50.0,
-    this.width,
-    this.borderRadius,
-  }) : variant = AppButtonVariant.secondary;
+  const AppButton.secondary({super.key, required this.text, this.onPressed, this.isLoading = false, this.leadingIcon, this.trailingIcon, this.backgroundColor, this.textColor, this.borderColor, this.height = 50.0, this.width, this.borderRadius}) : variant = AppButtonVariant.secondary;
 
-  const AppButton.ghost({
-    super.key,
-    required this.text,
-    this.onPressed,
-    this.isLoading = false,
-    this.leadingIcon,
-    this.trailingIcon,
-    this.textColor,
-    this.height = 50.0,
-    this.width,
-    this.borderRadius,
-  }) : variant = AppButtonVariant.ghost,
-       backgroundColor = Colors.transparent,
-       borderColor = Colors.transparent;
+  const AppButton.ghost({super.key, required this.text, this.onPressed, this.isLoading = false, this.leadingIcon, this.trailingIcon, this.textColor, this.height = 50.0, this.width, this.borderRadius}) : variant = AppButtonVariant.ghost, backgroundColor = Colors.transparent, borderColor = Colors.transparent;
 
   @override
   Widget build(BuildContext context) {
@@ -86,47 +30,20 @@ class AppButton extends StatelessWidget {
     final bool isDisabled = onPressed == null || isLoading;
     final effectiveRadius = borderRadius ?? BorderRadius.circular(14.0);
 
-    final labelStyle = TextStyle(
-      fontFamily: 'Inter',
-      fontSize: 15,
-      fontWeight: FontWeight.w600,
-      height: 20 / 15,
-      letterSpacing: -0.1,
-      color: _getTextColor(colors, isDisabled),
-    );
+    final labelStyle = TextStyle(fontFamily: 'Inter', fontSize: 15, fontWeight: FontWeight.w600, height: 20 / 15, letterSpacing: -0.1, color: _getTextColor(colors, isDisabled));
 
     return SizedBox(
       width: width ?? double.infinity,
       height: height,
       child: switch (variant) {
-        AppButtonVariant.primary => _buildElevatedButton(
-          colors: colors,
-          isDisabled: isDisabled,
-          radius: effectiveRadius,
-          labelStyle: labelStyle,
-        ),
-        AppButtonVariant.secondary => _buildOutlinedButton(
-          colors: colors,
-          isDisabled: isDisabled,
-          radius: effectiveRadius,
-          labelStyle: labelStyle,
-        ),
-        AppButtonVariant.ghost => _buildGhostButton(
-          colors: colors,
-          isDisabled: isDisabled,
-          radius: effectiveRadius,
-          labelStyle: labelStyle,
-        ),
+        AppButtonVariant.primary => _buildElevatedButton(colors: colors, isDisabled: isDisabled, radius: effectiveRadius, labelStyle: labelStyle),
+        AppButtonVariant.secondary => _buildOutlinedButton(colors: colors, isDisabled: isDisabled, radius: effectiveRadius, labelStyle: labelStyle),
+        AppButtonVariant.ghost => _buildGhostButton(colors: colors, isDisabled: isDisabled, radius: effectiveRadius, labelStyle: labelStyle),
       },
     );
   }
 
-  Widget _buildElevatedButton({
-    required ColorScheme colors,
-    required bool isDisabled,
-    required BorderRadius radius,
-    required TextStyle labelStyle,
-  }) {
+  Widget _buildElevatedButton({required ColorScheme colors, required bool isDisabled, required BorderRadius radius, required TextStyle labelStyle}) {
     final bg = backgroundColor ?? colors.secondary; // #369D88
     final fg = textColor ?? colors.onSecondary;
 
@@ -146,15 +63,8 @@ class AppButton extends StatelessWidget {
     );
   }
 
-  Widget _buildOutlinedButton({
-    required ColorScheme colors,
-    required bool isDisabled,
-    required BorderRadius radius,
-    required TextStyle labelStyle,
-  }) {
-    final effectiveBorderColor = isDisabled
-        ? colors.outlineVariant
-        : (borderColor ?? colors.outlineVariant);
+  Widget _buildOutlinedButton({required ColorScheme colors, required bool isDisabled, required BorderRadius radius, required TextStyle labelStyle}) {
+    final effectiveBorderColor = isDisabled ? colors.outlineVariant : (borderColor ?? colors.outlineVariant);
 
     return OutlinedButton(
       onPressed: isDisabled ? null : onPressed,
@@ -171,12 +81,7 @@ class AppButton extends StatelessWidget {
     );
   }
 
-  Widget _buildGhostButton({
-    required ColorScheme colors,
-    required bool isDisabled,
-    required BorderRadius radius,
-    required TextStyle labelStyle,
-  }) {
+  Widget _buildGhostButton({required ColorScheme colors, required bool isDisabled, required BorderRadius radius, required TextStyle labelStyle}) {
     return TextButton(
       onPressed: isDisabled ? null : onPressed,
       style: TextButton.styleFrom(
@@ -189,19 +94,9 @@ class AppButton extends StatelessWidget {
     );
   }
 
-  Widget _buildChild({
-    required Color progressColor,
-    required TextStyle labelStyle,
-  }) {
+  Widget _buildChild({required Color progressColor, required TextStyle labelStyle}) {
     if (isLoading) {
-      return SizedBox(
-        width: 20,
-        height: 20,
-        child: CircularProgressIndicator(
-          strokeWidth: 2.2,
-          valueColor: AlwaysStoppedAnimation<Color>(progressColor),
-        ),
-      );
+      return SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2.2, valueColor: AlwaysStoppedAnimation<Color>(progressColor)));
     }
 
     if (leadingIcon == null && trailingIcon == null) {

@@ -13,46 +13,18 @@ class AppNavigationBar extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final currentPath = GoRouterState.of(context).uri.path;
     final destinations = [
-      _NavigationDestination(
-        path: AppRoutes.home,
-        icon: Icons.home_rounded,
-        label: l10n.home,
-        enabled: true,
-      ),
-      _NavigationDestination(
-        path: AppRoutes.saved,
-        icon: Icons.bookmark_outline_rounded,
-        label: l10n.saved,
-      ),
-      _NavigationDestination(
-        path: AppRoutes.applications,
-        icon: Icons.feed_outlined,
-        label: l10n.applications,
-        enabled: true,
-      ),
-      _NavigationDestination(
-        path: AppRoutes.messages,
-        icon: Icons.message_outlined,
-        label: l10n.messages,
-      ),
-      _NavigationDestination(
-        path: AppRoutes.profile,
-        icon: Icons.person_outline_rounded,
-        label: l10n.profile,
-      ),
+      _NavigationDestination(path: AppRoutes.home, icon: Icons.home_rounded, label: l10n.home, enabled: true),
+      _NavigationDestination(path: AppRoutes.saved, icon: Icons.bookmark_outline_rounded, label: l10n.saved),
+      _NavigationDestination(path: AppRoutes.applications, icon: Icons.feed_outlined, label: l10n.applications, enabled: true),
+      _NavigationDestination(path: AppRoutes.messages, icon: Icons.message_outlined, label: l10n.messages),
+      _NavigationDestination(path: AppRoutes.profile, icon: Icons.person_outline_rounded, label: l10n.profile),
     ];
 
     return Container(
       height: 80,
       decoration: BoxDecoration(
         color: colors.surface,
-        boxShadow: [
-          BoxShadow(
-            color: colors.shadow.withAlpha(20),
-            blurRadius: 10,
-            offset: const Offset(0, -5),
-          ),
-        ],
+        boxShadow: [BoxShadow(color: colors.shadow.withAlpha(20), blurRadius: 10, offset: const Offset(0, -5))],
       ),
       child: Row(
         children: [
@@ -65,9 +37,7 @@ class AppNavigationBar extends StatelessWidget {
                 label: destination.label,
                 child: InkWell(
                   key: ValueKey<String>('app-navigation-${destination.path}'),
-                  onTap: destination.enabled
-                      ? () => context.go(destination.path)
-                      : null,
+                  onTap: destination.enabled ? () => context.go(destination.path) : null,
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -107,10 +77,5 @@ class _NavigationDestination {
   final String label;
   final bool enabled;
 
-  const _NavigationDestination({
-    required this.path,
-    required this.icon,
-    required this.label,
-    this.enabled = false,
-  });
+  const _NavigationDestination({required this.path, required this.icon, required this.label, this.enabled = false});
 }

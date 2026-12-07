@@ -16,48 +16,12 @@ class CustomErrorWidget extends StatelessWidget {
   final bool? showCloseButton;
   final bool _isNetwork;
 
-  const CustomErrorWidget({
-    super.key,
-    this.title,
-    this.message,
-    this.onRetry,
-    this.retryText,
-    this.icon = Icons.error_outline_rounded,
-    this.isCard = false,
-    this.isCompact = false,
-    this.secondaryAction,
-    this.onDismiss,
-    this.showCloseButton,
-  }) : _isNetwork = false;
+  const CustomErrorWidget({super.key, this.title, this.message, this.onRetry, this.retryText, this.icon = Icons.error_outline_rounded, this.isCard = false, this.isCompact = false, this.secondaryAction, this.onDismiss, this.showCloseButton}) : _isNetwork = false;
 
-  const CustomErrorWidget.network({
-    super.key,
-    this.title,
-    this.message,
-    this.onRetry,
-    this.retryText,
-    this.isCard = false,
-    this.isCompact = false,
-    this.secondaryAction,
-    this.onDismiss,
-    this.showCloseButton,
-    this.icon = Icons.wifi_off_rounded,
-  }) : _isNetwork = true;
+  const CustomErrorWidget.network({super.key, this.title, this.message, this.onRetry, this.retryText, this.isCard = false, this.isCompact = false, this.secondaryAction, this.onDismiss, this.showCloseButton, this.icon = Icons.wifi_off_rounded}) : _isNetwork = true;
 
   /// Shows the error widget as a popup dialog over the active screen elements.
-  static Future<T?> show<T>({
-    required BuildContext context,
-    String? title,
-    String? message,
-    VoidCallback? onRetry,
-    String? retryText,
-    IconData icon = Icons.error_outline_rounded,
-    Widget? secondaryAction,
-    VoidCallback? onDismiss,
-    bool isNetwork = false,
-    bool isCompact = false,
-    bool barrierDismissible = true,
-  }) {
+  static Future<T?> show<T>({required BuildContext context, String? title, String? message, VoidCallback? onRetry, String? retryText, IconData icon = Icons.error_outline_rounded, Widget? secondaryAction, VoidCallback? onDismiss, bool isNetwork = false, bool isCompact = false, bool barrierDismissible = true}) {
     return showDialog<T>(
       context: context,
       barrierDismissible: barrierDismissible,
@@ -69,66 +33,21 @@ class CustomErrorWidget extends StatelessWidget {
                 onRetry();
               }
             : null;
-        final onDismissCallback =
-            onDismiss ?? () => Navigator.of(dialogContext).pop();
+        final onDismissCallback = onDismiss ?? () => Navigator.of(dialogContext).pop();
 
         return Dialog(
           backgroundColor: Colors.transparent,
           elevation: 0,
           insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
-          child: isNetwork
-              ? CustomErrorWidget.network(
-                  title: title,
-                  message: message,
-                  onRetry: onRetryCallback,
-                  retryText: retryText,
-                  icon: icon,
-                  secondaryAction: secondaryAction,
-                  onDismiss: onDismissCallback,
-                  showCloseButton: true,
-                  isCompact: isCompact,
-                )
-              : CustomErrorWidget(
-                  title: title,
-                  message: message,
-                  onRetry: onRetryCallback,
-                  retryText: retryText,
-                  icon: icon,
-                  secondaryAction: secondaryAction,
-                  onDismiss: onDismissCallback,
-                  showCloseButton: true,
-                  isCompact: isCompact,
-                ),
+          child: isNetwork ? CustomErrorWidget.network(title: title, message: message, onRetry: onRetryCallback, retryText: retryText, icon: icon, secondaryAction: secondaryAction, onDismiss: onDismissCallback, showCloseButton: true, isCompact: isCompact) : CustomErrorWidget(title: title, message: message, onRetry: onRetryCallback, retryText: retryText, icon: icon, secondaryAction: secondaryAction, onDismiss: onDismissCallback, showCloseButton: true, isCompact: isCompact),
         );
       },
     );
   }
 
   /// Convenience method to show a network error popup dialog.
-  static Future<T?> showNetwork<T>({
-    required BuildContext context,
-    String? title,
-    String? message,
-    VoidCallback? onRetry,
-    String? retryText,
-    Widget? secondaryAction,
-    VoidCallback? onDismiss,
-    bool isCompact = false,
-    bool barrierDismissible = true,
-  }) {
-    return show<T>(
-      context: context,
-      title: title,
-      message: message,
-      onRetry: onRetry,
-      retryText: retryText,
-      icon: Icons.wifi_off_rounded,
-      secondaryAction: secondaryAction,
-      onDismiss: onDismiss,
-      isNetwork: true,
-      isCompact: isCompact,
-      barrierDismissible: barrierDismissible,
-    );
+  static Future<T?> showNetwork<T>({required BuildContext context, String? title, String? message, VoidCallback? onRetry, String? retryText, Widget? secondaryAction, VoidCallback? onDismiss, bool isCompact = false, bool barrierDismissible = true}) {
+    return show<T>(context: context, title: title, message: message, onRetry: onRetry, retryText: retryText, icon: Icons.wifi_off_rounded, secondaryAction: secondaryAction, onDismiss: onDismiss, isNetwork: true, isCompact: isCompact, barrierDismissible: barrierDismissible);
   }
 
   @override
@@ -138,8 +57,7 @@ class CustomErrorWidget extends StatelessWidget {
     final colors = theme.colorScheme;
     final textTheme = theme.textTheme;
 
-    final effectiveMessage =
-        message ?? (_isNetwork ? l10n.networkError : l10n.serverError);
+    final effectiveMessage = message ?? (_isNetwork ? l10n.networkError : l10n.serverError);
     final effectiveRetryText = retryText ?? l10n.retry;
     final shouldShowClose = showCloseButton ?? (onDismiss != null);
 
@@ -148,26 +66,13 @@ class CustomErrorWidget extends StatelessWidget {
       decoration: BoxDecoration(
         color: colors.surface,
         borderRadius: BorderRadius.circular(isCompact ? 16 : 24),
-        border: Border.all(
-          color: colors.outlineVariant.withValues(alpha: 0.5),
-          width: 1.0,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.14),
-            blurRadius: 28,
-            offset: const Offset(0, 10),
-            spreadRadius: 0,
-          ),
-        ],
+        border: Border.all(color: colors.outlineVariant.withValues(alpha: 0.5), width: 1.0),
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.14), blurRadius: 28, offset: const Offset(0, 10), spreadRadius: 0)],
       ),
       child: Stack(
         children: [
           Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: isCompact ? 20.0 : 24.0,
-              vertical: isCompact ? 20.0 : 28.0,
-            ),
+            padding: EdgeInsets.symmetric(horizontal: isCompact ? 20.0 : 24.0, vertical: isCompact ? 20.0 : 28.0),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -179,17 +84,10 @@ class CustomErrorWidget extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: colors.errorContainer.withValues(alpha: 0.7),
                     shape: BoxShape.circle,
-                    border: Border.all(
-                      color: colors.error.withValues(alpha: 0.2),
-                      width: 4,
-                    ),
+                    border: Border.all(color: colors.error.withValues(alpha: 0.2), width: 4),
                   ),
                   child: Center(
-                    child: Icon(
-                      icon,
-                      color: colors.error,
-                      size: isCompact ? 28 : 32,
-                    ),
+                    child: Icon(icon, color: colors.error, size: isCompact ? 28 : 32),
                   ),
                 ),
                 SizedBox(height: isCompact ? 14 : 18),
@@ -199,11 +97,7 @@ class CustomErrorWidget extends StatelessWidget {
                   Text(
                     title!,
                     textAlign: TextAlign.center,
-                    style: textTheme.titleMedium?.copyWith(
-                      fontSize: isCompact ? 16 : 18,
-                      fontWeight: FontWeight.bold,
-                      color: colors.onSurface,
-                    ),
+                    style: textTheme.titleMedium?.copyWith(fontSize: isCompact ? 16 : 18, fontWeight: FontWeight.bold, color: colors.onSurface),
                   ),
                   const SizedBox(height: 8),
                 ],
@@ -214,29 +108,15 @@ class CustomErrorWidget extends StatelessWidget {
                   child: Text(
                     effectiveMessage,
                     textAlign: TextAlign.center,
-                    style: textTheme.bodyMedium?.copyWith(
-                      color: colors.onSurfaceVariant,
-                      height: 1.4,
-                    ),
+                    style: textTheme.bodyMedium?.copyWith(color: colors.onSurfaceVariant, height: 1.4),
                   ),
                 ),
 
                 // Actions (Retry / Secondary Action)
                 if (onRetry != null || secondaryAction != null) ...[
                   SizedBox(height: isCompact ? 18 : 24),
-                  if (onRetry != null)
-                    AppButton.primary(
-                      text: effectiveRetryText,
-                      leadingIcon: const Icon(Icons.refresh_rounded, size: 18),
-                      onPressed: onRetry,
-                      width: double.infinity,
-                      height: isCompact ? 44 : 48,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  if (secondaryAction != null) ...[
-                    const SizedBox(height: 8),
-                    secondaryAction!,
-                  ],
+                  if (onRetry != null) AppButton.primary(text: effectiveRetryText, leadingIcon: const Icon(Icons.refresh_rounded, size: 18), onPressed: onRetry, width: double.infinity, height: isCompact ? 44 : 48, borderRadius: BorderRadius.circular(12)),
+                  if (secondaryAction != null) ...[const SizedBox(height: 8), secondaryAction!],
                 ],
               ],
             ),
@@ -249,11 +129,7 @@ class CustomErrorWidget extends StatelessWidget {
               right: 8,
               child: IconButton(
                 onPressed: onDismiss,
-                icon: Icon(
-                  Icons.close_rounded,
-                  size: 20,
-                  color: colors.onSurfaceVariant,
-                ),
+                icon: Icon(Icons.close_rounded, size: 20, color: colors.onSurfaceVariant),
                 tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
                 splashRadius: 20,
               ),

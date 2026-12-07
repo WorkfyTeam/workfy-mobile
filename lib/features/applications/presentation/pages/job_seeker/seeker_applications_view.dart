@@ -22,13 +22,7 @@ class SeekerApplicationsView extends StatefulWidget {
 class _SeekerApplicationsViewState extends State<SeekerApplicationsView> {
   ApplicationStatus? _selectedStatus;
 
-  final List<(String label, ApplicationStatus? status)> _filters = const [
-    ('All', null),
-    ('Applied', ApplicationStatus.applied),
-    ('Accepted', ApplicationStatus.accepted),
-    ('Rejected', ApplicationStatus.rejected),
-    ('Withdrawn', ApplicationStatus.withdrawn),
-  ];
+  final List<(String label, ApplicationStatus? status)> _filters = const [('All', null), ('Applied', ApplicationStatus.applied), ('Accepted', ApplicationStatus.accepted), ('Rejected', ApplicationStatus.rejected), ('Withdrawn', ApplicationStatus.withdrawn)];
 
   @override
   void initState() {
@@ -37,9 +31,7 @@ class _SeekerApplicationsViewState extends State<SeekerApplicationsView> {
   }
 
   void _fetchApplications() {
-    context.read<ApplicationsBloc>().add(
-          LoadMyApplicationsEvent(status: _selectedStatus),
-        );
+    context.read<ApplicationsBloc>().add(LoadMyApplicationsEvent(status: _selectedStatus));
   }
 
   void _onFilterSelected(ApplicationStatus? status) {
@@ -50,10 +42,7 @@ class _SeekerApplicationsViewState extends State<SeekerApplicationsView> {
   }
 
   void _openDetails(ApplicationEntity application) {
-    context.push<void>(
-      AppRoutes.seekerApplicationDetails,
-      extra: application,
-    );
+    context.push<void>(AppRoutes.seekerApplicationDetails, extra: application);
   }
 
   @override
@@ -67,12 +56,7 @@ class _SeekerApplicationsViewState extends State<SeekerApplicationsView> {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-          child: Text(
-            'My Applications',
-            style: textTheme.headlineSmall?.copyWith(
-              fontWeight: FontWeight.bold,
-            ),
-          ),
+          child: Text('My Applications', style: textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
         ),
         // Filter Chips
         SingleChildScrollView(
@@ -88,12 +72,7 @@ class _SeekerApplicationsViewState extends State<SeekerApplicationsView> {
                   selected: isSelected,
                   onSelected: (_) => _onFilterSelected(filter.$2),
                   selectedColor: colors.primaryContainer,
-                  labelStyle: TextStyle(
-                    color: isSelected
-                        ? colors.onPrimaryContainer
-                        : colors.onSurfaceVariant,
-                    fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                  ),
+                  labelStyle: TextStyle(color: isSelected ? colors.onPrimaryContainer : colors.onSurfaceVariant, fontWeight: isSelected ? FontWeight.bold : FontWeight.normal),
                 ),
               );
             }).toList(),
@@ -104,37 +83,18 @@ class _SeekerApplicationsViewState extends State<SeekerApplicationsView> {
           child: BlocConsumer<ApplicationsBloc, ApplicationsState>(
             listener: (context, state) {
               if (state is ApplicationActionSuccess) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(state.message)),
-                );
+                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(state.message)));
               }
             },
-            buildWhen: (previous, current) =>
-                current is ApplicationsLoading ||
-                current is MyApplicationsLoaded ||
-                current is ApplicationsFailure,
+            buildWhen: (previous, current) => current is ApplicationsLoading || current is MyApplicationsLoaded || current is ApplicationsFailure,
             builder: (context, state) {
               if (state is ApplicationsLoading) {
-                return ListView.builder(
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: 4,
-                  itemBuilder: (_, index) => const JobCardSkeleton(),
-                );
+                return ListView.builder(physics: const NeverScrollableScrollPhysics(), itemCount: 4, itemBuilder: (_, index) => const JobCardSkeleton());
               }
 
               if (state is ApplicationsFailure) {
                 final isNetwork = state.failure is NetworkFailure;
-                return isNetwork
-                    ? CustomErrorWidget.network(
-                        title: "Couldn't connect",
-                        message: state.failure.message,
-                        onRetry: _fetchApplications,
-                      )
-                    : CustomErrorWidget(
-                        title: 'Error',
-                        message: state.failure.message,
-                        onRetry: _fetchApplications,
-                      );
+                return isNetwork ? CustomErrorWidget.network(title: "Couldn't connect", message: state.failure.message, onRetry: _fetchApplications) : CustomErrorWidget(title: 'Error', message: state.failure.message, onRetry: _fetchApplications);
               }
 
               if (state is MyApplicationsLoaded) {
@@ -145,25 +105,14 @@ class _SeekerApplicationsViewState extends State<SeekerApplicationsView> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(
-                            Icons.assignment_outlined,
-                            size: 64,
-                            color: colors.outline,
-                          ),
+                          Icon(Icons.assignment_outlined, size: 64, color: colors.outline),
                           const SizedBox(height: 16),
-                          Text(
-                            'No Applications Found',
-                            style: textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
+                          Text('No Applications Found', style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
                           const SizedBox(height: 8),
                           Text(
                             'You have not submitted any applications for this filter.',
                             textAlign: TextAlign.center,
-                            style: textTheme.bodySmall?.copyWith(
-                              color: colors.outline,
-                            ),
+                            style: textTheme.bodySmall?.copyWith(color: colors.outline),
                           ),
                         ],
                       ),
@@ -178,10 +127,7 @@ class _SeekerApplicationsViewState extends State<SeekerApplicationsView> {
                     itemCount: state.applications.length,
                     itemBuilder: (context, index) {
                       final app = state.applications[index];
-                      return SeekerApplicationCard(
-                        application: app,
-                        onTap: () => _openDetails(app),
-                      );
+                      return SeekerApplicationCard(application: app, onTap: () => _openDetails(app));
                     },
                   ),
                 );
