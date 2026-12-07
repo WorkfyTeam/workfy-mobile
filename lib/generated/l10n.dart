@@ -1619,6 +1619,241 @@ class S {
       args: [],
     );
   }
+
+  /// `My Applications`
+  String get myApplications {
+    return Intl.message(
+      'My Applications',
+      name: 'myApplications',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Posted Jobs & Applicants`
+  String get postedJobsAndApplicants {
+    return Intl.message(
+      'Posted Jobs & Applicants',
+      name: 'postedJobsAndApplicants',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select a job to view and manage candidate applications.`
+  String get selectJobToViewApplicants {
+    return Intl.message(
+      'Select a job to view and manage candidate applications.',
+      name: 'selectJobToViewApplicants',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No Applications Found`
+  String get noApplicationsFound {
+    return Intl.message(
+      'No Applications Found',
+      name: 'noApplicationsFound',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You have not submitted any applications for this filter.`
+  String get noApplicationsFoundSub {
+    return Intl.message(
+      'You have not submitted any applications for this filter.',
+      name: 'noApplicationsFoundSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No Applicants Found`
+  String get noApplicantsFound {
+    return Intl.message(
+      'No Applicants Found',
+      name: 'noApplicantsFound',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No candidates match this filter for this job.`
+  String get noApplicantsFoundSub {
+    return Intl.message(
+      'No candidates match this filter for this job.',
+      name: 'noApplicantsFoundSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Withdraw Application`
+  String get withdrawApplication {
+    return Intl.message(
+      'Withdraw Application',
+      name: 'withdrawApplication',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Withdraw Application?`
+  String get withdrawApplicationConfirmTitle {
+    return Intl.message(
+      'Withdraw Application?',
+      name: 'withdrawApplicationConfirmTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Are you sure you want to withdraw your application for this position? This action cannot be undone.`
+  String get withdrawApplicationConfirmMessage {
+    return Intl.message(
+      'Are you sure you want to withdraw your application for this position? This action cannot be undone.',
+      name: 'withdrawApplicationConfirmMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Application withdrawn successfully`
+  String get withdrawSuccess {
+    return Intl.message(
+      'Application withdrawn successfully',
+      name: 'withdrawSuccess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Applied`
+  String get statusApplied {
+    return Intl.message('Applied', name: 'statusApplied', desc: '', args: []);
+  }
+
+  /// `Accepted`
+  String get statusAccepted {
+    return Intl.message('Accepted', name: 'statusAccepted', desc: '', args: []);
+  }
+
+  /// `Rejected`
+  String get statusRejected {
+    return Intl.message('Rejected', name: 'statusRejected', desc: '', args: []);
+  }
+
+  /// `Withdrawn`
+  String get statusWithdrawn {
+    return Intl.message(
+      'Withdrawn',
+      name: 'statusWithdrawn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Completed`
+  String get statusCompleted {
+    return Intl.message(
+      'Completed',
+      name: 'statusCompleted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Accept`
+  String get accept {
+    return Intl.message('Accept', name: 'accept', desc: '', args: []);
+  }
+
+  /// `Reject`
+  String get reject {
+    return Intl.message('Reject', name: 'reject', desc: '', args: []);
+  }
+
+  /// `Accept Applicant?`
+  String get acceptApplicantConfirmTitle {
+    return Intl.message(
+      'Accept Applicant?',
+      name: 'acceptApplicantConfirmTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Are you sure you want to accept this candidate for the position?`
+  String get acceptApplicantConfirmMessage {
+    return Intl.message(
+      'Are you sure you want to accept this candidate for the position?',
+      name: 'acceptApplicantConfirmMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reject Applicant?`
+  String get rejectApplicantConfirmTitle {
+    return Intl.message(
+      'Reject Applicant?',
+      name: 'rejectApplicantConfirmTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Are you sure you want to reject this candidate application?`
+  String get rejectApplicantConfirmMessage {
+    return Intl.message(
+      'Are you sure you want to reject this candidate application?',
+      name: 'rejectApplicantConfirmMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Contact Candidate (Email)`
+  String get contactCandidate {
+    return Intl.message(
+      'Contact Candidate (Email)',
+      name: 'contactCandidate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Applicant Profile`
+  String get applicantProfile {
+    return Intl.message(
+      'Applicant Profile',
+      name: 'applicantProfile',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Availability Schedule`
+  String get availabilitySchedule {
+    return Intl.message(
+      'Availability Schedule',
+      name: 'availabilitySchedule',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Application Timeline`
+  String get applicationTimeline {
+    return Intl.message(
+      'Application Timeline',
+      name: 'applicationTimeline',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -14,6 +14,10 @@ import 'package:workbridge/features/complete_profile_details/data/datasources/pr
 import 'package:workbridge/features/complete_profile_details/data/repositories/profile_repository_impl.dart';
 import 'package:workbridge/features/complete_profile_details/domain/repositories/profile_repository.dart';
 import 'package:workbridge/features/complete_profile_details/presentation/bloc/complete_profile_bloc.dart';
+import 'package:workbridge/features/applications/data/datasources/applications_remote_data_source.dart';
+import 'package:workbridge/features/applications/data/repositories/applications_repository_impl.dart';
+import 'package:workbridge/features/applications/domain/repositories/applications_repository.dart';
+import 'package:workbridge/features/applications/presentation/bloc/applications_bloc.dart';
 import 'package:workbridge/features/jobs/data/datasources/job_remote_data_source.dart';
 import 'package:workbridge/features/jobs/data/repositories/job_repository_impl.dart';
 import 'package:workbridge/features/jobs/domain/repositories/job_repository.dart';
@@ -70,4 +74,13 @@ Future<void> init() async {
     () => JobRepositoryImpl(sl()),
   );
   sl.registerFactory<JobsBloc>(() => JobsBloc(sl()));
+
+  //! Features - Applications
+  sl.registerLazySingleton<ApplicationsRemoteDataSource>(
+    () => ApplicationsRemoteDataSourceImpl(sl()),
+  );
+  sl.registerLazySingleton<ApplicationsRepository>(
+    () => ApplicationsRepositoryImpl(sl()),
+  );
+  sl.registerFactory<ApplicationsBloc>(() => ApplicationsBloc(sl()));
 }

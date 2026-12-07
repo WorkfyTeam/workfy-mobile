@@ -37,14 +37,26 @@ class MessageLookup extends MessageLookupByLibrary {
       "التفضيلات والمهارات",
     ),
     "aboutTheJob": MessageLookupByLibrary.simpleMessage("نبذة عن الوظيفة"),
+    "accept": MessageLookupByLibrary.simpleMessage("قبول"),
+    "acceptApplicantConfirmMessage": MessageLookupByLibrary.simpleMessage(
+      "هل أنت متأكد من قبول هذا المرشح لهذه الوظيفة؟",
+    ),
+    "acceptApplicantConfirmTitle": MessageLookupByLibrary.simpleMessage(
+      "قبول المتقدم؟",
+    ),
     "addAnotherSkill": MessageLookupByLibrary.simpleMessage("أضف مهارة أخرى"),
     "appName": MessageLookupByLibrary.simpleMessage("WorkBridge"),
     "appTitle": MessageLookupByLibrary.simpleMessage("منصة WorkBridge"),
+    "applicantProfile": MessageLookupByLibrary.simpleMessage("ملف المتقدم"),
     "applicationSent": MessageLookupByLibrary.simpleMessage("تم إرسال الطلب"),
+    "applicationTimeline": MessageLookupByLibrary.simpleMessage(
+      "الجدول الزمني للطلب",
+    ),
     "applications": MessageLookupByLibrary.simpleMessage("الطلبات"),
     "applyForPosition": MessageLookupByLibrary.simpleMessage(
       "تقدّم لهذه الوظيفة",
     ),
+    "availabilitySchedule": MessageLookupByLibrary.simpleMessage("جدول التفرغ"),
     "backToHome": MessageLookupByLibrary.simpleMessage(
       "العودة إلى الصفحة الرئيسية",
     ),
@@ -69,6 +81,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "confirmPasswordField": MessageLookupByLibrary.simpleMessage(
       "تأكيد كلمة المرور",
+    ),
+    "contactCandidate": MessageLookupByLibrary.simpleMessage(
+      "التواصل مع المرشح (عبر البريد)",
     ),
     "continueKeyword": MessageLookupByLibrary.simpleMessage("متابعة"),
     "continueLoginWithOptions": MessageLookupByLibrary.simpleMessage(
@@ -189,6 +204,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "تحقق من اتصالك بالإنترنت وحاول مرة أخرى",
     ),
     "messages": MessageLookupByLibrary.simpleMessage("الرسائل"),
+    "myApplications": MessageLookupByLibrary.simpleMessage("طلباتي"),
     "myPostedJobs": MessageLookupByLibrary.simpleMessage("وظائفي المنشورة"),
     "nationalIDCard": MessageLookupByLibrary.simpleMessage(
       "بطاقة الرقم القومي",
@@ -202,6 +218,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "next": MessageLookupByLibrary.simpleMessage("التالي"),
     "nextSignupStep": MessageLookupByLibrary.simpleMessage(
       "التالي: أكمل بعض التفاصيل",
+    ),
+    "noApplicantsFound": MessageLookupByLibrary.simpleMessage(
+      "لم يتم العثور على متقدمين",
+    ),
+    "noApplicantsFoundSub": MessageLookupByLibrary.simpleMessage(
+      "لا يوجد مرشحون يطابقون هذا التصفية لهذه الوظيفة.",
+    ),
+    "noApplicationsFound": MessageLookupByLibrary.simpleMessage(
+      "لم يتم العثور على طلبات",
+    ),
+    "noApplicationsFoundSub": MessageLookupByLibrary.simpleMessage(
+      "لم تقم بتقديم أي طلبات تناسب هذا التصفية.",
     ),
     "noAppliesYet": MessageLookupByLibrary.simpleMessage(
       "لا توجد طلبات تقديم بعد",
@@ -265,6 +293,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "postAJob": MessageLookupByLibrary.simpleMessage("نشر وظيفة"),
     "postJob": MessageLookupByLibrary.simpleMessage("نشر الوظيفة"),
     "posted": MessageLookupByLibrary.simpleMessage("تم النشر"),
+    "postedJobsAndApplicants": MessageLookupByLibrary.simpleMessage(
+      "الوظائف المنشورة والمتقدمين",
+    ),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("سياسة الخصوصية"),
     "profile": MessageLookupByLibrary.simpleMessage("الملف الشخصي"),
     "publicJobsFeedComingSoon": MessageLookupByLibrary.simpleMessage(
@@ -272,6 +303,13 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "reEnterPassword": MessageLookupByLibrary.simpleMessage(
       "أعد إدخال كلمة المرور",
+    ),
+    "reject": MessageLookupByLibrary.simpleMessage("رفض"),
+    "rejectApplicantConfirmMessage": MessageLookupByLibrary.simpleMessage(
+      "هل أنت متأكد من رفض طلب هذا المرشح؟",
+    ),
+    "rejectApplicantConfirmTitle": MessageLookupByLibrary.simpleMessage(
+      "رفض المتقدم؟",
     ),
     "rememberCheckbox": MessageLookupByLibrary.simpleMessage("تذكرني"),
     "requiredDocuments": MessageLookupByLibrary.simpleMessage(
@@ -294,6 +332,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "يرجى اختيار مهارة واحدة على الأقل",
     ),
     "selectDateHint": MessageLookupByLibrary.simpleMessage("اختر التاريخ"),
+    "selectJobToViewApplicants": MessageLookupByLibrary.simpleMessage(
+      "حدد وظيفة لعرض طلبات المرشحين وإدارتها.",
+    ),
     "selectYourGender": MessageLookupByLibrary.simpleMessage("اختر جنسك"),
     "selectYourLocation": MessageLookupByLibrary.simpleMessage("اختر موقعك"),
     "sendApplication": MessageLookupByLibrary.simpleMessage("إرسال الطلب"),
@@ -347,6 +388,11 @@ class MessageLookup extends MessageLookupByLibrary {
       "جارٍ الإعداد...",
     ),
     "startDateLabel": MessageLookupByLibrary.simpleMessage("تاريخ البدء"),
+    "statusAccepted": MessageLookupByLibrary.simpleMessage("مقبول"),
+    "statusApplied": MessageLookupByLibrary.simpleMessage("تم التقديم"),
+    "statusCompleted": MessageLookupByLibrary.simpleMessage("مكتمل"),
+    "statusRejected": MessageLookupByLibrary.simpleMessage("مرفوض"),
+    "statusWithdrawn": MessageLookupByLibrary.simpleMessage("منسحب"),
     "step": m2,
     "step1": MessageLookupByLibrary.simpleMessage("بيانات اعتماد الحساب"),
     "step2": MessageLookupByLibrary.simpleMessage("اختر دورك"),
@@ -377,6 +423,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "welcomeUser": m3,
     "whatWeCallYouSignup": MessageLookupByLibrary.simpleMessage(
       "بماذا نناديك؟",
+    ),
+    "withdrawApplication": MessageLookupByLibrary.simpleMessage("سحب الطلب"),
+    "withdrawApplicationConfirmMessage": MessageLookupByLibrary.simpleMessage(
+      "هل أنت متأكد من رغبتك في سحب طلبك لهذه الوظيفة؟ لا يمكن التراجع عن هذا الإجراء.",
+    ),
+    "withdrawApplicationConfirmTitle": MessageLookupByLibrary.simpleMessage(
+      "سحب الطلب؟",
+    ),
+    "withdrawSuccess": MessageLookupByLibrary.simpleMessage(
+      "تم سحب الطلب بنجاح",
     ),
     "workPathSubtitle": MessageLookupByLibrary.simpleMessage(
       "إذا كنت تبحث عن فرص عمل مرنة",

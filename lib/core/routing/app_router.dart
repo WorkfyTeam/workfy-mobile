@@ -2,13 +2,18 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:workbridge/core/enums/enums.dart';
 import 'package:workbridge/core/widgets/custom_error_widget.dart';
+import 'package:workbridge/features/applications/domain/entities/application_entity.dart';
+import 'package:workbridge/features/applications/presentation/pages/applications_screen.dart';
+import 'package:workbridge/features/applications/presentation/pages/business_owner/applicant_details_screen.dart';
+import 'package:workbridge/features/applications/presentation/pages/business_owner/job_applicants_screen.dart';
+import 'package:workbridge/features/applications/presentation/pages/job_seeker/seeker_application_details_screen.dart';
 import 'package:workbridge/features/auth/presentation/pages/login/login_screen.dart';
 import 'package:workbridge/features/auth/presentation/pages/signup/signup_screen.dart';
 import 'package:workbridge/features/auth/presentation/pages/signup/steps/choose_path_step.dart';
 import 'package:workbridge/features/complete_profile_details/presentation/complete_profile_details.dart';
 import 'package:workbridge/features/home/presentation/pages/home_screen.dart';
 import 'package:workbridge/features/jobs/domain/entities/job_entity.dart';
-import 'package:workbridge/features/jobs/presentation/pages/apply_to_job_screen.dart';
+import 'package:workbridge/features/jobs/presentation/pages/job_details_screen.dart';
 import 'package:workbridge/features/jobs/presentation/pages/post_job_screen.dart';
 import 'package:workbridge/features/splash/presentation/pages/splash_screen.dart';
 import 'package:workbridge/generated/l10n.dart';
@@ -18,6 +23,13 @@ abstract class AppRoutes {
   static const String login = '/login';
   static const String signup = '/signup';
   static const String home = '/home';
+  static const String saved = '/saved';
+  static const String applications = '/applications';
+  static const String seekerApplicationDetails = '/applications/seeker-details';
+  static const String jobApplicants = '/applications/job-applicants';
+  static const String applicantDetails = '/applications/applicant-details';
+  static const String messages = '/messages';
+  static const String profile = '/profile';
   static const String completeProfileDetails = '/complete-profile-details';
   static const String postJob = '/post-job';
   static const String applyToJob = '/jobs/apply';
@@ -60,18 +72,6 @@ class AppRouter {
         builder: (context, state) => const SignupScreen(),
       ),
       GoRoute(
-        path: AppRoutes.home,
-        name: 'home',
-        pageBuilder: (context, state) => CustomTransitionPage(
-          key: state.pageKey,
-          child: const HomeScreen(),
-          transitionDuration: const Duration(milliseconds: 300),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            return FadeTransition(opacity: animation, child: child);
-          },
-        ),
-      ),
-      GoRoute(
         path: AppRoutes.completeProfileDetails,
         name: 'completeProfileDetails',
         pageBuilder: (context, state) {
@@ -107,6 +107,51 @@ class AppRouter {
             },
           );
         },
+      ),
+      GoRoute(
+        path: AppRoutes.home,
+        name: 'home',
+        pageBuilder: (context, state) => CustomTransitionPage(
+          key: state.pageKey,
+          child: const HomeScreen(),
+          transitionDuration: const Duration(milliseconds: 300),
+          transitionsBuilder: (context, animation, secondaryAnimation, child) {
+            return FadeTransition(opacity: animation, child: child);
+          },
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.applications,
+        name: 'applications',
+        pageBuilder: (context, state) => CustomTransitionPage(
+          key: state.pageKey,
+          child: const ApplicationsScreen(),
+          transitionDuration: const Duration(milliseconds: 300),
+          transitionsBuilder: (context, animation, secondaryAnimation, child) {
+            return FadeTransition(opacity: animation, child: child);
+          },
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.seekerApplicationDetails,
+        name: 'seekerApplicationDetails',
+        builder: (context, state) => SeekerApplicationDetailsScreen(
+          application: state.extra! as ApplicationEntity,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.jobApplicants,
+        name: 'jobApplicants',
+        builder: (context, state) => JobApplicantsScreen(
+          job: state.extra! as JobEntity,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.applicantDetails,
+        name: 'applicantDetails',
+        builder: (context, state) => ApplicantDetailsScreen(
+          application: state.extra! as ApplicationEntity,
+        ),
       ),
       GoRoute(
         path: AppRoutes.postJob,

@@ -37,15 +37,31 @@ class MessageLookup extends MessageLookupByLibrary {
       "Preferences & Skills",
     ),
     "aboutTheJob": MessageLookupByLibrary.simpleMessage("About the job"),
+    "accept": MessageLookupByLibrary.simpleMessage("Accept"),
+    "acceptApplicantConfirmMessage": MessageLookupByLibrary.simpleMessage(
+      "Are you sure you want to accept this candidate for the position?",
+    ),
+    "acceptApplicantConfirmTitle": MessageLookupByLibrary.simpleMessage(
+      "Accept Applicant?",
+    ),
     "addAnotherSkill": MessageLookupByLibrary.simpleMessage(
       "Add another skill",
     ),
     "appName": MessageLookupByLibrary.simpleMessage("WorkBridge"),
     "appTitle": MessageLookupByLibrary.simpleMessage("WorkBridge Platform"),
+    "applicantProfile": MessageLookupByLibrary.simpleMessage(
+      "Applicant Profile",
+    ),
     "applicationSent": MessageLookupByLibrary.simpleMessage("Application sent"),
+    "applicationTimeline": MessageLookupByLibrary.simpleMessage(
+      "Application Timeline",
+    ),
     "applications": MessageLookupByLibrary.simpleMessage("Applications"),
     "applyForPosition": MessageLookupByLibrary.simpleMessage(
       "Apply for this position",
+    ),
+    "availabilitySchedule": MessageLookupByLibrary.simpleMessage(
+      "Availability Schedule",
     ),
     "backToHome": MessageLookupByLibrary.simpleMessage("Back to home"),
     "basicInfoSection": MessageLookupByLibrary.simpleMessage("Basic Info"),
@@ -67,6 +83,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "confirmPasswordField": MessageLookupByLibrary.simpleMessage(
       "Confirm password",
+    ),
+    "contactCandidate": MessageLookupByLibrary.simpleMessage(
+      "Contact Candidate (Email)",
     ),
     "continueKeyword": MessageLookupByLibrary.simpleMessage("Continue"),
     "continueLoginWithOptions": MessageLookupByLibrary.simpleMessage(
@@ -185,6 +204,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Check your internet connection and try again",
     ),
     "messages": MessageLookupByLibrary.simpleMessage("Messages"),
+    "myApplications": MessageLookupByLibrary.simpleMessage("My Applications"),
     "myPostedJobs": MessageLookupByLibrary.simpleMessage("My Posted Jobs"),
     "nationalIDCard": MessageLookupByLibrary.simpleMessage("National ID Card"),
     "networkConnectionError": MessageLookupByLibrary.simpleMessage(
@@ -196,6 +216,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "next": MessageLookupByLibrary.simpleMessage("Next"),
     "nextSignupStep": MessageLookupByLibrary.simpleMessage(
       "Next: Complete some details",
+    ),
+    "noApplicantsFound": MessageLookupByLibrary.simpleMessage(
+      "No Applicants Found",
+    ),
+    "noApplicantsFoundSub": MessageLookupByLibrary.simpleMessage(
+      "No candidates match this filter for this job.",
+    ),
+    "noApplicationsFound": MessageLookupByLibrary.simpleMessage(
+      "No Applications Found",
+    ),
+    "noApplicationsFoundSub": MessageLookupByLibrary.simpleMessage(
+      "You have not submitted any applications for this filter.",
     ),
     "noAppliesYet": MessageLookupByLibrary.simpleMessage("No applies yet"),
     "noAvailableDescriptionForJob": MessageLookupByLibrary.simpleMessage(
@@ -255,6 +287,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "postAJob": MessageLookupByLibrary.simpleMessage("Post a job"),
     "postJob": MessageLookupByLibrary.simpleMessage("Post Job"),
     "posted": MessageLookupByLibrary.simpleMessage("Posted"),
+    "postedJobsAndApplicants": MessageLookupByLibrary.simpleMessage(
+      "Posted Jobs & Applicants",
+    ),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("Privacy Policy"),
     "profile": MessageLookupByLibrary.simpleMessage("Profile"),
     "publicJobsFeedComingSoon": MessageLookupByLibrary.simpleMessage(
@@ -262,6 +297,13 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "reEnterPassword": MessageLookupByLibrary.simpleMessage(
       "Re-enter your password",
+    ),
+    "reject": MessageLookupByLibrary.simpleMessage("Reject"),
+    "rejectApplicantConfirmMessage": MessageLookupByLibrary.simpleMessage(
+      "Are you sure you want to reject this candidate application?",
+    ),
+    "rejectApplicantConfirmTitle": MessageLookupByLibrary.simpleMessage(
+      "Reject Applicant?",
     ),
     "rememberCheckbox": MessageLookupByLibrary.simpleMessage("Remember me"),
     "requiredDocuments": MessageLookupByLibrary.simpleMessage(
@@ -284,6 +326,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Please select at least 1 skill",
     ),
     "selectDateHint": MessageLookupByLibrary.simpleMessage("Select date"),
+    "selectJobToViewApplicants": MessageLookupByLibrary.simpleMessage(
+      "Select a job to view and manage candidate applications.",
+    ),
     "selectYourGender": MessageLookupByLibrary.simpleMessage(
       "Select Your Gender",
     ),
@@ -345,6 +390,11 @@ class MessageLookup extends MessageLookupByLibrary {
       "Initializing...",
     ),
     "startDateLabel": MessageLookupByLibrary.simpleMessage("Start Date"),
+    "statusAccepted": MessageLookupByLibrary.simpleMessage("Accepted"),
+    "statusApplied": MessageLookupByLibrary.simpleMessage("Applied"),
+    "statusCompleted": MessageLookupByLibrary.simpleMessage("Completed"),
+    "statusRejected": MessageLookupByLibrary.simpleMessage("Rejected"),
+    "statusWithdrawn": MessageLookupByLibrary.simpleMessage("Withdrawn"),
     "step": m2,
     "step1": MessageLookupByLibrary.simpleMessage("Account Credentials"),
     "step2": MessageLookupByLibrary.simpleMessage("Select Your Role"),
@@ -375,6 +425,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "welcomeUser": m3,
     "whatWeCallYouSignup": MessageLookupByLibrary.simpleMessage(
       "What shall we call you?",
+    ),
+    "withdrawApplication": MessageLookupByLibrary.simpleMessage(
+      "Withdraw Application",
+    ),
+    "withdrawApplicationConfirmMessage": MessageLookupByLibrary.simpleMessage(
+      "Are you sure you want to withdraw your application for this position? This action cannot be undone.",
+    ),
+    "withdrawApplicationConfirmTitle": MessageLookupByLibrary.simpleMessage(
+      "Withdraw Application?",
+    ),
+    "withdrawSuccess": MessageLookupByLibrary.simpleMessage(
+      "Application withdrawn successfully",
     ),
     "workPathSubtitle": MessageLookupByLibrary.simpleMessage(
       "If you are seeking a flexible job opportunities",

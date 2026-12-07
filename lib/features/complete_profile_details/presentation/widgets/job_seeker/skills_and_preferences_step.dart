@@ -275,11 +275,8 @@ class _DashedBorderPainter extends CustomPainter {
 
   const _DashedBorderPainter({
     required this.color,
-    this.strokeWidth = 1.2,
     this.borderRadius = 14.0,
-    this.dashWidth = 6.0,
-    this.dashSpace = 4.0,
-  });
+  }) : dashSpace = 4.0, dashWidth = 6.0, strokeWidth = 1.2;
 
   @override
   void paint(Canvas canvas, Size size) {

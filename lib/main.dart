@@ -10,6 +10,7 @@ import 'package:workbridge/core/routing/app_router.dart';
 import 'package:workbridge/core/theme/app_theme.dart';
 import 'package:workbridge/core/theme/app_colors.dart';
 import 'package:workbridge/core/theme/theme_cubit.dart';
+import 'package:workbridge/features/applications/presentation/bloc/applications_bloc.dart';
 import 'package:workbridge/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:workbridge/features/jobs/presentation/bloc/jobs_bloc.dart';
 import 'package:workbridge/generated/l10n.dart';
@@ -41,6 +42,7 @@ class WorkBridgeApp extends StatelessWidget {
         BlocProvider<ThemeCubit>(create: (_) => di.sl<ThemeCubit>()),
         BlocProvider<AuthBloc>(create: (_) => di.sl<AuthBloc>()),
         BlocProvider<JobsBloc>(create: (_) => di.sl<JobsBloc>()),
+        BlocProvider<ApplicationsBloc>(create: (_) => di.sl<ApplicationsBloc>()),
       ],
       child: const _WorkBridgeMaterialApp(),
     );
