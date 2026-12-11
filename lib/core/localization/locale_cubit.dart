@@ -6,15 +6,20 @@ class LocaleCubit extends Cubit<Locale> {
   static const String _localeKey = 'selected_language_code';
   final SharedPreferences _sharedPreferences;
 
-  LocaleCubit(this._sharedPreferences)
-    : super(_getSavedLocale(_sharedPreferences));
+  LocaleCubit(this._sharedPreferences) : super(_getSavedLocale(_sharedPreferences));
 
   static Locale _getSavedLocale(SharedPreferences prefs) {
     final languageCode = prefs.getString(_localeKey);
     if (languageCode != null && languageCode.isNotEmpty) {
       return Locale(languageCode);
     }
-    // Default language (English)
+    // Match device language
+    try {
+      final deviceLocale = WidgetsBinding.instance.platformDispatcher.locale;
+      if (deviceLocale.languageCode.toLowerCase().startsWith('ar')) {
+        return const Locale('ar');
+      }
+    } catch (_) {}
     return const Locale('en');
   }
 

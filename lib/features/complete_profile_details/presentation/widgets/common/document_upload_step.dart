@@ -18,13 +18,7 @@ class DocumentUploadScreen extends StatefulWidget {
   final String? nationalIdFileName;
   final String? criminalRecordFileName;
 
-  const DocumentUploadScreen({
-    super.key,
-    this.onBack,
-    this.onSave,
-    this.nationalIdFileName,
-    this.criminalRecordFileName,
-  });
+  const DocumentUploadScreen({super.key, this.onBack, this.onSave, this.nationalIdFileName, this.criminalRecordFileName});
 
   @override
   State<DocumentUploadScreen> createState() => _DocumentUploadScreenState();
@@ -38,12 +32,7 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
   void _handleUpload(DocumentType type) {
     // Demo path for verification document upload
     final samplePath = '/mock_path/${type.value}.jpg';
-    context.read<CompleteProfileBloc>().add(
-          UploadDocumentRequested(
-            documentType: type,
-            filePath: samplePath,
-          ),
-        );
+    context.read<CompleteProfileBloc>().add(UploadDocumentRequested(documentType: type, filePath: samplePath));
   }
 
   @override
@@ -68,14 +57,10 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
               _criminalRecordFile = 'Criminal record uploaded';
             }
           });
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Document uploaded successfully')),
-          );
+          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Document uploaded successfully')));
         } else if (state is CompleteProfileFailure) {
           if (state.failure is ConflictFailure) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Document already uploaded.')),
-            );
+            ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Document already uploaded.')));
           }
         }
       },
@@ -86,87 +71,38 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
             child: Container(
               width: 100,
               height: 100,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: isDark ? AppColors.darkSurfaceHigh : const Color(0xFFE2EFEF),
-              ),
-              child: Center(
-                child: Icon(
-                  Icons.verified_user_outlined,
-                  size: 52,
-                  color: isDark ? AppColors.white : AppColors.darkText,
-                ),
-              ),
+              decoration: BoxDecoration(shape: BoxShape.circle, color: isDark ? AppColors.darkSurfaceHigh : const Color(0xFFE2EFEF)),
+              child: Center(child: Icon(Icons.verified_user_outlined, size: 52, color: isDark ? AppColors.white : AppColors.darkText)),
             ),
           ),
           const SizedBox(height: 24),
 
           Text(
             l10n.requiredDocuments,
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: primaryTextColor,
-              letterSpacing: -0.3,
-            ),
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: primaryTextColor, letterSpacing: -0.3),
           ),
           const SizedBox(height: 6),
-          Text(
-            l10n.requiredDocumentsSubtitle,
-            style: TextStyle(
-              fontSize: 14,
-              color: secondaryTextColor,
-              height: 1.3,
-            ),
-          ),
+          Text(l10n.requiredDocumentsSubtitle, style: TextStyle(fontSize: 14, color: secondaryTextColor, height: 1.3)),
           const SizedBox(height: 24),
 
           // Card 1: National ID Front
-          _DashedDocumentCard(
-            title: 'National ID (Front)',
-            subtitle: 'Upload front side of your ID',
-            buttonText: _nationalIdFrontFile != null ? 'Uploaded' : l10n.uploadID,
-            uploadedFileName: _nationalIdFrontFile,
-            onTapUpload: () => _handleUpload(DocumentType.nationalIdFront),
-          ),
+          _DashedDocumentCard(title: 'National ID (Front)', subtitle: 'Upload front side of your ID', buttonText: _nationalIdFrontFile != null ? 'Uploaded' : l10n.uploadID, uploadedFileName: _nationalIdFrontFile, onTapUpload: () => _handleUpload(DocumentType.nationalIdFront)),
           const SizedBox(height: 16),
 
           // Card 2: National ID Back
-          _DashedDocumentCard(
-            title: 'National ID (Back)',
-            subtitle: 'Upload back side of your ID',
-            buttonText: _nationalIdBackFile != null ? 'Uploaded' : l10n.uploadID,
-            uploadedFileName: _nationalIdBackFile,
-            onTapUpload: () => _handleUpload(DocumentType.nationalIdBack),
-          ),
+          _DashedDocumentCard(title: 'National ID (Back)', subtitle: 'Upload back side of your ID', buttonText: _nationalIdBackFile != null ? 'Uploaded' : l10n.uploadID, uploadedFileName: _nationalIdBackFile, onTapUpload: () => _handleUpload(DocumentType.nationalIdBack)),
           const SizedBox(height: 16),
 
           // Card 3: Criminal Record
-          _DashedDocumentCard(
-            title: l10n.criminalRecord,
-            subtitle: 'Upload a recent police clearance certificate',
-            buttonText: _criminalRecordFile != null ? 'Uploaded' : l10n.uploadFile,
-            uploadedFileName: _criminalRecordFile,
-            onTapUpload: () => _handleUpload(DocumentType.criminalRecord),
-          ),
+          _DashedDocumentCard(title: l10n.criminalRecord, subtitle: 'Upload a recent police clearance certificate', buttonText: _criminalRecordFile != null ? 'Uploaded' : l10n.uploadFile, uploadedFileName: _criminalRecordFile, onTapUpload: () => _handleUpload(DocumentType.criminalRecord)),
           const SizedBox(height: 14),
 
           Row(
             children: [
-              Icon(
-                Icons.info_outline_rounded,
-                size: 17,
-                color: mutedTextColor,
-              ),
+              Icon(Icons.info_outline_rounded, size: 17, color: mutedTextColor),
               const SizedBox(width: 6),
               Expanded(
-                child: Text(
-                  l10n.supportedFormats,
-                  style: TextStyle(
-                    fontSize: 12.5,
-                    color: mutedTextColor,
-                  ),
-                ),
+                child: Text(l10n.supportedFormats, style: TextStyle(fontSize: 12.5, color: mutedTextColor)),
               ),
             ],
           ),
@@ -175,22 +111,12 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
           BlocBuilder<CompleteProfileBloc, CompleteProfileState>(
             builder: (context, state) {
               final isLoading = state is CompleteProfileLoading;
-              return AppButton.primary(
-                text: l10n.save,
-                isLoading: isLoading,
-                height: 52,
-                backgroundColor: AppColors.primaryButton,
-                borderRadius: BorderRadius.circular(26),
-                onPressed: widget.onSave ?? () {},
-              );
+              return AppButton.primary(text: l10n.save, isLoading: isLoading, height: 52, backgroundColor: AppColors.primaryButton, borderRadius: BorderRadius.circular(26), onPressed: widget.onSave ?? () {});
             },
           ),
           const SizedBox(height: 12),
           Center(
-            child: TextButton(
-              onPressed: widget.onSave,
-              child: const Text('Skip for now'),
-            ),
+            child: TextButton(onPressed: widget.onSave, child: const Text('Skip for now')),
           ),
         ],
       ),
@@ -205,13 +131,7 @@ class _DashedDocumentCard extends StatelessWidget {
   final String? uploadedFileName;
   final VoidCallback onTapUpload;
 
-  const _DashedDocumentCard({
-    required this.title,
-    required this.subtitle,
-    required this.buttonText,
-    this.uploadedFileName,
-    required this.onTapUpload,
-  });
+  const _DashedDocumentCard({required this.title, required this.subtitle, required this.buttonText, this.uploadedFileName, required this.onTapUpload});
 
   @override
   Widget build(BuildContext context) {
@@ -222,47 +142,26 @@ class _DashedDocumentCard extends StatelessWidget {
     final secondaryTextColor = isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
 
     return CustomPaint(
-      painter: _DashedBorderPainter(
-        color: AppColors.primary.withValues(alpha: 0.8),
-        strokeWidth: 1.5,
-        dash: 6.0,
-        gap: 4.0,
-        borderRadius: 16.0,
-      ),
+      painter: _DashedBorderPainter(color: AppColors.primary.withValues(alpha: 0.8), strokeWidth: 1.5, dash: 6.0, gap: 4.0, borderRadius: 16.0),
       child: Container(
         width: double.infinity,
         padding: const EdgeInsets.symmetric(vertical: 18.0, horizontal: 16.0),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16.0),
-          color: isDark ? AppColors.darkSurfaceLow.withValues(alpha: 0.5) : Colors.transparent,
-        ),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(16.0), color: isDark ? AppColors.darkSurfaceLow.withValues(alpha: 0.5) : Colors.transparent),
         child: Column(
           children: [
-            const Icon(
-              Icons.file_download_outlined,
-              color: AppColors.primary,
-              size: 36,
-            ),
+            const Icon(Icons.file_download_outlined, color: AppColors.primary, size: 36),
             const SizedBox(height: 8),
 
             Text(
               title,
-              style: TextStyle(
-                fontSize: 15,
-                fontWeight: FontWeight.bold,
-                color: primaryTextColor,
-              ),
+              style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: primaryTextColor),
             ),
             const SizedBox(height: 4),
 
             Text(
               uploadedFileName ?? subtitle,
               textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 12.5,
-                color: uploadedFileName != null ? AppColors.primary : secondaryTextColor,
-                fontWeight: uploadedFileName != null ? FontWeight.w600 : FontWeight.normal,
-              ),
+              style: TextStyle(fontSize: 12.5, color: uploadedFileName != null ? AppColors.primary : secondaryTextColor, fontWeight: uploadedFileName != null ? FontWeight.w600 : FontWeight.normal),
             ),
             const SizedBox(height: 12),
 
@@ -270,17 +169,10 @@ class _DashedDocumentCard extends StatelessWidget {
               onTap: onTapUpload,
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
-                decoration: BoxDecoration(
-                  color: isDark ? AppColors.darkSurfaceHigh : const Color(0xFFDFF2EE),
-                  borderRadius: BorderRadius.circular(20),
-                ),
+                decoration: BoxDecoration(color: isDark ? AppColors.darkSurfaceHigh : const Color(0xFFDFF2EE), borderRadius: BorderRadius.circular(20)),
                 child: Text(
                   buttonText,
-                  style: TextStyle(
-                    color: isDark ? AppColors.darkSuccessText : AppColors.primary,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 13,
-                  ),
+                  style: TextStyle(color: isDark ? AppColors.darkSuccessText : AppColors.primary, fontWeight: FontWeight.bold, fontSize: 13),
                 ),
               ),
             ),
@@ -298,13 +190,7 @@ class _DashedBorderPainter extends CustomPainter {
   final double gap;
   final double borderRadius;
 
-  const _DashedBorderPainter({
-    required this.color,
-    this.strokeWidth = 1.5,
-    this.dash = 6.0,
-    this.gap = 4.0,
-    this.borderRadius = 16.0,
-  });
+  const _DashedBorderPainter({required this.color, this.strokeWidth = 1.5, this.dash = 6.0, this.gap = 4.0, this.borderRadius = 16.0});
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -313,10 +199,7 @@ class _DashedBorderPainter extends CustomPainter {
       ..strokeWidth = strokeWidth
       ..style = PaintingStyle.stroke;
 
-    final RRect rrect = RRect.fromRectAndRadius(
-      Rect.fromLTWH(0, 0, size.width, size.height),
-      Radius.circular(borderRadius),
-    );
+    final RRect rrect = RRect.fromRectAndRadius(Rect.fromLTWH(0, 0, size.width, size.height), Radius.circular(borderRadius));
 
     final Path path = Path()..addRRect(rrect);
     final Path dashPath = Path();
@@ -324,10 +207,7 @@ class _DashedBorderPainter extends CustomPainter {
     for (final PathMetric metric in path.computeMetrics()) {
       double distance = 0.0;
       while (distance < metric.length) {
-        dashPath.addPath(
-          metric.extractPath(distance, distance + dash),
-          Offset.zero,
-        );
+        dashPath.addPath(metric.extractPath(distance, distance + dash), Offset.zero);
         distance += dash + gap;
       }
     }
@@ -337,10 +217,6 @@ class _DashedBorderPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _DashedBorderPainter oldDelegate) {
-    return oldDelegate.color != color ||
-        oldDelegate.strokeWidth != strokeWidth ||
-        oldDelegate.dash != dash ||
-        oldDelegate.gap != gap ||
-        oldDelegate.borderRadius != borderRadius;
+    return oldDelegate.color != color || oldDelegate.strokeWidth != strokeWidth || oldDelegate.dash != dash || oldDelegate.gap != gap || oldDelegate.borderRadius != borderRadius;
   }
 }

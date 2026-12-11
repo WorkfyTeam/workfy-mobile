@@ -1,8 +1,14 @@
+import 'dart:async';
+
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:workbridge/core/routing/app_router.dart';
 import 'package:workbridge/core/utils/app_assets.dart';
 import 'package:workbridge/core/utils/secure_storage_service.dart';
+import 'package:workbridge/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:workbridge/features/auth/presentation/bloc/auth_event.dart';
+import 'package:workbridge/features/auth/presentation/bloc/auth_state.dart';
 import 'package:workbridge/features/splash/presentation/widgets/loading_widget.dart';
 import 'package:workbridge/generated/l10n.dart';
 import 'package:workbridge/injection_container.dart';
@@ -18,10 +24,16 @@ class _SplashScreenState extends State<SplashScreen> {
   double _progress = 0.0;
   int _loadingState = 1;
   bool _showProgress = false;
+  bool _startupComplete = false;
+  Timer? _progressVisibilityTimer;
 
   @override
   void initState() {
     super.initState();
+    _progressVisibilityTimer = Timer(const Duration(milliseconds: 300), () {
+      if (!mounted || _startupComplete) return;
+      setState(() => _showProgress = true);
+    });
     _initializeApp();
   }
 
@@ -29,72 +41,65 @@ class _SplashScreenState extends State<SplashScreen> {
     try {
       final storage = sl<SecureStorageService>();
       final isFirstLaunch = await storage.isFirstLaunch();
+      final hasToken = await storage.isLoggedIn();
+      final totalSteps = 1 + (isFirstLaunch ? 1 : 0) + (hasToken ? 1 : 0);
+      var completedSteps = 1;
+
+      _updateProgress(completedSteps / totalSteps, 2);
 
       if (isFirstLaunch) {
-        if (!mounted) return;
-        setState(() => _showProgress = true);
-        await _runFirstTimeSetup(storage);
-      } else {
-        await _runFastLaunch(storage);
+        await storage.setFirstLaunchCompleted();
+        completedSteps++;
+        _updateProgress(completedSteps / totalSteps, 2);
       }
+
+      var isAuthenticated = false;
+      if (hasToken) {
+        _updateProgress(completedSteps / totalSteps, 3);
+        isAuthenticated = await _requestCurrentUser();
+        completedSteps++;
+        _updateProgress(completedSteps / totalSteps, 3);
+      }
+
+      _navigateNext(isAuthenticated: isAuthenticated);
     } catch (_) {
+      _progressVisibilityTimer?.cancel();
       if (!mounted) return;
-      _navigateNext(hasToken: false);
+      context.go(AppRoutes.login);
     }
   }
 
-  /// Full Initialize for first app launch
-  Future<void> _runFirstTimeSetup(SecureStorageService storage) async {
-    // 1. Initialize Local Storage
-    await Future.delayed(const Duration(milliseconds: 400));
+  Future<bool> _requestCurrentUser() async {
+    final authBloc = context.read<AuthBloc>();
+    final result = authBloc.stream.firstWhere((state) => state is AuthAuthenticated || state is AuthFailure);
+    authBloc.add(const AuthCurrentUserRequested());
+    final state = await result;
+    return state is AuthAuthenticated;
+  }
+
+  void _updateProgress(double progress, int loadingState) {
     if (!mounted) return;
     setState(() {
-      _progress = 0.35;
-      _loadingState = 2;
+      _progress = progress;
+      _loadingState = loadingState;
     });
+  }
 
-    // 2. Validate Session
-    final isLoggedIn = await storage.isLoggedIn();
-    await Future.delayed(const Duration(milliseconds: 400));
-
+  void _navigateNext({required bool isAuthenticated}) {
+    _progressVisibilityTimer?.cancel();
     if (!mounted) return;
     setState(() {
-      _progress = 0.75;
-      _loadingState = 3;
-    });
-
-    // 3. Complete Initialization & Save State
-    await storage.setFirstLaunchCompleted();
-    if (!mounted) return;
-    setState(() {
+      _startupComplete = true;
       _progress = 1.0;
       _loadingState = 4;
     });
-
-    await Future.delayed(const Duration(milliseconds: 300));
-    if (!mounted) return;
-    _navigateNext(hasToken: isLoggedIn);
+    context.go(isAuthenticated ? AppRoutes.home : AppRoutes.login);
   }
 
-  /// Fast startup without loading bar (350ms)
-  Future<void> _runFastLaunch(SecureStorageService storage) async {
-    final results = await Future.wait([
-      storage.isLoggedIn(),
-      Future.delayed(const Duration(milliseconds: 350)),
-    ]);
-
-    if (!mounted) return;
-    final isLoggedIn = results[0] as bool;
-    _navigateNext(hasToken: isLoggedIn);
-  }
-
-  void _navigateNext({required bool hasToken}) {
-    if (!mounted) return;
-    if (hasToken) {
-      context.go(AppRoutes.home);
-    } else {
-      context.go(AppRoutes.login);
-    }
+  @override
+  void dispose() {
+    _progressVisibilityTimer?.cancel();
+    super.dispose();
   }
 
   String _getLoadingLabel(S l10n) {
@@ -127,14 +132,7 @@ class _SplashScreenState extends State<SplashScreen> {
               children: [
                 const Spacer(flex: 2),
                 Center(
-                  child: Image.asset(
-                    AppAssets.appIconDotNoBG,
-                    height: 172,
-                    width: 172,
-                    fit: BoxFit.contain,
-                    alignment: Alignment.center,
-                    semanticLabel: l10n.appName,
-                  ),
+                  child: Image.asset(AppAssets.appIconDotNoBG, height: 172, width: 172, fit: BoxFit.contain, alignment: Alignment.center, semanticLabel: l10n.appName),
                 ),
                 const Spacer(flex: 2),
                 SizedBox(
@@ -142,12 +140,7 @@ class _SplashScreenState extends State<SplashScreen> {
                   child: AnimatedOpacity(
                     opacity: _showProgress ? 1.0 : 0.0,
                     duration: const Duration(milliseconds: 250),
-                    child: _showProgress
-                        ? LoadingWidget(
-                            loadingState: _progress,
-                            loadingLabel: _getLoadingLabel(l10n),
-                          )
-                        : const SizedBox.shrink(),
+                    child: _showProgress ? LoadingWidget(loadingState: _progress, loadingLabel: _getLoadingLabel(l10n)) : const SizedBox.shrink(),
                   ),
                 ),
               ],

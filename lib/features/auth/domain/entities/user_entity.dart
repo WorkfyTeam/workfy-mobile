@@ -10,24 +10,8 @@ class UserEntity extends Equatable {
   final bool isVerified;
   final DateTime createdAt;
 
-  const UserEntity({
-    required this.id,
-    required this.email,
-    required this.firstName,
-    required this.lastName,
-    required this.role,
-    required this.isVerified,
-    required this.createdAt,
-  });
+  const UserEntity({required this.id, required this.email, required this.firstName, required this.lastName, required this.role, required this.isVerified, required this.createdAt});
 
   @override
-  List<Object?> get props => [
-        id,
-        email,
-        firstName,
-        lastName,
-        role,
-        isVerified,
-        createdAt,
-      ];
+  List<Object?> get props => [id, email, firstName, lastName, role, isVerified, createdAt];
 }

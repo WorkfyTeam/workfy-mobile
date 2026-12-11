@@ -40,10 +40,10 @@ class AuthFailure extends AuthState {
 }
 
 class EmailChecked extends AuthState {
-  final bool exists;
+  final bool emailExist;
 
-  const EmailChecked(this.exists);
+  const EmailChecked(this.emailExist);
 
   @override
-  List<Object?> get props => [exists];
+  List<Object?> get props => [emailExist];
 }

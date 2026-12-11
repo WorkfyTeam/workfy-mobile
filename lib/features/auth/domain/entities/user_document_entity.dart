@@ -9,22 +9,8 @@ class UserDocumentEntity extends Equatable {
   final DateTime uploadedAt;
   final DateTime? reviewedAt;
 
-  const UserDocumentEntity({
-    required this.id,
-    required this.documentType,
-    required this.status,
-    this.rejectionReason,
-    required this.uploadedAt,
-    this.reviewedAt,
-  });
+  const UserDocumentEntity({required this.id, required this.documentType, required this.status, this.rejectionReason, required this.uploadedAt, this.reviewedAt});
 
   @override
-  List<Object?> get props => [
-        id,
-        documentType,
-        status,
-        rejectionReason,
-        uploadedAt,
-        reviewedAt,
-      ];
+  List<Object?> get props => [id, documentType, status, rejectionReason, uploadedAt, reviewedAt];
 }

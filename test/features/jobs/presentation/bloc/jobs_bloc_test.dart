@@ -12,13 +12,18 @@ import 'package:workbridge/features/jobs/presentation/bloc/jobs_state.dart';
 class _StubJobRepository implements JobRepository {
   Either<Failure, List<JobEntity>> myJobsResult = const Right([]);
   Either<Failure, JobEntity>? createJobResult;
+  Either<Failure, List<SkillEntity>> skillsResult = const Right([]);
+  int getMyJobsCalls = 0;
 
   @override
   Future<Either<Failure, List<JobEntity>>> getMyJobs({
     JobStatus? status,
     int page = 1,
     int limit = 20,
-  }) async => myJobsResult;
+  }) async {
+    getMyJobsCalls++;
+    return myJobsResult;
+  }
 
   @override
   Future<Either<Failure, JobEntity>> createJob({
@@ -55,7 +60,15 @@ class _StubJobRepository implements JobRepository {
   }
 
   @override
-  Future<Either<Failure, List<JobEntity>>> getJobs({String? search}) async =>
+  Future<Either<Failure, List<SkillEntity>>> getSkills({String? category}) async =>
+      skillsResult;
+
+  @override
+  Future<Either<Failure, List<JobEntity>>> getJobs({
+    String? search,
+    int page = 1,
+    int limit = 20,
+  }) async =>
       myJobsResult;
 
   @override
@@ -119,7 +132,7 @@ void main() {
         bloc.stream,
         emitsInOrder([
           const JobsLoading(),
-          JobsLoaded([job1]),
+          JobsLoaded([job1], currentPage: 1, totalJobs: 1, isMyJobsOnly: true),
         ]),
       );
 
@@ -146,4 +159,119 @@ void main() {
     await expectation;
     await bloc.close();
   });
+
+  test(
+    'JobsBloc emits [JobSkillsLoading, JobSkillsLoaded] on JobSkillsFetched success',
+    () async {
+      const skills = [
+        SkillEntity(id: 's1', name: 'Barista', category: 'Hospitality'),
+      ];
+      final repo = _StubJobRepository()..skillsResult = const Right(skills);
+      final bloc = JobsBloc(repo);
+
+      final expectation = expectLater(
+        bloc.stream,
+        emitsInOrder([
+          const JobSkillsLoading(),
+          const JobSkillsLoaded(skills),
+        ]),
+      );
+
+      bloc.add(const JobSkillsFetched());
+      await expectation;
+      await bloc.close();
+    },
+  );
+
+  test(
+    'JobsBloc emits [JobSkillsLoading, JobSkillsFailure] on JobSkillsFetched failure',
+    () async {
+      final repo = _StubJobRepository()
+        ..skillsResult = const Left(NetworkFailure('No internet'));
+      final bloc = JobsBloc(repo);
+
+      final expectation = expectLater(
+        bloc.stream,
+        emitsInOrder([
+          const JobSkillsLoading(),
+          const JobSkillsFailure(NetworkFailure('No internet')),
+        ]),
+      );
+
+      bloc.add(const JobSkillsFetched());
+      await expectation;
+      await bloc.close();
+    },
+  );
+
+  test(
+    'JobsBloc emits [JobsLoading, JobCreatedSuccess] on JobCreateRequested success',
+    () async {
+      final repo = _StubJobRepository()..createJobResult = Right(job1);
+      final bloc = JobsBloc(repo);
+
+      final expectation = expectLater(
+        bloc.stream,
+        emitsInOrder([
+          const JobsLoading(),
+          JobCreatedSuccess(job1),
+        ]),
+      );
+
+      bloc.add(
+        JobCreateRequested(
+          title: 'Flutter Developer',
+          description: 'Build cross-platform mobile apps',
+          location: 'Cairo',
+          jobType: JobType.partTime,
+          payMin: 20000,
+          payMax: 30000,
+          payPeriod: PayPeriod.month,
+          positionsCount: 1,
+          startDate: DateTime(2026, 2, 1),
+          skillIds: const ['s1'],
+        ),
+      );
+      await expectation;
+      await bloc.close();
+    },
+  );
+
+  test(
+    'JobsBloc emits [JobsLoading, JobsFailure] on JobCreateRequested 403',
+    () async {
+      final repo = _StubJobRepository()
+        ..createJobResult = const Left(
+          ServerFailure('User is not verified', statusCode: 403),
+        );
+      final bloc = JobsBloc(repo);
+
+      final expectation = expectLater(
+        bloc.stream,
+        emitsInOrder([
+          const JobsLoading(),
+          const JobsFailure(
+            ServerFailure('User is not verified', statusCode: 403),
+          ),
+        ]),
+      );
+
+      bloc.add(
+        JobCreateRequested(
+          title: 'Flutter Developer',
+          description: 'Build apps',
+          location: 'Cairo',
+          jobType: JobType.partTime,
+          payMin: 20000,
+          payMax: 30000,
+          payPeriod: PayPeriod.month,
+          positionsCount: 1,
+          startDate: DateTime(2026, 2, 1),
+          skillIds: const ['s1'],
+        ),
+      );
+      await expectation;
+      await bloc.close();
+    },
+  );
 }

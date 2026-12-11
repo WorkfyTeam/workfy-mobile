@@ -147,3 +147,32 @@ enum DocumentStatus {
 
   String toJson() => value;
 }
+
+enum ApplicationStatus {
+  applied('applied'),
+  accepted('accepted'),
+  rejected('rejected'),
+  withdrawn('withdrawn'),
+  completed('completed');
+
+  final String value;
+  const ApplicationStatus(this.value);
+
+  static ApplicationStatus fromJson(String? value) {
+    switch (value) {
+      case 'accepted':
+        return ApplicationStatus.accepted;
+      case 'rejected':
+        return ApplicationStatus.rejected;
+      case 'withdrawn':
+        return ApplicationStatus.withdrawn;
+      case 'completed':
+        return ApplicationStatus.completed;
+      case 'applied':
+      default:
+        return ApplicationStatus.applied;
+    }
+  }
+
+  String toJson() => value;
+}

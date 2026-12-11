@@ -7,14 +7,7 @@ class PathOptionCard extends StatelessWidget {
   final bool isSelected;
   final VoidCallback onTap;
 
-  const PathOptionCard({
-    super.key,
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.isSelected,
-    required this.onTap,
-  });
+  const PathOptionCard({super.key, required this.icon, required this.title, required this.subtitle, required this.isSelected, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -28,31 +21,18 @@ class PathOptionCard extends StatelessWidget {
         width: double.infinity,
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 45),
         decoration: BoxDecoration(
-          color: isSelected
-              ? colors.surfaceContainer
-              : colors.surfaceContainerLowest,
+          color: isSelected ? colors.surfaceContainer : colors.surfaceContainerLowest,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-            color: isSelected ? colors.primary : colors.outlineVariant,
-            width: isSelected ? 1.5 : 1.0,
-          ),
+          border: Border.all(color: isSelected ? colors.primary : colors.outlineVariant, width: isSelected ? 1.5 : 1.0),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(icon, size: 48, color: colors.primary),
             const SizedBox(height: 12),
-            Text(
-              title,
-              style: textTheme.headlineSmall,
-              textAlign: TextAlign.center,
-            ),
+            Text(title, style: textTheme.headlineSmall, textAlign: TextAlign.center),
             const SizedBox(height: 6),
-            Text(
-              subtitle,
-              textAlign: TextAlign.center,
-              style: textTheme.bodyMedium,
-            ),
+            Text(subtitle, textAlign: TextAlign.center, style: textTheme.bodyMedium),
           ],
         ),
       ),

@@ -13,26 +13,8 @@ class SeekerProfileEntity extends Equatable {
   final List<AvailabilityEntity> availability;
   final List<SkillEntity> skills;
 
-  const SeekerProfileEntity({
-    required this.userId,
-    required this.firstName,
-    required this.lastName,
-    this.bio,
-    this.location,
-    required this.jobPreferences,
-    required this.availability,
-    required this.skills,
-  });
+  const SeekerProfileEntity({required this.userId, required this.firstName, required this.lastName, this.bio, this.location, required this.jobPreferences, required this.availability, required this.skills});
 
   @override
-  List<Object?> get props => [
-        userId,
-        firstName,
-        lastName,
-        bio,
-        location,
-        jobPreferences,
-        availability,
-        skills,
-      ];
+  List<Object?> get props => [userId, firstName, lastName, bio, location, jobPreferences, availability, skills];
 }

@@ -14,6 +14,11 @@ import 'package:workbridge/features/complete_profile_details/data/datasources/pr
 import 'package:workbridge/features/complete_profile_details/data/repositories/profile_repository_impl.dart';
 import 'package:workbridge/features/complete_profile_details/domain/repositories/profile_repository.dart';
 import 'package:workbridge/features/complete_profile_details/presentation/bloc/complete_profile_bloc.dart';
+import 'package:workbridge/features/profile/presentation/bloc/profile_bloc.dart';
+import 'package:workbridge/features/applications/data/datasources/applications_remote_data_source.dart';
+import 'package:workbridge/features/applications/data/repositories/applications_repository_impl.dart';
+import 'package:workbridge/features/applications/domain/repositories/applications_repository.dart';
+import 'package:workbridge/features/applications/presentation/bloc/applications_bloc.dart';
 import 'package:workbridge/features/jobs/data/datasources/job_remote_data_source.dart';
 import 'package:workbridge/features/jobs/data/repositories/job_repository_impl.dart';
 import 'package:workbridge/features/jobs/domain/repositories/job_repository.dart';
@@ -26,13 +31,9 @@ Future<void> init() async {
   final sharedPreferences = await SharedPreferences.getInstance();
   sl.registerLazySingleton(() => sharedPreferences);
 
-  sl.registerLazySingleton<FlutterSecureStorage>(
-    () => const FlutterSecureStorage(aOptions: AndroidOptions()),
-  );
+  sl.registerLazySingleton<FlutterSecureStorage>(() => const FlutterSecureStorage(aOptions: AndroidOptions()));
 
-  sl.registerLazySingleton<SecureStorageService>(
-    () => SecureStorageService(storage: sl()),
-  );
+  sl.registerLazySingleton<SecureStorageService>(() => SecureStorageService(storage: sl()));
 
   sl.registerLazySingleton<Dio>(() => Dio());
 
@@ -43,31 +44,23 @@ Future<void> init() async {
   sl.registerFactory<ThemeCubit>(() => ThemeCubit(sl()));
 
   //! Features - Auth
-  sl.registerLazySingleton<AuthRemoteDataSource>(
-    () => AuthRemoteDataSourceImpl(sl(), sl()),
-  );
-  sl.registerLazySingleton<AuthRepository>(
-    () => AuthRepositoryImpl(sl(), sl()),
-  );
+  sl.registerLazySingleton<AuthRemoteDataSource>(() => AuthRemoteDataSourceImpl(sl(), sl()));
+  sl.registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(sl(), sl()));
   sl.registerFactory<AuthBloc>(() => AuthBloc(sl()));
 
   //! Features - Profile & Onboarding
-  sl.registerLazySingleton<ProfileRemoteDataSource>(
-    () => ProfileRemoteDataSourceImpl(sl()),
-  );
-  sl.registerLazySingleton<ProfileRepository>(
-    () => ProfileRepositoryImpl(sl()),
-  );
-  sl.registerFactory<CompleteProfileBloc>(
-    () => CompleteProfileBloc(sl()),
-  );
+  sl.registerLazySingleton<ProfileRemoteDataSource>(() => ProfileRemoteDataSourceImpl(sl()));
+  sl.registerLazySingleton<ProfileRepository>(() => ProfileRepositoryImpl(sl()));
+  sl.registerFactory<CompleteProfileBloc>(() => CompleteProfileBloc(sl()));
+  sl.registerFactory<ProfileBloc>(() => ProfileBloc(sl()));
 
   //! Features - Jobs
-  sl.registerLazySingleton<JobRemoteDataSource>(
-    () => JobRemoteDataSourceImpl(sl()),
-  );
-  sl.registerLazySingleton<JobRepository>(
-    () => JobRepositoryImpl(sl()),
-  );
+  sl.registerLazySingleton<JobRemoteDataSource>(() => JobRemoteDataSourceImpl(sl()));
+  sl.registerLazySingleton<JobRepository>(() => JobRepositoryImpl(sl()));
   sl.registerFactory<JobsBloc>(() => JobsBloc(sl()));
+
+  //! Features - Applications
+  sl.registerLazySingleton<ApplicationsRemoteDataSource>(() => ApplicationsRemoteDataSourceImpl(sl()));
+  sl.registerLazySingleton<ApplicationsRepository>(() => ApplicationsRepositoryImpl(sl()));
+  sl.registerFactory<ApplicationsBloc>(() => ApplicationsBloc(sl()));
 }

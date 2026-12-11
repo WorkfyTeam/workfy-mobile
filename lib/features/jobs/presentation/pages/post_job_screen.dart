@@ -1,17 +1,29 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:workbridge/core/enums/enums.dart';
 import 'package:workbridge/core/errors/failures.dart';
 import 'package:workbridge/core/routing/app_router.dart';
+import 'package:workbridge/core/theme/theme_extension.dart';
 import 'package:workbridge/core/widgets/app_button.dart';
+import 'package:workbridge/core/widgets/app_choice_chip.dart';
+import 'package:workbridge/core/widgets/app_dropdown_form_field.dart';
 import 'package:workbridge/core/widgets/app_text_field.dart';
+import 'package:workbridge/core/widgets/failure_bottom_sheet.dart';
+import 'package:workbridge/core/widgets/field_label.dart';
+import 'package:workbridge/core/widgets/positions_stepper_field.dart';
+import 'package:workbridge/core/widgets/section_title.dart';
+import 'package:workbridge/core/widgets/skills_section.dart';
 import 'package:workbridge/features/auth/domain/entities/skill_entity.dart';
-import 'package:workbridge/features/complete_profile_details/domain/repositories/profile_repository.dart';
+import 'package:workbridge/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:workbridge/features/auth/presentation/bloc/auth_state.dart';
+import 'package:workbridge/features/auth/presentation/pages/signup/steps/choose_path_step.dart';
+import 'package:workbridge/features/jobs/data/models/create_job_request.dart';
 import 'package:workbridge/features/jobs/presentation/bloc/jobs_bloc.dart';
 import 'package:workbridge/features/jobs/presentation/bloc/jobs_event.dart';
 import 'package:workbridge/features/jobs/presentation/bloc/jobs_state.dart';
-import 'package:workbridge/injection_container.dart';
+import 'package:workbridge/generated/l10n.dart';
 
 class PostJobScreen extends StatefulWidget {
   const PostJobScreen({super.key});
@@ -23,116 +35,119 @@ class PostJobScreen extends StatefulWidget {
 class _PostJobScreenState extends State<PostJobScreen> {
   final _formKey = GlobalKey<FormState>();
   final _titleController = TextEditingController();
+  final _descriptionController = TextEditingController();
   final _locationController = TextEditingController();
   final _payMinController = TextEditingController();
   final _payMaxController = TextEditingController();
-  final _descriptionController = TextEditingController();
+  final _positionsController = TextEditingController(text: '1');
+  final _startDateController = TextEditingController();
+  final _endDateController = TextEditingController();
 
   JobType _jobType = JobType.partTime;
   PayPeriod _payPeriod = PayPeriod.month;
   int _positionsCount = 1;
-  final DateTime _startDate = DateTime.now();
+  DateTime _startDate = DateUtils.dateOnly(DateTime.now());
   DateTime? _endDate;
 
-  List<SkillEntity> _availableSkills = [];
-  final List<SkillEntity> _selectedSkills = [];
+  List<SkillEntity> _availableSkills = const [];
+  bool _isLoadingSkills = false;
+  Failure? _skillsFailure;
+  final Set<String> _selectedSkillIds = <String>{};
 
   @override
   void initState() {
     super.initState();
-    _loadSkills();
+    _startDateController.text = CreateJobRequest.formatDate(_startDate);
+    _fetchSkills();
   }
 
-  Future<void> _loadSkills() async {
-    final result = await sl<ProfileRepository>().getSkills();
-    result.fold(
-      (failure) {},
-      (skills) {
-        if (mounted) {
-          setState(() {
-            _availableSkills = skills;
-          });
-        }
-      },
-    );
+  void _fetchSkills() {
+    context.read<JobsBloc>().add(const JobSkillsFetched());
   }
 
   @override
   void dispose() {
     _titleController.dispose();
+    _descriptionController.dispose();
     _locationController.dispose();
     _payMinController.dispose();
     _payMaxController.dispose();
-    _descriptionController.dispose();
+    _positionsController.dispose();
+    _startDateController.dispose();
+    _endDateController.dispose();
     super.dispose();
   }
 
-  void _publishJob() {
+  void _goToDocumentUpload() {
+    context.push('${AppRoutes.completeProfileDetails}?step=1', extra: UserPath.hire);
+  }
+
+  Future<void> _pickStartDate() async {
+    final today = DateUtils.dateOnly(DateTime.now());
+    final firstDate = _startDate.isBefore(today) ? _startDate : today;
+    final picked = await showDatePicker(context: context, initialDate: _startDate, firstDate: firstDate, lastDate: DateTime(today.year + 5, 12, 31));
+    if (picked == null || !mounted) return;
+    final normalized = DateUtils.dateOnly(picked);
+    setState(() {
+      _startDate = normalized;
+      _startDateController.text = CreateJobRequest.formatDate(normalized);
+    });
+  }
+
+  Future<void> _pickEndDate() async {
+    final initial = _endDate != null && !_endDate!.isBefore(_startDate) ? _endDate! : _startDate;
+    final picked = await showDatePicker(context: context, initialDate: initial, firstDate: _startDate, lastDate: DateTime(_startDate.year + 5, 12, 31));
+    if (picked == null || !mounted) return;
+    final normalized = DateUtils.dateOnly(picked);
+    setState(() {
+      _endDate = normalized;
+      _endDateController.text = CreateJobRequest.formatDate(normalized);
+    });
+  }
+
+  void _clearEndDate() {
+    setState(() {
+      _endDate = null;
+      _endDateController.clear();
+    });
+  }
+
+  void _updatePositionsCount(int next) {
+    final clamped = next < 1 ? 1 : next;
+    setState(() {
+      _positionsCount = clamped;
+      _positionsController.text = clamped.toString();
+      _positionsController.selection = TextSelection.collapsed(offset: _positionsController.text.length);
+    });
+  }
+
+  void _submitJob() {
+    FocusScope.of(context).unfocus();
     if (!_formKey.currentState!.validate()) return;
 
-    if (_selectedSkills.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please select at least 1 skill')),
-      );
-      return;
-    }
+    final payMin = double.parse(_payMinController.text.trim());
+    final payMax = double.parse(_payMaxController.text.trim());
+    final positions = int.tryParse(_positionsController.text.trim()) ?? _positionsCount;
 
-    final payMin = double.tryParse(_payMinController.text.trim()) ?? 0.0;
-    final payMax = double.tryParse(_payMaxController.text.trim()) ?? payMin;
-
-    if (payMax < payMin) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Pay Max must be greater than or equal to Pay Min')),
-      );
-      return;
-    }
-
-    if (_endDate != null && _endDate!.isBefore(_startDate)) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('End Date must be on or after Start Date')),
-      );
-      return;
-    }
-
-    final skillIds = _selectedSkills.map((s) => s.id).toList();
-
-    context.read<JobsBloc>().add(
-          JobCreateRequested(
-            title: _titleController.text.trim(),
-            description: _descriptionController.text.trim(),
-            location: _locationController.text.trim(),
-            jobType: _jobType,
-            payMin: payMin,
-            payMax: payMax,
-            payPeriod: _payPeriod,
-            positionsCount: _positionsCount,
-            startDate: _startDate,
-            endDate: _endDate,
-            skillIds: skillIds,
-          ),
-        );
+    context.read<JobsBloc>().add(JobCreateRequested(title: _titleController.text.trim(), description: _descriptionController.text.trim(), location: _locationController.text.trim(), jobType: _jobType, payMin: payMin, payMax: payMax, payPeriod: _payPeriod, positionsCount: positions, startDate: _startDate, endDate: _endDate, skillIds: _selectedSkillIds.toList()));
   }
 
   void _showUnverifiedDialog() {
-    showDialog(
+    final l10n = S.of(context);
+    showDialog<void>(
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: const Text('Account Verification Required'),
-          content: const Text(
-            'Your business account is not verified yet. To post jobs, please upload your verification documents.',
-          ),
+          title: Text(l10n.verificationRequiredTitle),
+          content: Text(l10n.verificationRequiredDialogMessage),
           actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(dialogContext),
-              child: const Text('Cancel'),
-            ),
+            TextButton(onPressed: () => Navigator.pop(dialogContext), child: Text(l10n.cancel)),
             ElevatedButton(
               onPressed: () {
                 Navigator.pop(dialogContext);
-                context.push(AppRoutes.completeProfileDetails);
+                _goToDocumentUpload();
               },
-              child: const Text('Upload Documents'),
+              child: Text(l10n.uploadDocumentsAction),
             ),
           ],
         );
@@ -140,353 +155,447 @@ class _PostJobScreenState extends State<PostJobScreen> {
     );
   }
 
-  void _showSkillPicker() {
-    showModalBottomSheet<void>(
-      context: context,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      builder: (sheetContext) {
-        return Container(
-          padding: const EdgeInsets.symmetric(vertical: 16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 40,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: Theme.of(context).colorScheme.outlineVariant,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                'Select Required Skills',
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
-              ),
-              const SizedBox(height: 12),
-              const Divider(),
-              Expanded(
-                child: ListView.builder(
-                  itemCount: _availableSkills.length,
-                  itemBuilder: (context, index) {
-                    final skill = _availableSkills[index];
-                    final isSelected = _selectedSkills.any((s) => s.id == skill.id);
-                    return ListTile(
-                      title: Text(skill.name),
-                      trailing: isSelected
-                          ? const Icon(
-                              Icons.check_circle_rounded,
-                              color: Colors.green,
-                            )
-                          : null,
-                      onTap: () {
-                        setState(() {
-                          if (isSelected) {
-                            _selectedSkills.removeWhere((s) => s.id == skill.id);
-                          } else {
-                            _selectedSkills.add(skill);
-                          }
-                        });
-                        Navigator.pop(sheetContext);
+  String _jobTypeLabel(JobType type, S l10n) {
+    switch (type) {
+      case JobType.partTime:
+        return l10n.jobTypePartTime;
+      case JobType.temp:
+        return l10n.jobTypeTemp;
+      case JobType.side:
+        return l10n.jobTypeSide;
+      case JobType.informalFullTime:
+        return l10n.jobTypeInformalFullTime;
+    }
+  }
+
+  String _payPeriodLabel(PayPeriod period, S l10n) {
+    switch (period) {
+      case PayPeriod.hour:
+        return l10n.payPeriodHour;
+      case PayPeriod.day:
+        return l10n.payPeriodDay;
+      case PayPeriod.week:
+        return l10n.payPeriodWeek;
+      case PayPeriod.month:
+        return l10n.payPeriodMonth;
+      case PayPeriod.project:
+        return l10n.payPeriodProject;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = S.of(context);
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return BlocConsumer<JobsBloc, JobsState>(
+      listener: (context, state) {
+        if (state is JobSkillsLoading) {
+          setState(() {
+            _isLoadingSkills = true;
+            _skillsFailure = null;
+          });
+        } else if (state is JobSkillsLoaded) {
+          setState(() {
+            _isLoadingSkills = false;
+            _skillsFailure = null;
+            _availableSkills = state.skills;
+          });
+        } else if (state is JobSkillsFailure) {
+          setState(() {
+            _isLoadingSkills = false;
+            _skillsFailure = state.failure;
+          });
+        } else if (state is JobCreatedSuccess) {
+          context.read<JobsBloc>().add(const MyJobsFetched());
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.jobPostedSuccess)));
+          context.pop();
+        } else if (state is JobsFailure) {
+          final failure = state.failure;
+          if (failure is ServerFailure && failure.statusCode == 403) {
+            _showUnverifiedDialog();
+            return;
+          }
+          showFailureBottomSheet(context, failure);
+        }
+      },
+      builder: (context, state) {
+        final isSubmitting = state is JobsLoading;
+
+        return Scaffold(
+          appBar: AppBar(title: Text(l10n.postAJob), centerTitle: false),
+          body: SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // 1. Verification Status Banner
+                    BlocBuilder<AuthBloc, AuthState>(
+                      builder: (context, authState) {
+                        if (authState is AuthAuthenticated && !authState.user.isVerified) {
+                          return Padding(
+                            padding: const EdgeInsets.only(bottom: 16),
+                            child: _VerificationWarningBanner(title: l10n.verificationRequiredTitle, message: l10n.verificationRequiredBannerMessage, actionLabel: l10n.uploadDocumentsAction, onPressed: isSubmitting ? null : _goToDocumentUpload),
+                          );
+                        }
+                        return const SizedBox.shrink();
                       },
-                    );
-                  },
+                    ),
+
+                    // Hero Header Card
+                    Container(
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(color: colors.primaryContainer, borderRadius: BorderRadius.circular(20)),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 52,
+                            height: 52,
+                            decoration: BoxDecoration(color: colors.surface.withValues(alpha: 0.85), borderRadius: BorderRadius.circular(16)),
+                            child: Icon(Icons.person_search_rounded, color: colors.primary, size: 28),
+                          ),
+                          const SizedBox(width: 14),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(l10n.findYourNextGreatHire, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+                                const SizedBox(height: 4),
+                                Text(l10n.shareDetailsAndReachCandidates, style: theme.textTheme.bodySmall?.copyWith(color: colors.onPrimaryContainer)),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+
+                    // 2. Basic Info Section
+                    SectionTitle(title: l10n.basicInfoSection),
+                    const SizedBox(height: 14),
+
+                    AppTextField(
+                      label: l10n.jobTitle,
+                      hint: l10n.jobTitleHint,
+                      controller: _titleController,
+                      isRequired: true,
+                      enabled: !isSubmitting,
+                      textInputAction: TextInputAction.next,
+                      validator: (val) {
+                        if (val == null || val.trim().length < 3) {
+                          return l10n.jobTitleMinLengthError;
+                        }
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: 16),
+
+                    FieldLabel(label: l10n.jobTypeLabel, isRequired: true),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: JobType.values.map((type) {
+                        final isSelected = _jobType == type;
+                        return AppChoiceChip(
+                          label: Text(_jobTypeLabel(type, l10n)),
+                          selected: isSelected,
+                          enabled: !isSubmitting,
+                          onSelected: (selected) {
+                            if (selected) {
+                              setState(() => _jobType = type);
+                            }
+                          },
+                        );
+                      }).toList(),
+                    ),
+                    const SizedBox(height: 16),
+
+                    AppTextField(
+                      label: l10n.jobDescription,
+                      hint: l10n.jobDescriptionHint,
+                      controller: _descriptionController,
+                      isRequired: true,
+                      enabled: !isSubmitting,
+                      minLines: 4,
+                      maxLines: 6,
+                      validator: (val) {
+                        if (val == null || val.trim().isEmpty) {
+                          return l10n.jobDescriptionRequiredError;
+                        }
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: 16),
+
+                    AppTextField(
+                      label: l10n.locationLabel,
+                      hint: l10n.locationHint,
+                      controller: _locationController,
+                      isRequired: true,
+                      enabled: !isSubmitting,
+                      textInputAction: TextInputAction.next,
+                      prefixIcon: const Icon(Icons.location_on_outlined),
+                      validator: (val) {
+                        if (val == null || val.trim().isEmpty) {
+                          return l10n.locationRequiredError;
+                        }
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: 24),
+
+                    // 3. Required Skills Section
+                    FieldLabel(label: l10n.requiredSkillsSection, isRequired: true),
+                    const SizedBox(height: 10),
+                    SkillsSection(
+                      availableSkills: _availableSkills,
+                      selectedSkillIds: _selectedSkillIds,
+                      isLoading: _isLoadingSkills,
+                      failure: _skillsFailure,
+                      enabled: !isSubmitting,
+                      onRetry: _fetchSkills,
+                      onChanged: (updated) {
+                        setState(() {
+                          _selectedSkillIds.clear();
+                          _selectedSkillIds.addAll(updated);
+                        });
+                      },
+                      validator: (_) {
+                        if (_selectedSkillIds.isEmpty) {
+                          return l10n.selectAtLeastOneSkill;
+                        }
+                        return null;
+                      },
+                      defaultErrorMessage: l10n.skillsLoadFailed,
+                      noSkillsMessage: l10n.noSkillsAvailable,
+                      retryLabel: l10n.retry,
+                    ),
+                    const SizedBox(height: 24),
+
+                    // 4. Compensation & Positions Section
+                    SectionTitle(title: l10n.compensationAndPositionsSection),
+                    const SizedBox(height: 14),
+
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: AppTextField(
+                            label: l10n.payMinLabel,
+                            hint: l10n.payMinHint,
+                            controller: _payMinController,
+                            isRequired: true,
+                            enabled: !isSubmitting,
+                            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                            textInputAction: TextInputAction.next,
+                            inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}'))],
+                            validator: (val) {
+                              if (val == null || val.trim().isEmpty) {
+                                return l10n.errorFieldIsEmpty;
+                              }
+                              final parsed = double.tryParse(val.trim());
+                              if (parsed == null) {
+                                return l10n.enterValidNumberError;
+                              }
+                              if (parsed < 0) {
+                                return l10n.payNonNegativeError;
+                              }
+                              return null;
+                            },
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: AppTextField(
+                            label: l10n.payMaxLabel,
+                            hint: l10n.payMaxHint,
+                            controller: _payMaxController,
+                            isRequired: true,
+                            enabled: !isSubmitting,
+                            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                            textInputAction: TextInputAction.next,
+                            inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}'))],
+                            validator: (val) {
+                              if (val == null || val.trim().isEmpty) {
+                                return l10n.errorFieldIsEmpty;
+                              }
+                              final parsed = double.tryParse(val.trim());
+                              if (parsed == null) {
+                                return l10n.enterValidNumberError;
+                              }
+                              if (parsed < 0) {
+                                return l10n.payNonNegativeError;
+                              }
+                              final minVal = double.tryParse(_payMinController.text.trim());
+                              if (minVal != null && parsed < minVal) {
+                                return l10n.payMaxLessThanMinError;
+                              }
+                              return null;
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 16),
+
+                    FieldLabel(label: l10n.payPeriodLabel, isRequired: true),
+                    const SizedBox(height: 8),
+                    AppDropdownFormField<PayPeriod>(
+                      initialValue: _payPeriod,
+                      enabled: !isSubmitting,
+                      items: PayPeriod.values.map((period) {
+                        return DropdownMenuItem<PayPeriod>(value: period, child: Text(_payPeriodLabel(period, l10n)));
+                      }).toList(),
+                      onChanged: (val) {
+                        if (val != null) {
+                          setState(() => _payPeriod = val);
+                        }
+                      },
+                    ),
+                    const SizedBox(height: 16),
+
+                    FieldLabel(label: l10n.positionsCountLabel, isRequired: true),
+                    const SizedBox(height: 8),
+                    PositionsStepperField(
+                      controller: _positionsController,
+                      positionsCount: _positionsCount,
+                      enabled: !isSubmitting,
+                      onDecrement: () => _updatePositionsCount(_positionsCount - 1),
+                      onIncrement: () => _updatePositionsCount(_positionsCount + 1),
+                      onChanged: (val) {
+                        final parsed = int.tryParse(val.trim());
+                        if (parsed != null) {
+                          setState(() => _positionsCount = parsed);
+                        }
+                      },
+                      validator: (val) {
+                        final parsed = int.tryParse((val ?? '').trim());
+                        if (parsed == null || parsed < 1) {
+                          return l10n.positionsCountMinError;
+                        }
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: 24),
+
+                    // 5. Schedule Section
+                    SectionTitle(title: l10n.scheduleSection),
+                    const SizedBox(height: 14),
+
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: AppTextField(
+                            label: l10n.startDateLabel,
+                            controller: _startDateController,
+                            isRequired: true,
+                            readOnly: true,
+                            enabled: !isSubmitting,
+                            prefixIcon: const Icon(Icons.calendar_today_outlined),
+                            onTap: isSubmitting ? null : _pickStartDate,
+                            validator: (val) {
+                              if (val == null || val.trim().isEmpty) {
+                                return l10n.errorFieldIsEmpty;
+                              }
+                              return null;
+                            },
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: AppTextField(
+                            label: l10n.endDateLabel,
+                            hint: l10n.selectDateHint,
+                            controller: _endDateController,
+                            readOnly: true,
+                            enabled: !isSubmitting,
+                            prefixIcon: const Icon(Icons.event_outlined),
+                            suffixIcon: _endDate != null && !isSubmitting ? IconButton(icon: const Icon(Icons.close_rounded), tooltip: l10n.clearEndDateTooltip, onPressed: _clearEndDate) : null,
+                            onTap: isSubmitting ? null : _pickEndDate,
+                            validator: (_) {
+                              if (_endDate != null && DateUtils.dateOnly(_endDate!).isBefore(DateUtils.dateOnly(_startDate))) {
+                                return l10n.endDateBeforeStartError;
+                              }
+                              return null;
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 28),
+
+                    // 6. Submit CTA
+                    AppButton.primary(text: l10n.postJob, isLoading: isSubmitting, leadingIcon: const Icon(Icons.publish_rounded), onPressed: isSubmitting ? null : _submitJob),
+                  ],
                 ),
               ),
-            ],
+            ),
           ),
         );
       },
     );
   }
+}
+
+class _VerificationWarningBanner extends StatelessWidget {
+  final String title;
+  final String message;
+  final String actionLabel;
+  final VoidCallback? onPressed;
+
+  const _VerificationWarningBanner({required this.title, required this.message, required this.actionLabel, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final colors = theme.colorScheme;
+    final palette = theme.extension<WorkBridgeThemeExtension>()!;
 
-    return BlocListener<JobsBloc, JobsState>(
-      listener: (context, state) {
-        if (state is JobCreatedSuccess) {
-          context.pop(true);
-        } else if (state is JobsFailure) {
-          if (state.failure is ServerFailure) {
-            final serverFail = state.failure as ServerFailure;
-            if (serverFail.statusCode == 403) {
-              _showUnverifiedDialog();
-              return;
-            }
-          }
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(state.failure.message)),
-          );
-        }
-      },
-      child: Scaffold(
-        appBar: AppBar(title: const Text('Post a job'), centerTitle: false),
-        body: SafeArea(
-          child: Form(
-            key: _formKey,
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(20),
-                  decoration: BoxDecoration(
-                    color: colors.primaryContainer,
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 52,
-                        height: 52,
-                        decoration: BoxDecoration(
-                          color: colors.surface.withValues(alpha: 0.8),
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        child: Icon(
-                          Icons.person_search_rounded,
-                          color: colors.primary,
-                          size: 28,
-                        ),
-                      ),
-                      const SizedBox(width: 14),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Find your next great hire',
-                              style: theme.textTheme.titleMedium?.copyWith(
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              'Share details and reach qualified candidates.',
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: colors.onPrimaryContainer,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: palette.warningBackground,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: palette.warningBorder),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.warning_amber_rounded, color: palette.warningForeground, size: 22),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  title,
+                  style: theme.textTheme.titleSmall?.copyWith(color: palette.warningForeground, fontWeight: FontWeight.w700),
                 ),
-                const SizedBox(height: 26),
-
-                Text(
-                  'Job details',
-                  style: theme.textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 16),
-
-                // Job Title
-                AppTextField(
-                  label: 'Job title',
-                  hint: 'e.g. Product Designer',
-                  controller: _titleController,
-                  isRequired: true,
-                  textInputAction: TextInputAction.next,
-                  validator: (val) {
-                    if (val == null || val.trim().length < 3) {
-                      return 'Job title must be at least 3 characters';
-                    }
-                    return null;
-                  },
-                ),
-                const SizedBox(height: 16),
-
-                // Location
-                AppTextField(
-                  label: 'Location',
-                  hint: 'e.g. Cairo or Remote',
-                  controller: _locationController,
-                  isRequired: true,
-                  textInputAction: TextInputAction.next,
-                  validator: (val) {
-                    if (val == null || val.trim().isEmpty) {
-                      return 'Location is required';
-                    }
-                    return null;
-                  },
-                  prefixIcon: const Icon(Icons.location_on_outlined),
-                ),
-                const SizedBox(height: 16),
-
-                // Employment Type Dropdown
-                DropdownButtonFormField<JobType>(
-                  initialValue: _jobType,
-                  decoration: InputDecoration(
-                    labelText: 'Employment type',
-                    filled: true,
-                    fillColor: colors.surfaceContainer,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                  ),
-                  items: JobType.values.map((type) {
-                    return DropdownMenuItem(
-                      value: type,
-                      child: Text(type.label),
-                    );
-                  }).toList(),
-                  onChanged: (val) {
-                    if (val != null) setState(() => _jobType = val);
-                  },
-                ),
-                const SizedBox(height: 16),
-
-                // Salary / Pay Min & Pay Max
-                Row(
-                  children: [
-                    Expanded(
-                      child: AppTextField(
-                        label: 'Pay Min (EGP)',
-                        hint: 'e.g. 5000',
-                        controller: _payMinController,
-                        keyboardType: TextInputType.number,
-                        isRequired: true,
-                        validator: (val) {
-                          if (val == null || double.tryParse(val.trim()) == null) {
-                            return 'Enter valid pay min';
-                          }
-                          return null;
-                        },
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: AppTextField(
-                        label: 'Pay Max (EGP)',
-                        hint: 'e.g. 8000',
-                        controller: _payMaxController,
-                        keyboardType: TextInputType.number,
-                        isRequired: true,
-                        validator: (val) {
-                          if (val == null || double.tryParse(val.trim()) == null) {
-                            return 'Enter valid pay max';
-                          }
-                          return null;
-                        },
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-
-                // Pay Period Dropdown
-                DropdownButtonFormField<PayPeriod>(
-                  initialValue: _payPeriod,
-                  decoration: InputDecoration(
-                    labelText: 'Pay Period',
-                    filled: true,
-                    fillColor: colors.surfaceContainer,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                  ),
-                  items: PayPeriod.values.map((period) {
-                    return DropdownMenuItem(
-                      value: period,
-                      child: Text(period.label),
-                    );
-                  }).toList(),
-                  onChanged: (val) {
-                    if (val != null) setState(() => _payPeriod = val);
-                  },
-                ),
-                const SizedBox(height: 16),
-
-                // Positions Count
-                AppTextField(
-                  label: 'Open Positions Count',
-                  hint: '1',
-                  keyboardType: TextInputType.number,
-                  onChanged: (val) {
-                    final parsed = int.tryParse(val.trim());
-                    if (parsed != null && parsed >= 1) {
-                      _positionsCount = parsed;
-                    }
-                  },
-                ),
-                const SizedBox(height: 16),
-
-                // About the role (Description)
-                AppTextField(
-                  label: 'About the role',
-                  hint: 'Tell candidates what they will work on...',
-                  controller: _descriptionController,
-                  isRequired: true,
-                  minLines: 4,
-                  maxLines: 6,
-                  validator: (val) {
-                    if (val == null || val.trim().isEmpty) {
-                      return 'Description is required';
-                    }
-                    return null;
-                  },
-                ),
-                const SizedBox(height: 16),
-
-                // Skills Selection
-                Text(
-                  'Required Skills *',
-                  style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.bold),
-                ),
-                const SizedBox(height: 8),
-                if (_selectedSkills.isEmpty)
-                  Text(
-                    'No skills selected yet (minimum 1 required).',
-                    style: theme.textTheme.bodySmall?.copyWith(color: colors.error),
-                  )
-                else
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: _selectedSkills.map((skill) {
-                      return Chip(
-                        label: Text(skill.name),
-                        deleteIcon: const Icon(Icons.close, size: 18),
-                        onDeleted: () {
-                          setState(() {
-                            _selectedSkills.removeWhere((s) => s.id == skill.id);
-                          });
-                        },
-                      );
-                    }).toList(),
-                  ),
-                const SizedBox(height: 8),
-                OutlinedButton.icon(
-                  onPressed: _showSkillPicker,
-                  icon: const Icon(Icons.add_rounded),
-                  label: const Text('Add Skills'),
-                ),
-                const SizedBox(height: 24),
-
-                BlocBuilder<JobsBloc, JobsState>(
-                  builder: (context, state) {
-                    final isLoading = state is JobsLoading;
-                    return AppButton.primary(
-                      text: 'Publish job',
-                      isLoading: isLoading,
-                      leadingIcon: const Icon(Icons.add_rounded),
-                      onPressed: _publishJob,
-                    );
-                  },
-                ),
-              ],
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(message, style: theme.textTheme.bodySmall?.copyWith(color: palette.warningForeground, height: 1.4)),
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            onPressed: onPressed,
+            icon: Icon(Icons.upload_file_rounded, size: 18, color: palette.warningForeground),
+            label: Text(
+              actionLabel,
+              style: TextStyle(color: palette.warningForeground, fontWeight: FontWeight.w700),
+            ),
+            style: OutlinedButton.styleFrom(
+              side: BorderSide(color: palette.warningBorder),
+              visualDensity: VisualDensity.compact,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
             ),
           ),
-        ),
+        ],
       ),
     );
   }

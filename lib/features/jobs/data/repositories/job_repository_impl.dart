@@ -2,6 +2,7 @@ import 'package:dartz/dartz.dart';
 import 'package:workbridge/core/enums/enums.dart';
 import 'package:workbridge/core/errors/exceptions.dart';
 import 'package:workbridge/core/errors/failures.dart';
+import 'package:workbridge/features/auth/domain/entities/skill_entity.dart';
 import 'package:workbridge/features/jobs/data/datasources/job_remote_data_source.dart';
 import 'package:workbridge/features/jobs/domain/entities/job_entity.dart';
 import 'package:workbridge/features/jobs/domain/repositories/job_repository.dart';
@@ -12,90 +13,28 @@ class JobRepositoryImpl implements JobRepository {
   JobRepositoryImpl(this._remoteDataSource);
 
   @override
-  Future<Either<Failure, List<JobEntity>>> getMyJobs({
-    JobStatus? status,
-    int page = 1,
-    int limit = 20,
-  }) {
-    return _guard(
-      () => _remoteDataSource.getMyJobs(
-        status: status,
-        page: page,
-        limit: limit,
-      ),
-    );
+  Future<Either<Failure, List<JobEntity>>> getMyJobs({JobStatus? status, int page = 1, int limit = 20}) {
+    return _guard(() => _remoteDataSource.getMyJobs(status: status, page: page, limit: limit));
   }
 
   @override
-  Future<Either<Failure, JobEntity>> createJob({
-    required String title,
-    required String description,
-    required String location,
-    required JobType jobType,
-    required double payMin,
-    required double payMax,
-    required PayPeriod payPeriod,
-    required int positionsCount,
-    required DateTime startDate,
-    DateTime? endDate,
-    required List<String> skillIds,
-  }) {
-    return _guard(
-      () => _remoteDataSource.createJob(
-        title: title,
-        description: description,
-        location: location,
-        jobType: jobType,
-        payMin: payMin,
-        payMax: payMax,
-        payPeriod: payPeriod,
-        positionsCount: positionsCount,
-        startDate: startDate,
-        endDate: endDate,
-        skillIds: skillIds,
-      ),
-    );
+  Future<Either<Failure, JobEntity>> createJob({required String title, required String description, required String location, required JobType jobType, required double payMin, required double payMax, required PayPeriod payPeriod, required int positionsCount, required DateTime startDate, DateTime? endDate, required List<String> skillIds}) {
+    return _guard(() => _remoteDataSource.createJob(title: title, description: description, location: location, jobType: jobType, payMin: payMin, payMax: payMax, payPeriod: payPeriod, positionsCount: positionsCount, startDate: startDate, endDate: endDate, skillIds: skillIds));
   }
 
   @override
-  Future<Either<Failure, JobEntity>> updateJob({
-    required String id,
-    String? title,
-    String? description,
-    String? location,
-    JobType? jobType,
-    double? payMin,
-    double? payMax,
-    PayPeriod? payPeriod,
-    int? positionsCount,
-    DateTime? startDate,
-    DateTime? endDate,
-    List<String>? skillIds,
-    JobStatus? status,
-  }) {
-    return _guard(
-      () => _remoteDataSource.updateJob(
-        id: id,
-        title: title,
-        description: description,
-        location: location,
-        jobType: jobType,
-        payMin: payMin,
-        payMax: payMax,
-        payPeriod: payPeriod,
-        positionsCount: positionsCount,
-        startDate: startDate,
-        endDate: endDate,
-        skillIds: skillIds,
-        status: status,
-      ),
-    );
+  Future<Either<Failure, JobEntity>> updateJob({required String id, String? title, String? description, String? location, JobType? jobType, double? payMin, double? payMax, PayPeriod? payPeriod, int? positionsCount, DateTime? startDate, DateTime? endDate, List<String>? skillIds, JobStatus? status}) {
+    return _guard(() => _remoteDataSource.updateJob(id: id, title: title, description: description, location: location, jobType: jobType, payMin: payMin, payMax: payMax, payPeriod: payPeriod, positionsCount: positionsCount, startDate: startDate, endDate: endDate, skillIds: skillIds, status: status));
   }
 
   @override
-  Future<Either<Failure, List<JobEntity>>> getJobs({String? search}) async {
-    // TODO: Replace with GET /jobs public search endpoint when available on backend
-    return const Right([]);
+  Future<Either<Failure, List<SkillEntity>>> getSkills({String? category}) {
+    return _guard(() => _remoteDataSource.getSkills(category: category));
+  }
+
+  @override
+  Future<Either<Failure, List<JobEntity>>> getJobs({String? search, int page = 1, int limit = 20}) {
+    return _guard(() => _remoteDataSource.getJobs(search: search, page: page, limit: limit));
   }
 
   @override
@@ -115,9 +54,7 @@ class JobRepositoryImpl implements JobRepository {
     } on NetworkException catch (e) {
       return Left(NetworkFailure(e.message ?? 'Network connection error'));
     } on ServerException catch (e) {
-      return Left(
-        ServerFailure(e.message ?? 'Server error', statusCode: e.statusCode),
-      );
+      return Left(ServerFailure(e.message ?? 'Server error', statusCode: e.statusCode));
     } on CacheException catch (e) {
       return Left(CacheFailure(e.message ?? 'Cache error'));
     } catch (e) {

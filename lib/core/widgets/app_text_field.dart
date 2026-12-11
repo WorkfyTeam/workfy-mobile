@@ -60,30 +60,8 @@ class AppTextField extends StatefulWidget {
     this.onActionTap,
   });
 
-  factory AppTextField.search({
-    Key? key,
-    String hint = 'Search jobs, skills or companies...',
-    TextEditingController? controller,
-    ValueChanged<String>? onChanged,
-    ValueChanged<String>? onFieldSubmitted,
-    VoidCallback? onTap,
-    Widget? filterSuffixIcon,
-    bool readOnly = false,
-  }) {
-    return AppTextField(
-      key: key,
-      hint: hint,
-      controller: controller,
-      onChanged: onChanged,
-      onFieldSubmitted: onFieldSubmitted,
-      onTap: onTap,
-      readOnly: readOnly,
-      borderRadius: 16.0,
-      keyboardType: TextInputType.text,
-      textInputAction: TextInputAction.search,
-      prefixIcon: const Icon(Icons.search_rounded, size: 20),
-      suffixIcon: filterSuffixIcon,
-    );
+  factory AppTextField.search({Key? key, String hint = 'Search jobs, skills or companies...', TextEditingController? controller, ValueChanged<String>? onChanged, ValueChanged<String>? onFieldSubmitted, VoidCallback? onTap, Widget? filterSuffixIcon, bool readOnly = false}) {
+    return AppTextField(key: key, hint: hint, controller: controller, onChanged: onChanged, onFieldSubmitted: onFieldSubmitted, onTap: onTap, readOnly: readOnly, borderRadius: 16.0, keyboardType: TextInputType.text, textInputAction: TextInputAction.search, prefixIcon: const Icon(Icons.search_rounded, size: 20), suffixIcon: filterSuffixIcon);
   }
 
   @override
@@ -108,13 +86,7 @@ class _AppTextFieldState extends State<AppTextField> {
     final isDark = theme.brightness == Brightness.dark;
     final effectiveRadius = BorderRadius.circular(widget.borderRadius);
 
-    final fillColor = isDark
-        ? (widget.enabled
-              ? colors.surfaceContainerHigh
-              : colors.surfaceContainerLow)
-        : (widget.enabled
-              ? colors.surfaceContainer
-              : colors.surfaceContainerHigh);
+    final fillColor = isDark ? (widget.enabled ? colors.surfaceContainerHigh : colors.surfaceContainerLow) : (widget.enabled ? colors.surfaceContainer : colors.surfaceContainerHigh);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -134,11 +106,7 @@ class _AppTextFieldState extends State<AppTextField> {
                       if (widget.isRequired)
                         TextSpan(
                           text: ' *',
-                          style: TextStyle(
-                            fontFamily: 'Inter',
-                            color: palette.dangerForeground,
-                            fontWeight: FontWeight.w700,
-                          ),
+                          style: TextStyle(fontFamily: 'Inter', color: palette.dangerForeground, fontWeight: FontWeight.w700),
                         ),
                     ],
                   ),
@@ -149,13 +117,7 @@ class _AppTextFieldState extends State<AppTextField> {
                   behavior: HitTestBehavior.opaque,
                   child: Text(
                     widget.actionLabel!,
-                    style: TextStyle(
-                      fontFamily: 'Inter',
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      height: 16 / 12,
-                      color: colors.primary,
-                    ),
+                    style: TextStyle(fontFamily: 'Inter', fontSize: 12, fontWeight: FontWeight.w600, height: 16 / 12, color: colors.primary),
                   ),
                 ),
             ],
@@ -181,46 +143,19 @@ class _AppTextFieldState extends State<AppTextField> {
           onTap: widget.onTap,
           cursorColor: colors.primary,
           cursorWidth: 1.5,
-          style: textTheme.bodyLarge?.copyWith(
-            color: widget.enabled ? colors.onSurface : colors.onSurfaceVariant,
-          ),
+          style: textTheme.bodyLarge?.copyWith(color: widget.enabled ? colors.onSurface : colors.onSurfaceVariant),
           decoration: InputDecoration(
             hintText: widget.hint,
             helperText: widget.helperText,
             errorText: widget.errorText,
             filled: true,
             fillColor: fillColor,
-            hintStyle: TextStyle(
-              fontFamily: 'Inter',
-              color: colors.outline,
-              fontSize: 14,
-              fontWeight: FontWeight.w400,
-              height: 20 / 14,
-            ),
-            helperStyle: TextStyle(
-              fontFamily: 'Inter',
-              color: colors.outline,
-              fontSize: 11,
-              fontWeight: FontWeight.w500,
-            ),
-            errorStyle: TextStyle(
-              fontFamily: 'Inter',
-              color: palette.dangerForeground,
-              fontSize: 11,
-              fontWeight: FontWeight.w500,
-            ),
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 16,
-              vertical: 15,
-            ),
-            prefixIconConstraints: const BoxConstraints(
-              minWidth: 44,
-              minHeight: 44,
-            ),
-            suffixIconConstraints: const BoxConstraints(
-              minWidth: 44,
-              minHeight: 44,
-            ),
+            hintStyle: TextStyle(fontFamily: 'Inter', color: colors.outline, fontSize: 14, fontWeight: FontWeight.w400, height: 20 / 14),
+            helperStyle: TextStyle(fontFamily: 'Inter', color: colors.outline, fontSize: 11, fontWeight: FontWeight.w500),
+            errorStyle: TextStyle(fontFamily: 'Inter', color: palette.dangerForeground, fontSize: 11, fontWeight: FontWeight.w500),
+            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+            prefixIconConstraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+            suffixIconConstraints: const BoxConstraints(minWidth: 44, minHeight: 44),
             prefixIcon: widget.prefixIcon != null
                 ? IconTheme(
                     data: IconThemeData(size: 20, color: colors.outline),
@@ -229,13 +164,7 @@ class _AppTextFieldState extends State<AppTextField> {
                 : null,
             suffixIcon: widget.isPassword
                 ? IconButton(
-                    icon: Icon(
-                      _obscureText
-                          ? Icons.visibility_outlined
-                          : Icons.visibility_off_outlined,
-                      size: 20,
-                      color: colors.outline,
-                    ),
+                    icon: Icon(_obscureText ? Icons.visibility_outlined : Icons.visibility_off_outlined, size: 20, color: colors.outline),
                     splashRadius: 20,
                     onPressed: () {
                       setState(() {
@@ -263,17 +192,11 @@ class _AppTextFieldState extends State<AppTextField> {
             ),
             errorBorder: OutlineInputBorder(
               borderRadius: effectiveRadius,
-              borderSide: BorderSide(
-                color: palette.dangerForeground,
-                width: 1.0,
-              ),
+              borderSide: BorderSide(color: palette.dangerForeground, width: 1.0),
             ),
             focusedErrorBorder: OutlineInputBorder(
               borderRadius: effectiveRadius,
-              borderSide: BorderSide(
-                color: palette.dangerForeground,
-                width: 1.5,
-              ),
+              borderSide: BorderSide(color: palette.dangerForeground, width: 1.5),
             ),
             disabledBorder: OutlineInputBorder(
               borderRadius: effectiveRadius,

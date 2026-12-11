@@ -13,62 +13,27 @@ class CompleteProfileBloc extends Bloc<CompleteProfileEvent, CompleteProfileStat
     on<UploadDocumentRequested>(_onUploadDocumentRequested);
   }
 
-  Future<void> _onFetchSkillsRequested(
-    FetchSkillsRequested event,
-    Emitter<CompleteProfileState> emit,
-  ) async {
+  Future<void> _onFetchSkillsRequested(FetchSkillsRequested event, Emitter<CompleteProfileState> emit) async {
     emit(const CompleteProfileLoading());
     final result = await _profileRepository.getSkills(category: event.category);
-    result.fold(
-      (failure) => emit(CompleteProfileFailure(failure)),
-      (skills) => emit(SkillsLoaded(skills)),
-    );
+    result.fold((failure) => emit(CompleteProfileFailure(failure)), (skills) => emit(SkillsLoaded(skills)));
   }
 
-  Future<void> _onUpdateSeekerProfileRequested(
-    UpdateSeekerProfileRequested event,
-    Emitter<CompleteProfileState> emit,
-  ) async {
+  Future<void> _onUpdateSeekerProfileRequested(UpdateSeekerProfileRequested event, Emitter<CompleteProfileState> emit) async {
     emit(const CompleteProfileLoading());
-    final result = await _profileRepository.updateSeekerProfile(
-      location: event.location,
-      jobPreferences: event.jobPreferences,
-      skillIds: event.skillIds,
-    );
-    result.fold(
-      (failure) => emit(CompleteProfileFailure(failure)),
-      (seekerProfile) => emit(SeekerProfileUpdated(seekerProfile)),
-    );
+    final result = await _profileRepository.updateSeekerProfile(location: event.location, jobPreferences: event.jobPreferences, skillIds: event.skillIds);
+    result.fold((failure) => emit(CompleteProfileFailure(failure)), (seekerProfile) => emit(SeekerProfileUpdated(seekerProfile)));
   }
 
-  Future<void> _onUpdateBusinessProfileRequested(
-    UpdateBusinessProfileRequested event,
-    Emitter<CompleteProfileState> emit,
-  ) async {
+  Future<void> _onUpdateBusinessProfileRequested(UpdateBusinessProfileRequested event, Emitter<CompleteProfileState> emit) async {
     emit(const CompleteProfileLoading());
-    final result = await _profileRepository.updateBusinessProfile(
-      businessName: event.businessName,
-      industry: event.industry,
-      location: event.location,
-    );
-    result.fold(
-      (failure) => emit(CompleteProfileFailure(failure)),
-      (businessProfile) => emit(BusinessProfileUpdated(businessProfile)),
-    );
+    final result = await _profileRepository.updateBusinessProfile(businessName: event.businessName, industry: event.industry, location: event.location);
+    result.fold((failure) => emit(CompleteProfileFailure(failure)), (businessProfile) => emit(BusinessProfileUpdated(businessProfile)));
   }
 
-  Future<void> _onUploadDocumentRequested(
-    UploadDocumentRequested event,
-    Emitter<CompleteProfileState> emit,
-  ) async {
+  Future<void> _onUploadDocumentRequested(UploadDocumentRequested event, Emitter<CompleteProfileState> emit) async {
     emit(const CompleteProfileLoading());
-    final result = await _profileRepository.uploadDocument(
-      documentType: event.documentType,
-      filePath: event.filePath,
-    );
-    result.fold(
-      (failure) => emit(CompleteProfileFailure(failure)),
-      (document) => emit(DocumentUploaded(document)),
-    );
+    final result = await _profileRepository.uploadDocument(documentType: event.documentType, filePath: event.filePath);
+    result.fold((failure) => emit(CompleteProfileFailure(failure)), (document) => emit(DocumentUploaded(document)));
   }
 }

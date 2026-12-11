@@ -33,11 +33,9 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
   @override
   Future<bool> isEmailExist({required String email}) async {
-    final response = await _dioClient.post(ApiConstants.me, data: {'email': email});
-
-    final data = response.data as Map<String, dynamic>;
-
-    return data.isNotEmpty;
+    final response = await _dioClient.post(ApiConstants.emailAvailability, data: {'email': email});
+    final data = response.data;
+    return data == true || data?.toString().trim().toLowerCase() == 'true';
   }
 
   @override
