@@ -65,17 +65,17 @@ class AppRouter {
         name: 'completeProfileDetails',
         pageBuilder: (context, state) {
           final extra = state.extra;
-          UserPath role = UserPath.work;
+          UserPath role = UserPath.businessOwner;
 
           if (extra is UserPath) {
             role = extra;
           } else if (extra is Role) {
-            role = extra == Role.businessOwner ? UserPath.hire : UserPath.work;
+            role = extra == Role.businessOwner ? UserPath.jobSeeker : UserPath.businessOwner;
           } else if (extra is String) {
             if (extra == 'business_owner') {
-              role = UserPath.hire;
+              role = UserPath.jobSeeker;
             } else {
-              role = UserPath.work;
+              role = UserPath.businessOwner;
             }
           }
 

@@ -79,7 +79,7 @@ class _PostJobScreenState extends State<PostJobScreen> {
   }
 
   void _goToDocumentUpload() {
-    context.push('${AppRoutes.completeProfileDetails}?step=1', extra: UserPath.hire);
+    context.push('${AppRoutes.completeProfileDetails}?step=1', extra: UserPath.jobSeeker);
   }
 
   Future<void> _pickStartDate() async {
@@ -155,33 +155,8 @@ class _PostJobScreenState extends State<PostJobScreen> {
     );
   }
 
-  String _jobTypeLabel(JobType type, S l10n) {
-    switch (type) {
-      case JobType.partTime:
-        return l10n.jobTypePartTime;
-      case JobType.temp:
-        return l10n.jobTypeTemp;
-      case JobType.side:
-        return l10n.jobTypeSide;
-      case JobType.informalFullTime:
-        return l10n.jobTypeInformalFullTime;
-    }
-  }
-
-  String _payPeriodLabel(PayPeriod period, S l10n) {
-    switch (period) {
-      case PayPeriod.hour:
-        return l10n.payPeriodHour;
-      case PayPeriod.day:
-        return l10n.payPeriodDay;
-      case PayPeriod.week:
-        return l10n.payPeriodWeek;
-      case PayPeriod.month:
-        return l10n.payPeriodMonth;
-      case PayPeriod.project:
-        return l10n.payPeriodProject;
-    }
-  }
+  String _jobTypeLabel(JobType type, S l10n) => type.label(l10n);
+  String _payPeriodLabel(PayPeriod period, S l10n) => period.label(l10n);
 
   @override
   Widget build(BuildContext context) {

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:workbridge/core/enums/enums.dart';
+import 'package:workbridge/generated/l10n.dart';
 import 'package:workbridge/core/errors/failures.dart';
 import 'package:workbridge/core/routing/app_router.dart';
 import 'package:workbridge/core/widgets/custom_error_widget.dart';
@@ -123,6 +124,7 @@ class _OwnerJobCard extends StatelessWidget {
     final theme = Theme.of(context);
     final textTheme = theme.textTheme;
     final colors = theme.colorScheme;
+    final l10n = S.of(context);
 
     final (Color statusBg, Color statusColor, String statusLabel) = switch (job.status) {
       JobStatus.open => (Colors.green.withAlpha(30), Colors.green.shade700, 'OPEN'),
@@ -176,7 +178,7 @@ class _OwnerJobCard extends StatelessWidget {
                   const SizedBox(width: 12),
                   Icon(Icons.work_outline_rounded, size: 16, color: colors.outline),
                   const SizedBox(width: 4),
-                  Text(job.jobType.label, style: textTheme.bodySmall?.copyWith(color: colors.outline)),
+                  Text(job.jobType.label(l10n), style: textTheme.bodySmall?.copyWith(color: colors.outline)),
                 ],
               ),
               const SizedBox(height: 12),

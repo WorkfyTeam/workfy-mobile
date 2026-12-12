@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:workbridge/core/enums/enums.dart';
+import 'package:workbridge/generated/l10n.dart';
 import 'package:workbridge/core/widgets/app_button.dart';
 import 'package:workbridge/features/applications/domain/entities/application_entity.dart';
 import 'package:workbridge/features/applications/presentation/bloc/applications_bloc.dart';
@@ -77,6 +78,7 @@ class _ApplicantDetailsScreenState extends State<ApplicantDetailsScreen> {
     final theme = Theme.of(context);
     final textTheme = theme.textTheme;
     final colors = theme.colorScheme;
+    final l10n = S.of(context);
 
     final isPendingDecision = _application.status == ApplicationStatus.applied;
 
@@ -211,7 +213,7 @@ class _ApplicantDetailsScreenState extends State<ApplicantDetailsScreen> {
                   spacing: 8,
                   runSpacing: 8,
                   children: _application.applicantJobPreferences.map((pref) {
-                    return Chip(label: Text(pref.label), backgroundColor: colors.surfaceContainer, visualDensity: VisualDensity.compact);
+                    return Chip(label: Text(pref.label(l10n)), backgroundColor: colors.surfaceContainer, visualDensity: VisualDensity.compact);
                   }).toList(),
                 ),
                 const SizedBox(height: 20),

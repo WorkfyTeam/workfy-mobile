@@ -12,6 +12,7 @@ import 'package:workbridge/core/theme/theme_cubit.dart';
 import 'package:workbridge/features/applications/presentation/bloc/applications_bloc.dart';
 import 'package:workbridge/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:workbridge/features/jobs/presentation/bloc/jobs_bloc.dart';
+import 'package:workbridge/features/repairs/presentation/bloc/repairs_bloc.dart';
 import 'package:workbridge/generated/l10n.dart';
 import 'package:workbridge/injection_container.dart' as di;
 
@@ -39,6 +40,7 @@ class WorkBridgeApp extends StatelessWidget {
         BlocProvider<AuthBloc>(create: (_) => di.sl<AuthBloc>()),
         BlocProvider<JobsBloc>(create: (_) => di.sl<JobsBloc>()),
         BlocProvider<ApplicationsBloc>(create: (_) => di.sl<ApplicationsBloc>()),
+        BlocProvider<RepairsBloc>(create: (_) => di.sl<RepairsBloc>()),
       ],
       child: const _WorkBridgeMaterialApp(),
     );

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:workbridge/core/enums/enums.dart';
+import 'package:workbridge/generated/l10n.dart';
 import 'package:workbridge/core/widgets/app_button.dart';
 import 'package:workbridge/features/applications/domain/entities/application_entity.dart';
 import 'package:workbridge/features/applications/presentation/bloc/applications_bloc.dart';
@@ -64,6 +65,7 @@ class _SeekerApplicationDetailsScreenState extends State<SeekerApplicationDetail
     final theme = Theme.of(context);
     final textTheme = theme.textTheme;
     final colors = theme.colorScheme;
+    final l10n = S.of(context);
 
     final appliedDateFormatted = '${_application.appliedAt.day}/${_application.appliedAt.month}/${_application.appliedAt.year}';
     final decidedDateFormatted = _application.decidedAt != null ? '${_application.decidedAt!.day}/${_application.decidedAt!.month}/${_application.decidedAt!.year}' : null;
@@ -141,15 +143,15 @@ class _SeekerApplicationDetailsScreenState extends State<SeekerApplicationDetail
                               children: [
                                 Icon(Icons.work_outline_rounded, size: 16, color: colors.outline),
                                 const SizedBox(width: 4),
-                                Text(_application.jobType!.label, style: textTheme.bodyMedium?.copyWith(color: colors.outline)),
+                                Text(_application.jobType!.label(l10n), style: textTheme.bodyMedium?.copyWith(color: colors.outline)),
                               ],
                             ),
                         ],
                       ),
-                      if (_application.salaryText.isNotEmpty) ...[
+                      if (_application.salaryText(l10n).isNotEmpty) ...[
                         const SizedBox(height: 12),
                         Text(
-                          _application.salaryText,
+                          _application.salaryText(l10n),
                           style: textTheme.titleMedium?.copyWith(color: colors.primary, fontWeight: FontWeight.bold),
                         ),
                       ],

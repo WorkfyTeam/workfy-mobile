@@ -285,5 +285,16 @@
       }
     }
   },
-  "chatPrototype": "محادثة (تجريبية)"
+  "chatPrototype": "محادثة (تجريبية)",
+  "homeServicePathTitle": "أحتاج إلى خدمة منزلية",
+  "homeServicePathSubtitle": "انشر مشكلة صيانة في منزلك واختر الفني الأنسب لإصلاحها.",
+  "deleteAccount": "حذف الحساب",
+  "deleteAccountConfirmTitle": "حذف حسابك",
+  "deleteAccountConfirmMessage": "هل أنت متأكد من حذف حسابك نهائياً؟",
+  "allPosts": "كل المنشورات",
+  "homeServices": "خدمات منزلية",
+  "applyForRepair": "تقديم على الخدمة",
+  "repairDetails": "تفاصيل الخدمة",
+  "noRepairsPostedYet": "لا توجد خدمات منزلية أو إصلاحات حالياً.",
+  "postedBy": "تم النشر بواسطة"
 }

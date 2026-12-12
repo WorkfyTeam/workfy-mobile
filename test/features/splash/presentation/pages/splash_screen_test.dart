@@ -66,6 +66,9 @@ class _StubAuthRepository implements AuthRepository {
   Future<Either<Failure, void>> logout() => throw UnimplementedError();
 
   @override
+  Future<Either<Failure, void>> deleteAccount() => throw UnimplementedError();
+
+  @override
   Future<Either<Failure, UserEntity>> register(
     String firstName,
     String lastName,

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:workbridge/generated/l10n.dart';
 import 'package:workbridge/features/applications/domain/entities/application_entity.dart';
 import 'package:workbridge/features/applications/presentation/widgets/application_status_badge.dart';
 
@@ -13,6 +14,7 @@ class SeekerApplicationCard extends StatelessWidget {
     final theme = Theme.of(context);
     final textTheme = theme.textTheme;
     final colors = theme.colorScheme;
+    final l10n = S.of(context);
 
     final formattedDate = '${application.appliedAt.day}/${application.appliedAt.month}/${application.appliedAt.year}';
 
@@ -60,13 +62,13 @@ class SeekerApplicationCard extends StatelessWidget {
               Wrap(
                 children: [
                   if (application.jobLocation != null && application.jobLocation!.isNotEmpty) ...[Icon(Icons.location_on_outlined, size: 16, color: colors.outline), const SizedBox(width: 4), Text(application.jobLocation!, style: textTheme.bodySmall?.copyWith(color: colors.outline)), const SizedBox(width: 12)],
-                  if (application.salaryText.isNotEmpty)
+                  if (application.salaryText(l10n).isNotEmpty)
                     Row(
                       children: [
                         Icon(Icons.payments_outlined, size: 16, color: colors.primary),
                         const SizedBox(width: 4),
                         Text(
-                          application.salaryText,
+                          application.salaryText(l10n),
                           style: textTheme.bodySmall?.copyWith(color: colors.primary, fontWeight: FontWeight.w600),
                         ),
                       ],

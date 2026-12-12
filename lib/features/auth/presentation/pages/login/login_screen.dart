@@ -95,7 +95,7 @@ class _LoginViewState extends State<_LoginView> {
     return BlocConsumer<AuthBloc, AuthState>(
       listener: (context, state) {
         if (state is AuthAuthenticated) {
-          final userPath = (state.user.role == Role.businessOwner) ? UserPath.hire : UserPath.work;
+          final userPath = (state.user.role == Role.businessOwner) ? UserPath.jobSeeker : UserPath.businessOwner;
 
           context.go(AppRoutes.home, extra: userPath);
         } else if (state is AuthFailure) {

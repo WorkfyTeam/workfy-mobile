@@ -153,8 +153,8 @@ class _ApplyToJobViewState extends State<_ApplyToJobView> {
                                 spacing: 8,
                                 runSpacing: 8,
                                 children: [
-                                  _DetailChip(icon: Icons.payments_outlined, label: widget.job.salaryText),
-                                  _DetailChip(icon: Icons.access_time_rounded, label: widget.job.jobType.label),
+                                  _DetailChip(icon: Icons.payments_outlined, label: widget.job.salaryText(l10n)),
+                                  _DetailChip(icon: Icons.access_time_rounded, label: widget.job.jobType.label(l10n)),
                                   _DetailChip(icon: Icons.verified_rounded, label: widget.job.status.value.toUpperCase()),
                                 ],
                               ),

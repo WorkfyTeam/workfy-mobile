@@ -12,6 +12,7 @@ import 'package:workbridge/features/complete_profile_details/presentation/widget
 import 'package:workbridge/generated/l10n.dart';
 import 'package:workbridge/injection_container.dart';
 
+// TODO: Manage fields for each profile type
 class CompleteProfileDetails extends StatelessWidget {
   final UserPath role;
   final int initialStep;
@@ -55,7 +56,7 @@ class _CompleteProfileViewState extends State<_CompleteProfileView> {
     super.dispose();
   }
 
-  int get _totalSteps => widget.role == UserPath.work ? 3 : 2;
+  int get _totalSteps => widget.role == UserPath.businessOwner ? 3 : 2;
 
   void _goToStep(int step) {
     if (step < 0 || step >= _totalSteps) return;
@@ -140,7 +141,7 @@ class _CompleteProfileViewState extends State<_CompleteProfileView> {
                             padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 28.0),
                             child: ProfileDetailsStep(role: widget.role, onNext: _nextStep),
                           ),
-                          if (widget.role == UserPath.work)
+                          if (widget.role == UserPath.businessOwner)
                             SingleChildScrollView(
                               padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 28.0),
                               child: SkillsAndPreferences(onNext: _nextStep),

@@ -23,6 +23,10 @@ import 'package:workbridge/features/jobs/data/datasources/job_remote_data_source
 import 'package:workbridge/features/jobs/data/repositories/job_repository_impl.dart';
 import 'package:workbridge/features/jobs/domain/repositories/job_repository.dart';
 import 'package:workbridge/features/jobs/presentation/bloc/jobs_bloc.dart';
+import 'package:workbridge/features/repairs/data/datasources/repairs_remote_data_source.dart';
+import 'package:workbridge/features/repairs/data/repositories/repairs_repository_impl.dart';
+import 'package:workbridge/features/repairs/domain/repositories/repairs_repository.dart';
+import 'package:workbridge/features/repairs/presentation/bloc/repairs_bloc.dart';
 
 final sl = GetIt.instance;
 
@@ -63,4 +67,9 @@ Future<void> init() async {
   sl.registerLazySingleton<ApplicationsRemoteDataSource>(() => ApplicationsRemoteDataSourceImpl(sl()));
   sl.registerLazySingleton<ApplicationsRepository>(() => ApplicationsRepositoryImpl(sl()));
   sl.registerFactory<ApplicationsBloc>(() => ApplicationsBloc(sl()));
+
+  //! Features - Repairs
+  sl.registerLazySingleton<RepairsRemoteDataSource>(() => RepairsRemoteDataSourceImpl(sl()));
+  sl.registerLazySingleton<RepairsRepository>(() => RepairsRepositoryImpl(sl()));
+  sl.registerFactory<RepairsBloc>(() => RepairsBloc(sl()));
 }

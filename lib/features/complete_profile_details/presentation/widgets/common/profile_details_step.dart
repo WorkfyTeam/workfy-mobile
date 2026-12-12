@@ -43,7 +43,7 @@ class _ProfileDetailsStepState extends State<ProfileDetailsStep> {
   void _submitProfileDetails() {
     if (!_formKey.currentState!.validate()) return;
 
-    if (widget.role == UserPath.hire) {
+    if (widget.role == UserPath.jobSeeker) {
       context.read<CompleteProfileBloc>().add(UpdateBusinessProfileRequested(businessName: _businessNameController.text.trim(), industry: _industryController.text.trim(), location: _cityController.text.trim()));
     } else {
       context.read<CompleteProfileBloc>().add(UpdateSeekerProfileRequested(location: _cityController.text.trim()));
@@ -103,7 +103,7 @@ class _ProfileDetailsStepState extends State<ProfileDetailsStep> {
     final colors = Theme.of(context).colorScheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final fillColor = isDark ? colors.surfaceContainerHigh : colors.surfaceContainer;
-    final isBusiness = widget.role == UserPath.hire;
+    final isBusiness = widget.role == UserPath.jobSeeker;
 
     return BlocListener<CompleteProfileBloc, CompleteProfileState>(
       listener: (context, state) {

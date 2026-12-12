@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:workbridge/core/enums/enums.dart';
+import 'package:workbridge/generated/l10n.dart';
 import 'package:workbridge/features/auth/domain/entities/skill_entity.dart';
 
 class JobEntity extends Equatable {
@@ -22,8 +23,8 @@ class JobEntity extends Equatable {
 
   const JobEntity({required this.id, required this.title, required this.description, required this.location, required this.jobType, required this.payMin, required this.payMax, required this.payPeriod, required this.positionsCount, required this.startDate, this.endDate, required this.status, required this.businessName, required this.skills, required this.applicationsCount, required this.createdAt});
 
-  String get salaryText {
-    final period = payPeriod.label;
+  String salaryText(S l10n) {
+    final period = payPeriod.label(l10n);
     if (payMin == payMax) {
       return '${payMin.toStringAsFixed(0)} EGP $period';
     }

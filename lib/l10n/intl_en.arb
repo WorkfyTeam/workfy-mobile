@@ -286,5 +286,16 @@
       }
     }
   },
-  "chatPrototype": "Chat (Prototype)"
+  "chatPrototype": "Chat (Prototype)",
+  "homeServicePathTitle": "I Need a Home Service",
+  "homeServicePathSubtitle": "Post a home repair issue and choose the best technician to fix it.",
+  "deleteAccount": "Delete account",
+  "deleteAccountConfirmTitle": "Delete your account",
+  "deleteAccountConfirmMessage": "Are you sure you want to delete your account?",
+  "allPosts": "All Posts",
+  "homeServices": "Home Services",
+  "applyForRepair": "Apply for Service",
+  "repairDetails": "Service Details",
+  "noRepairsPostedYet": "No home services or repairs found.",
+  "postedBy": "Posted by"
 }

@@ -2054,6 +2054,106 @@ class S {
       args: [],
     );
   }
+
+  /// `I Need a Home Service`
+  String get homeServicePathTitle {
+    return Intl.message(
+      'I Need a Home Service',
+      name: 'homeServicePathTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Post a home repair issue and choose the best technician to fix it.`
+  String get homeServicePathSubtitle {
+    return Intl.message(
+      'Post a home repair issue and choose the best technician to fix it.',
+      name: 'homeServicePathSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete account`
+  String get deleteAccount {
+    return Intl.message(
+      'Delete account',
+      name: 'deleteAccount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete your account`
+  String get deleteAccountConfirmTitle {
+    return Intl.message(
+      'Delete your account',
+      name: 'deleteAccountConfirmTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Are you sure you want to delete your account?`
+  String get deleteAccountConfirmMessage {
+    return Intl.message(
+      'Are you sure you want to delete your account?',
+      name: 'deleteAccountConfirmMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All Posts`
+  String get allPosts {
+    return Intl.message('All Posts', name: 'allPosts', desc: '', args: []);
+  }
+
+  /// `Home Services`
+  String get homeServices {
+    return Intl.message(
+      'Home Services',
+      name: 'homeServices',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Apply for Service`
+  String get applyForRepair {
+    return Intl.message(
+      'Apply for Service',
+      name: 'applyForRepair',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Service Details`
+  String get repairDetails {
+    return Intl.message(
+      'Service Details',
+      name: 'repairDetails',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No home services or repairs found.`
+  String get noRepairsPostedYet {
+    return Intl.message(
+      'No home services or repairs found.',
+      name: 'noRepairsPostedYet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Posted by`
+  String get postedBy {
+    return Intl.message('Posted by', name: 'postedBy', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

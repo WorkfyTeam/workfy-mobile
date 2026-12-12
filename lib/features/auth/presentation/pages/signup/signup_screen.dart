@@ -20,7 +20,10 @@ class SignupScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<AuthBloc>(create: (_) => sl<AuthBloc>(), child: const _SignupView());
+    return BlocProvider<AuthBloc>(
+      create: (_) => sl<AuthBloc>(),
+      child: const _SignupView(),
+    );
   }
 }
 
@@ -39,7 +42,7 @@ class _SignupViewState extends State<_SignupView> {
   late final TextEditingController _passwordController;
 
   int _currentStep = 0;
-  UserPath? _selectedPath = UserPath.work;
+  UserPath? _selectedPath;
 
   @override
   void initState() {
@@ -63,7 +66,11 @@ class _SignupViewState extends State<_SignupView> {
   void _goToStep(int step) {
     if (step < 0 || step > 2) return;
     FocusScope.of(context).unfocus();
-    _pageController.animateToPage(step, duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
+    _pageController.animateToPage(
+      step,
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeInOut,
+    );
   }
 
   void _nextStep() {
@@ -102,16 +109,26 @@ class _SignupViewState extends State<_SignupView> {
       return;
     }
 
-    final role = _getRole(_selectedPath ?? UserPath.work);
-    context.read<AuthBloc>().add(AuthRegisterRequested(firstName: firstName, lastName: lastName, email: email, password: password, role: role));
+    final role = _getRole(_selectedPath!);
+    context.read<AuthBloc>().add(
+      AuthRegisterRequested(
+        firstName: firstName,
+        lastName: lastName,
+        email: email,
+        password: password,
+        role: role,
+      ),
+    );
   }
 
   Role _getRole(UserPath userPath) {
     switch (userPath) {
-      case UserPath.work:
+      case UserPath.businessOwner:
         return Role.jobSeeker;
-      case UserPath.hire:
+      case UserPath.jobSeeker:
         return Role.businessOwner;
+      case UserPath.homeService:
+        return Role.homeowner;
     }
   }
 
@@ -123,7 +140,7 @@ class _SignupViewState extends State<_SignupView> {
     return BlocConsumer<AuthBloc, AuthState>(
       listener: (context, state) {
         if (state is AuthAuthenticated) {
-          context.go(AppRoutes.completeProfileDetails, extra: _selectedPath ?? UserPath.work);
+          context.go(AppRoutes.completeProfileDetails, extra: _selectedPath);
         } else if (state is EmailChecked) {
           if (!state.emailExist) {
             _goToStep(2);
@@ -145,14 +162,24 @@ class _SignupViewState extends State<_SignupView> {
           child: Scaffold(
             body: SafeArea(
               child: Padding(
-                padding: const EdgeInsets.only(left: 20.0, right: 20.0, top: 20.0),
+                padding: const EdgeInsets.only(
+                  left: 20.0,
+                  right: 20.0,
+                  top: 20.0,
+                ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     SignupStepCounter(step: _currentStep),
                     const SizedBox(height: 28),
-                    Image.asset(AppAssets.appIconTextNoBG, height: 120, width: 120, fit: BoxFit.contain, semanticLabel: l10n.appName),
+                    Image.asset(
+                      AppAssets.appIconTextNoBG,
+                      height: 120,
+                      width: 120,
+                      fit: BoxFit.contain,
+                      semanticLabel: l10n.appName,
+                    ),
                     const SizedBox(height: 8),
                     Expanded(
                       child: PageView(
@@ -174,8 +201,18 @@ class _SignupViewState extends State<_SignupView> {
                             },
                             onNext: _nextStep,
                           ),
-                          EmailPasswordStep(emailController: _emailController, passwordController: _passwordController, onNext: _nextStep, isLoading: isLoading),
-                          NameStep(firstNameController: _firstNameController, lastNameController: _lastNameController, onSubmit: _handleSignup, isLoading: isLoading),
+                          EmailPasswordStep(
+                            emailController: _emailController,
+                            passwordController: _passwordController,
+                            onNext: _nextStep,
+                            isLoading: isLoading,
+                          ),
+                          NameStep(
+                            firstNameController: _firstNameController,
+                            lastNameController: _lastNameController,
+                            onSubmit: _handleSignup,
+                            isLoading: isLoading,
+                          ),
                         ],
                       ),
                     ),
@@ -185,12 +222,19 @@ class _SignupViewState extends State<_SignupView> {
                         alignment: WrapAlignment.center,
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
-                          Text("${l10n.signupScreenFooterTerms} ", style: textTheme.bodySmall),
+                          Text(
+                            "${l10n.signupScreenFooterTerms} ",
+                            style: textTheme.bodySmall,
+                          ),
                           GestureDetector(
                             onTap: () {},
                             child: Text(
                               l10n.termsOfService,
-                              style: textTheme.bodySmall?.copyWith(decoration: TextDecoration.underline, fontSize: 11, fontWeight: FontWeight.w600),
+                              style: textTheme.bodySmall?.copyWith(
+                                decoration: TextDecoration.underline,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ),
                           Text(" & ", style: textTheme.bodySmall),
@@ -198,7 +242,11 @@ class _SignupViewState extends State<_SignupView> {
                             onTap: () {},
                             child: Text(
                               l10n.privacyPolicy,
-                              style: textTheme.bodySmall?.copyWith(decoration: TextDecoration.underline, fontSize: 11, fontWeight: FontWeight.w600),
+                              style: textTheme.bodySmall?.copyWith(
+                                decoration: TextDecoration.underline,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ),
                         ],

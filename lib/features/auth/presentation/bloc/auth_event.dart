@@ -45,6 +45,9 @@ class AuthCurrentUserRequested extends AuthEvent {
   const AuthCurrentUserRequested();
 }
 
+class AuthDeleteAccountRequested extends AuthEvent {
+  const AuthDeleteAccountRequested();
+}
 class AuthLogoutRequested extends AuthEvent {
   const AuthLogoutRequested();
 }

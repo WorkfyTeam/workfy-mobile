@@ -12,6 +12,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<AuthRegisterRequested>(_onRegisterRequested);
     on<IsEmailExist>(_onEmailExist);
     on<AuthCurrentUserRequested>(_onCurrentUserRequested);
+    on<AuthDeleteAccountRequested>(_onAuthDeleteAccountRequested);
     on<AuthLogoutRequested>(_onLogoutRequested);
   }
 
@@ -43,6 +44,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     emit(const AuthLoading());
     final result = await _authRepository.getCurrentUser();
     result.fold((failure) => emit(AuthFailure(failure)), (user) => emit(AuthAuthenticated(user)));
+  }
+
+  Future<void> _onAuthDeleteAccountRequested(AuthDeleteAccountRequested event, Emitter<AuthState> emit) async {
+    emit(const AuthLoading());
+    final result = await _authRepository.deleteAccount();
+    result.fold((failure) => emit(AuthFailure(failure)), (_) => emit(const AuthUnauthenticated()));
   }
 
   Future<void> _onLogoutRequested(AuthLogoutRequested event, Emitter<AuthState> emit) async {

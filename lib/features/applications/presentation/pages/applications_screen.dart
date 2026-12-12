@@ -13,18 +13,29 @@ class ApplicationsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      bottomNavigationBar: const AppNavigationBar(),
       body: SafeArea(
-        child: BlocBuilder<AuthBloc, AuthState>(
-          builder: (context, authState) {
-            if (authState is AuthAuthenticated) {
-              if (authState.user.role == Role.businessOwner) {
-                return const OwnerJobsApplicationsView();
-              }
-              return const SeekerApplicationsView();
-            }
-            return const SeekerApplicationsView();
-          },
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: BlocBuilder<AuthBloc, AuthState>(
+                builder: (context, authState) {
+                  if (authState is AuthAuthenticated) {
+                    if (authState.user.role == Role.businessOwner) {
+                      return const OwnerJobsApplicationsView();
+                    }
+                    return const SeekerApplicationsView();
+                  }
+                  return const SeekerApplicationsView();
+                },
+              ),
+            ),
+            const Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: AppNavigationBar(),
+            ),
+          ],
         ),
       ),
     );

@@ -51,6 +51,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "addAnotherSkill": MessageLookupByLibrary.simpleMessage("أضف مهارة أخرى"),
     "allJobs": MessageLookupByLibrary.simpleMessage("جميع الوظائف"),
+    "allPosts": MessageLookupByLibrary.simpleMessage("كل المنشورات"),
     "appName": MessageLookupByLibrary.simpleMessage("WorkBridge"),
     "appPreferences": MessageLookupByLibrary.simpleMessage("تفضيلات التطبيق"),
     "appTitle": MessageLookupByLibrary.simpleMessage("منصة WorkBridge"),
@@ -63,6 +64,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "applyForPosition": MessageLookupByLibrary.simpleMessage(
       "تقدّم لهذه الوظيفة",
     ),
+    "applyForRepair": MessageLookupByLibrary.simpleMessage("تقديم على الخدمة"),
     "arabic": MessageLookupByLibrary.simpleMessage("العربية"),
     "availabilitySchedule": MessageLookupByLibrary.simpleMessage("جدول التفرغ"),
     "backToHome": MessageLookupByLibrary.simpleMessage(
@@ -112,6 +114,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "dark": MessageLookupByLibrary.simpleMessage("داكن"),
     "darkMode": MessageLookupByLibrary.simpleMessage("الوضع الليلي"),
     "dateOfBirth": MessageLookupByLibrary.simpleMessage("تاريخ الميلاد"),
+    "deleteAccount": MessageLookupByLibrary.simpleMessage("حذف الحساب"),
+    "deleteAccountConfirmMessage": MessageLookupByLibrary.simpleMessage(
+      "هل أنت متأكد من حذف حسابك نهائياً؟",
+    ),
+    "deleteAccountConfirmTitle": MessageLookupByLibrary.simpleMessage(
+      "حذف حسابك",
+    ),
     "due": MessageLookupByLibrary.simpleMessage("مستحق"),
     "editBio": MessageLookupByLibrary.simpleMessage("تعديل السيرة الذاتية"),
     "egyptPhoneCode": MessageLookupByLibrary.simpleMessage("مصر (+20)"),
@@ -168,6 +177,13 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "hirePathTitle": MessageLookupByLibrary.simpleMessage("أريد التوظيف"),
     "home": MessageLookupByLibrary.simpleMessage("الرئيسية"),
+    "homeServicePathSubtitle": MessageLookupByLibrary.simpleMessage(
+      "انشر مشكلة صيانة في منزلك واختر الفني الأنسب لإصلاحها.",
+    ),
+    "homeServicePathTitle": MessageLookupByLibrary.simpleMessage(
+      "أحتاج إلى خدمة منزلية",
+    ),
+    "homeServices": MessageLookupByLibrary.simpleMessage("خدمات منزلية"),
     "industry": MessageLookupByLibrary.simpleMessage("المجال"),
     "jobDescription": MessageLookupByLibrary.simpleMessage("الوصف الوظيفي"),
     "jobDescriptionHint": MessageLookupByLibrary.simpleMessage(
@@ -271,6 +287,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "noJobsPostedYet": MessageLookupByLibrary.simpleMessage(
       "لم تنشر أي وظائف بعد.",
     ),
+    "noRepairsPostedYet": MessageLookupByLibrary.simpleMessage(
+      "لا توجد خدمات منزلية أو إصلاحات حالياً.",
+    ),
     "noSkillsAvailable": MessageLookupByLibrary.simpleMessage(
       "لا توجد مهارات متاحة.",
     ),
@@ -326,6 +345,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "postAJob": MessageLookupByLibrary.simpleMessage("نشر وظيفة"),
     "postJob": MessageLookupByLibrary.simpleMessage("نشر الوظيفة"),
     "posted": MessageLookupByLibrary.simpleMessage("تم النشر"),
+    "postedBy": MessageLookupByLibrary.simpleMessage("تم النشر بواسطة"),
     "postedJobsAndApplicants": MessageLookupByLibrary.simpleMessage(
       "الوظائف المنشورة والمتقدمين",
     ),
@@ -346,6 +366,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "رفض المتقدم؟",
     ),
     "rememberCheckbox": MessageLookupByLibrary.simpleMessage("تذكرني"),
+    "repairDetails": MessageLookupByLibrary.simpleMessage("تفاصيل الخدمة"),
     "requiredDocuments": MessageLookupByLibrary.simpleMessage(
       "المستندات المطلوبة",
     ),

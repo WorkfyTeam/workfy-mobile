@@ -53,6 +53,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Add another skill",
     ),
     "allJobs": MessageLookupByLibrary.simpleMessage("All Jobs"),
+    "allPosts": MessageLookupByLibrary.simpleMessage("All Posts"),
     "appName": MessageLookupByLibrary.simpleMessage("WorkBridge"),
     "appPreferences": MessageLookupByLibrary.simpleMessage("App Preferences"),
     "appTitle": MessageLookupByLibrary.simpleMessage("WorkBridge Platform"),
@@ -67,6 +68,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "applyForPosition": MessageLookupByLibrary.simpleMessage(
       "Apply for this position",
     ),
+    "applyForRepair": MessageLookupByLibrary.simpleMessage("Apply for Service"),
     "arabic": MessageLookupByLibrary.simpleMessage("Arabic"),
     "availabilitySchedule": MessageLookupByLibrary.simpleMessage(
       "Availability Schedule",
@@ -114,6 +116,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "dark": MessageLookupByLibrary.simpleMessage("Dark"),
     "darkMode": MessageLookupByLibrary.simpleMessage("Dark Mode"),
     "dateOfBirth": MessageLookupByLibrary.simpleMessage("Date of Birth"),
+    "deleteAccount": MessageLookupByLibrary.simpleMessage("Delete account"),
+    "deleteAccountConfirmMessage": MessageLookupByLibrary.simpleMessage(
+      "Are you sure you want to delete your account?",
+    ),
+    "deleteAccountConfirmTitle": MessageLookupByLibrary.simpleMessage(
+      "Delete your account",
+    ),
     "due": MessageLookupByLibrary.simpleMessage("Due"),
     "editBio": MessageLookupByLibrary.simpleMessage("Edit Bio"),
     "egyptPhoneCode": MessageLookupByLibrary.simpleMessage("Egypt (+20)"),
@@ -166,6 +175,13 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "hirePathTitle": MessageLookupByLibrary.simpleMessage("I Want to Hire"),
     "home": MessageLookupByLibrary.simpleMessage("Home"),
+    "homeServicePathSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Post a home repair issue and choose the best technician to fix it.",
+    ),
+    "homeServicePathTitle": MessageLookupByLibrary.simpleMessage(
+      "I Need a Home Service",
+    ),
+    "homeServices": MessageLookupByLibrary.simpleMessage("Home Services"),
     "industry": MessageLookupByLibrary.simpleMessage("Industry"),
     "jobDescription": MessageLookupByLibrary.simpleMessage("Description"),
     "jobDescriptionHint": MessageLookupByLibrary.simpleMessage(
@@ -265,6 +281,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "noJobsPostedYet": MessageLookupByLibrary.simpleMessage(
       "No jobs posted yet.",
     ),
+    "noRepairsPostedYet": MessageLookupByLibrary.simpleMessage(
+      "No home services or repairs found.",
+    ),
     "noSkillsAvailable": MessageLookupByLibrary.simpleMessage(
       "No skills available.",
     ),
@@ -318,6 +337,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "postAJob": MessageLookupByLibrary.simpleMessage("Post a job"),
     "postJob": MessageLookupByLibrary.simpleMessage("Post Job"),
     "posted": MessageLookupByLibrary.simpleMessage("Posted"),
+    "postedBy": MessageLookupByLibrary.simpleMessage("Posted by"),
     "postedJobsAndApplicants": MessageLookupByLibrary.simpleMessage(
       "Posted Jobs & Applicants",
     ),
@@ -338,6 +358,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Reject Applicant?",
     ),
     "rememberCheckbox": MessageLookupByLibrary.simpleMessage("Remember me"),
+    "repairDetails": MessageLookupByLibrary.simpleMessage("Service Details"),
     "requiredDocuments": MessageLookupByLibrary.simpleMessage(
       "Required Documents",
     ),

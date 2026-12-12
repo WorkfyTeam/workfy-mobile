@@ -48,6 +48,9 @@ class _StubAuthRepository implements AuthRepository {
   Future<Either<Failure, void>> logout() async => const Right(null);
 
   @override
+  Future<Either<Failure, void>> deleteAccount() async => const Right(null);
+
+  @override
   Future<Either<Failure, UserEntity>> register(
     String firstName,
     String lastName,
@@ -267,7 +270,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Doc Upload Screen'), findsOneWidget);
-      expect(navigatedRole, UserPath.hire);
+      expect(navigatedRole, UserPath.jobSeeker);
       expect(navigatedStep, '1');
     },
   );

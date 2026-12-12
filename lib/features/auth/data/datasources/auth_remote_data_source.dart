@@ -12,6 +12,8 @@ abstract class AuthRemoteDataSource {
   Future<UserModel> login({required String email, required String password, bool rememberMe = false});
 
   Future<UserModel> getCurrentUser();
+
+  Future<void> deleteAccount();
 }
 
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
@@ -31,12 +33,19 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     return UserModel.fromJson(data);
   }
 
+  // TODO: Revert this after adding email check
   @override
   Future<bool> isEmailExist({required String email}) async {
-    final response = await _dioClient.post(ApiConstants.emailAvailability, data: {'email': email});
-    final data = response.data;
-    return data == true || data?.toString().trim().toLowerCase() == 'true';
+    await Future.delayed(Duration(milliseconds: 1500));
+    return false;
   }
+
+  // @override
+  // Future<bool> isEmailExist({required String email}) async {
+  //   final response = await _dioClient.post(ApiConstants.emailAvailability, data: {'email': email});
+  //   final data = response.data;
+  //   return data == true || data?.toString().trim().toLowerCase() == 'true';
+  // }
 
   @override
   Future<UserModel> login({required String email, required String password, bool rememberMe = false}) async {
@@ -53,6 +62,12 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     final response = await _dioClient.get(ApiConstants.me);
     final data = response.data as Map<String, dynamic>;
     return UserModel.fromJson(data);
+  }
+
+  @override
+  Future<void> deleteAccount() async {
+    await _dioClient.delete(ApiConstants.me);
+    await _secureStorageService.clearSession();
   }
 
   Future<void> _persistSession(Map<String, dynamic> data, {String? fallbackRole, bool rememberMe = false}) async {

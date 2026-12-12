@@ -34,6 +34,11 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  Future<Either<Failure, void>> deleteAccount() {
+    return _guard(_remoteDataSource.deleteAccount);
+  }
+
+  @override
   Future<Either<Failure, void>> logout() {
     return _guard(_secureStorageService.clearSession);
   }

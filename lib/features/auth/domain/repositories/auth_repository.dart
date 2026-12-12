@@ -12,5 +12,7 @@ abstract class AuthRepository {
 
   Future<Either<Failure, UserEntity>> getCurrentUser();
 
+  Future<Either<Failure, void>> deleteAccount();
+
   Future<Either<Failure, void>> logout();
 }

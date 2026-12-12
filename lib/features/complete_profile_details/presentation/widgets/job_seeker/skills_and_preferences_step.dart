@@ -136,7 +136,7 @@ class _SkillsAndPreferencesState extends State<SkillsAndPreferences> {
                 children: JobType.values.map((type) {
                   final isSelected = _selectedJobTypes.contains(type);
                   return FilterChip(
-                    label: Text(type.label),
+                    label: Text(type.label(l10n)),
                     selected: isSelected,
                     onSelected: (_) => _toggleJobType(type),
                     selectedColor: colors.primaryContainer,

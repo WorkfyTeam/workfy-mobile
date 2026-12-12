@@ -20,52 +20,63 @@ class AppNavigationBar extends StatelessWidget {
       _NavigationDestination(path: AppRoutes.profile, icon: Icons.person_outline_rounded, label: l10n.profile, enabled: true),
     ];
 
-    return Container(
-      height: 80,
-      decoration: BoxDecoration(
-        color: colors.surface,
-        boxShadow: [BoxShadow(color: colors.shadow.withAlpha(20), blurRadius: 10, offset: const Offset(0, -5))],
-      ),
-      child: Row(
-        children: [
-          for (final destination in destinations)
-            Expanded(
-              child: Semantics(
-                button: true,
-                enabled: destination.enabled,
-                selected: currentPath == destination.path,
-                label: destination.label,
-                child: InkWell(
-                  key: ValueKey<String>('app-navigation-${destination.path}'),
-                  onTap: destination.enabled ? () => context.go(destination.path) : null,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        destination.icon,
-                        color: currentPath == destination.path
-                            ? colors.primary
-                            : destination.enabled
-                            ? colors.outline
-                            : colors.outline.withAlpha(120),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        destination.label,
-                        style: textTheme.bodySmall?.copyWith(
-                          color: currentPath == destination.path
-                              ? colors.primary
-                              : destination.enabled
-                              ? colors.outline
-                              : colors.outline.withAlpha(120),
+    return Padding(
+      padding: const EdgeInsets.all(20.0),
+      child: Container(
+        height: 75,
+        decoration: BoxDecoration(
+          color: colors.surface,
+          boxShadow: [BoxShadow(color: colors.shadow.withAlpha(20), blurRadius: 10, offset: const Offset(0, -5))],
+          borderRadius: const BorderRadius.all(Radius.circular(100)),
+        ),
+        child: ClipRRect(
+          borderRadius: const BorderRadius.all(Radius.circular(100)),
+          child: Material(
+            color: Colors.transparent,
+            child: Row(
+              children: [
+                for (final destination in destinations)
+                  Expanded(
+                    child: Semantics(
+                      button: true,
+                      enabled: destination.enabled,
+                      selected: currentPath == destination.path,
+                      label: destination.label,
+                      child: InkWell(
+                        key: ValueKey<String>('app-navigation-${destination.path}'),
+                        onTap: destination.enabled ? () => context.go(destination.path) : null,
+                        borderRadius: const BorderRadius.all(Radius.circular(100)),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              destination.icon,
+                              color: currentPath == destination.path
+                                  ? colors.primary
+                                  : destination.enabled
+                                  ? colors.outline
+                                  : colors.outline.withAlpha(120),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              destination.label,
+                              style: textTheme.bodySmall?.copyWith(
+                                color: currentPath == destination.path
+                                    ? colors.primary
+                                    : destination.enabled
+                                    ? colors.outline
+                                    : colors.outline.withAlpha(120),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                    ],
+                    ),
                   ),
-                ),
-              ),
+              ],
             ),
-        ],
+          ),
+        ),
       ),
     );
   }

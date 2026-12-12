@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:workbridge/core/enums/enums.dart';
 import 'package:workbridge/core/theme/theme_extension.dart';
 import 'package:workbridge/features/jobs/domain/entities/job_entity.dart';
 import 'package:workbridge/generated/l10n.dart';
@@ -73,7 +74,7 @@ class JobCard extends StatelessWidget {
                   children: [
                     Text(job.location, style: theme.textTheme.bodySmall),
                     Text("●", style: theme.textTheme.bodySmall),
-                    Text(job.jobType.label, style: theme.textTheme.bodySmall),
+                    Text(job.jobType.label(l10n), style: theme.textTheme.bodySmall),
                   ],
                 ),
                 const SizedBox(height: 6),
@@ -81,7 +82,7 @@ class JobCard extends StatelessWidget {
                   mainAxisAlignment: .spaceBetween,
                   children: [
                     Text(
-                      job.salaryText,
+                      job.salaryText(l10n),
                       style: theme.textTheme.bodySmall?.copyWith(color: colors.primary, fontWeight: FontWeight.w600),
                     ),
                     Text(job.applicationsCount > 0 ? l10n.currentlyAppliedCount(job.applicationsCount) : l10n.noAppliesYet, style: theme.textTheme.bodySmall),
