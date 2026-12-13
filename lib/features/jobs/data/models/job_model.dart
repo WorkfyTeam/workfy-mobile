@@ -26,8 +26,8 @@ class JobModel extends JobEntity {
     final unwrapped = (json['data'] is Map<String, dynamic>)
         ? json['data'] as Map<String, dynamic>
         : ((json['job'] is Map<String, dynamic>)
-            ? json['job'] as Map<String, dynamic>
-            : json);
+              ? json['job'] as Map<String, dynamic>
+              : json);
 
     final rawSkills = unwrapped['skills'] as List? ?? [];
     final skillsList = rawSkills
@@ -35,19 +35,17 @@ class JobModel extends JobEntity {
         .toList();
 
     final rawStartDate = unwrapped['startDate'];
-    final startDateParsed = rawStartDate != null
-        ? DateTime.parse(rawStartDate.toString())
-        : DateTime.now();
+    final startDateParsed =
+        DateTime.tryParse(rawStartDate?.toString() ?? '') ?? DateTime.now();
 
     final rawEndDate = unwrapped['endDate'];
-    final endDateParsed = rawEndDate != null
-        ? DateTime.parse(rawEndDate.toString())
-        : null;
+    final endDateParsed = rawEndDate == null
+        ? null
+        : DateTime.tryParse(rawEndDate.toString());
 
     final rawCreatedAt = unwrapped['createdAt'];
-    final createdAtParsed = rawCreatedAt != null
-        ? DateTime.parse(rawCreatedAt.toString())
-        : DateTime.now();
+    final createdAtParsed =
+        DateTime.tryParse(rawCreatedAt?.toString() ?? '') ?? DateTime.now();
 
     return JobModel(
       id: (unwrapped['id'] ?? '').toString(),
@@ -55,8 +53,8 @@ class JobModel extends JobEntity {
       description: (unwrapped['description'] ?? '').toString(),
       location: (unwrapped['location'] ?? '').toString(),
       jobType: JobType.fromJson(unwrapped['jobType']?.toString()),
-      payMin: (unwrapped['payMin'] as num?)?.toDouble() ?? 0.0,
-      payMax: (unwrapped['payMax'] as num?)?.toDouble() ?? 0.0,
+      payMin: _parseDouble(unwrapped['payMin']) ?? 0.0,
+      payMax: _parseDouble(unwrapped['payMax']) ?? 0.0,
       payPeriod: PayPeriod.fromJson(unwrapped['payPeriod']?.toString()),
       positionsCount: (unwrapped['positionsCount'] as num?)?.toInt() ?? 1,
       startDate: startDateParsed,
@@ -67,6 +65,10 @@ class JobModel extends JobEntity {
       applicationsCount: (unwrapped['applicationsCount'] as num?)?.toInt() ?? 0,
       createdAt: createdAtParsed,
     );
+  }
+
+  static double? _parseDouble(dynamic value) {
+    return double.tryParse(value?.toString() ?? '');
   }
 
   Map<String, dynamic> toJson() {

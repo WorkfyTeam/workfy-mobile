@@ -162,9 +162,9 @@ class _SignupViewState extends State<_SignupView> {
           child: Scaffold(
             body: SafeArea(
               child: Padding(
-                padding: const EdgeInsets.only(
-                  left: 20.0,
-                  right: 20.0,
+                padding: const EdgeInsetsDirectional.only(
+                  start: 20.0,
+                  end: 20.0,
                   top: 20.0,
                 ),
                 child: Column(

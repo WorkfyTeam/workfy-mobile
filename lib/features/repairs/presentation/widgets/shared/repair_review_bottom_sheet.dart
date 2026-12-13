@@ -25,7 +25,8 @@ class RepairReviewBottomSheet extends StatefulWidget {
   }
 
   @override
-  State<RepairReviewBottomSheet> createState() => _RepairReviewBottomSheetState();
+  State<RepairReviewBottomSheet> createState() =>
+      _RepairReviewBottomSheetState();
 }
 
 class _RepairReviewBottomSheetState extends State<RepairReviewBottomSheet> {
@@ -41,12 +42,12 @@ class _RepairReviewBottomSheetState extends State<RepairReviewBottomSheet> {
   void _submitReview() {
     final comment = _commentController.text.trim();
     context.read<RepairsBloc>().add(
-          SubmitRepairReviewEvent(
-            repairId: widget.repairId,
-            score: _score,
-            comment: comment.isEmpty ? null : comment,
-          ),
-        );
+      SubmitRepairReviewEvent(
+        repairId: widget.repairId,
+        score: _score,
+        comment: comment.isEmpty ? null : comment,
+      ),
+    );
   }
 
   @override
@@ -59,20 +60,20 @@ class _RepairReviewBottomSheetState extends State<RepairReviewBottomSheet> {
       listener: (context, state) {
         if (state is RepairReviewSubmittedSuccess) {
           Navigator.of(context).pop();
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(l10n.reviewSubmittedSuccess)),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(l10n.reviewSubmittedSuccess)));
         } else if (state is RepairsFailure) {
           final msg = state.failure.message;
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(msg)),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(msg)));
         }
       },
       child: Padding(
-        padding: EdgeInsets.only(
-          left: 20,
-          right: 20,
+        padding: EdgeInsetsDirectional.only(
+          start: 20,
+          end: 20,
           top: 20,
           bottom: MediaQuery.of(context).viewInsets.bottom + 24,
         ),
@@ -98,10 +99,7 @@ class _RepairReviewBottomSheetState extends State<RepairReviewBottomSheet> {
               ),
             ),
             const SizedBox(height: 16),
-            Text(
-              l10n.rateYourExperience,
-              style: theme.textTheme.bodyMedium,
-            ),
+            Text(l10n.rateYourExperience, style: theme.textTheme.bodyMedium),
             const SizedBox(height: 10),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -131,10 +129,7 @@ class _RepairReviewBottomSheetState extends State<RepairReviewBottomSheet> {
             const SizedBox(height: 24),
             SizedBox(
               width: double.infinity,
-              child: AppButton(
-                text: l10n.save,
-                onPressed: _submitReview,
-              ),
+              child: AppButton(text: l10n.save, onPressed: _submitReview),
             ),
           ],
         ),

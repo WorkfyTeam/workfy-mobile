@@ -169,7 +169,7 @@ class _ProfileDetailsStepState extends State<ProfileDetailsStep> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              isBusiness ? 'Business Details' : l10n.basicInformation,
+              isBusiness ? l10n.businessDetails : l10n.basicInformation,
               style: textTheme.titleLarge?.copyWith(
                 color: colors.onSurface,
                 fontWeight: FontWeight.bold,
@@ -180,12 +180,12 @@ class _ProfileDetailsStepState extends State<ProfileDetailsStep> {
             if (isBusiness) ...[
               AppTextField(
                 controller: _businessNameController,
-                label: 'Business Name',
-                hint: 'e.g. Acme Tech Solutions',
+                label: l10n.businessName,
+                hint: l10n.businessNameHint,
                 isRequired: true,
                 validator: (value) {
                   if (value == null || value.trim().length < 2) {
-                    return 'Business name must be at least 2 characters';
+                    return l10n.businessNameLengthError;
                   }
                   return null;
                 },
@@ -193,8 +193,8 @@ class _ProfileDetailsStepState extends State<ProfileDetailsStep> {
               const SizedBox(height: 20),
               AppTextField(
                 controller: _industryController,
-                label: 'Industry',
-                hint: 'e.g. Technology, Retail, Hospitality',
+                label: l10n.industry,
+                hint: l10n.industryHint,
               ),
               const SizedBox(height: 20),
             ],

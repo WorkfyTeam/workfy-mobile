@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:workbridge/core/enums/enums.dart';
+import 'package:workbridge/core/widgets/confirm_action_dialog.dart';
+import 'package:workbridge/features/applications/presentation/widgets/job_seeker/application_timeline_card.dart';
 import 'package:workbridge/generated/l10n.dart';
 import 'package:workbridge/core/widgets/app_button.dart';
 import 'package:workbridge/features/applications/domain/entities/application_entity.dart';
@@ -31,42 +33,31 @@ class _SeekerApplicationDetailsScreenState
   }
 
   void _onContactBusiness() {
+    final l10n = S.of(context);
     final email = _application.contactEmail;
     if (email != null && email.isNotEmpty) {
       Clipboard.setData(ClipboardData(text: email));
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Copied contact email ($email) to clipboard')),
+        SnackBar(content: Text(l10n.copiedEmailToClipboard(email))),
       );
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('No contact email available')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.noEmailAvailable)));
     }
   }
 
   Future<void> _onWithdrawPressed() async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Withdraw Application?'),
-        content: const Text(
-          'Are you sure you want to withdraw your application for this position? This action cannot be undone.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(true),
-            style: TextButton.styleFrom(foregroundColor: Colors.red),
-            child: const Text('Withdraw'),
-          ),
-        ],
-      ),
+    final l10n = S.of(context);
+    final confirmed = await ConfirmActionDialog.show(
+      context,
+      title: l10n.withdrawApplicationConfirmTitle,
+      message: l10n.withdrawApplicationConfirmMessage,
+      confirmLabel: l10n.withdrawApplication,
+      isDestructive: true,
     );
 
-    if (confirmed == true && mounted) {
+    if (confirmed && mounted) {
       context.read<ApplicationsBloc>().add(
         WithdrawApplicationEvent(_application.id),
       );
@@ -107,13 +98,13 @@ class _SeekerApplicationDetailsScreenState
         }
       },
       child: Scaffold(
-        appBar: AppBar(title: const Text('Application Details')),
+        appBar: AppBar(title: Text(l10n.applicationDetails)),
         bottomNavigationBar: _application.status == ApplicationStatus.applied
             ? SafeArea(
                 child: Padding(
                   padding: const EdgeInsets.all(16.0),
                   child: AppButton.secondary(
-                    text: 'Withdraw Application',
+                    text: l10n.withdrawApplication,
                     borderColor: Colors.red,
                     textColor: Colors.red,
                     onPressed: _onWithdrawPressed,
@@ -144,7 +135,7 @@ class _SeekerApplicationDetailsScreenState
                         children: [
                           Expanded(
                             child: Text(
-                              _application.jobTitle ?? 'Job Position',
+                              _application.jobTitle ?? l10n.jobPosition,
                               style: textTheme.titleLarge?.copyWith(
                                 fontWeight: FontWeight.bold,
                               ),
@@ -223,94 +214,16 @@ class _SeekerApplicationDetailsScreenState
 
               // Status Timeline Section
               Text(
-                'Application Timeline',
+                l10n.applicationTimeline,
                 style: textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
               ),
               const SizedBox(height: 12),
-              Card(
-                elevation: 0,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  side: BorderSide(color: colors.outlineVariant.withAlpha(100)),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Column(
-                    children: [
-                      Row(
-                        children: [
-                          const Icon(
-                            Icons.check_circle_rounded,
-                            color: Colors.green,
-                            size: 24,
-                          ),
-                          const SizedBox(width: 12),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'Applied',
-                                style: textTheme.bodyLarge?.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              Text(
-                                'Submitted on $appliedDateFormatted',
-                                style: textTheme.bodySmall?.copyWith(
-                                  color: colors.outline,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                      if (decidedDateFormatted != null) ...[
-                        const SizedBox(height: 16),
-                        Row(
-                          children: [
-                            Icon(
-                              _application.status == ApplicationStatus.accepted
-                                  ? Icons.task_alt_rounded
-                                  : (_application.status ==
-                                            ApplicationStatus.rejected
-                                        ? Icons.cancel_outlined
-                                        : Icons.info_outline_rounded),
-                              color:
-                                  _application.status ==
-                                      ApplicationStatus.accepted
-                                  ? Colors.green
-                                  : (_application.status ==
-                                            ApplicationStatus.rejected
-                                        ? Colors.red
-                                        : colors.outline),
-                              size: 24,
-                            ),
-                            const SizedBox(width: 12),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'Decision: ${_application.status.value.toUpperCase()}',
-                                  style: textTheme.bodyLarge?.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                                Text(
-                                  'Updated on $decidedDateFormatted',
-                                  style: textTheme.bodySmall?.copyWith(
-                                    color: colors.outline,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
+              ApplicationTimelineCard(
+                application: _application,
+                appliedDateFormatted: appliedDateFormatted,
+                decidedDateFormatted: decidedDateFormatted,
               ),
               const SizedBox(height: 20),
 
@@ -318,7 +231,7 @@ class _SeekerApplicationDetailsScreenState
               if (_application.jobDescription != null &&
                   _application.jobDescription!.isNotEmpty) ...[
                 Text(
-                  'Job Description',
+                  l10n.jobDescription,
                   style: textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
@@ -336,7 +249,7 @@ class _SeekerApplicationDetailsScreenState
 
               // Contact Action
               AppButton.secondary(
-                text: 'Contact Business',
+                text: l10n.contactBusiness,
                 leadingIcon: const Icon(Icons.email_outlined),
                 onPressed: _onContactBusiness,
               ),

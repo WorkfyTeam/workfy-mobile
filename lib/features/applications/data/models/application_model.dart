@@ -33,9 +33,8 @@ class ApplicationModel extends ApplicationEntity {
 
   factory ApplicationModel.fromJson(Map<String, dynamic> json) {
     final rawAppliedAt = json['appliedAt'] ?? json['createdAt'];
-    final appliedAtParsed = rawAppliedAt != null
-        ? DateTime.parse(rawAppliedAt.toString())
-        : DateTime.now();
+    final appliedAtParsed =
+        DateTime.tryParse(rawAppliedAt?.toString() ?? '') ?? DateTime.now();
 
     final rawDecidedAt = json['decidedAt'] ?? json['updatedAt'];
     final decidedAtParsed = rawDecidedAt != null && json['status'] != 'applied'

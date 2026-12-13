@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'dart:ui';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
@@ -11,6 +10,7 @@ import 'package:workbridge/core/widgets/app_button.dart';
 import 'package:workbridge/features/complete_profile_details/presentation/bloc/complete_profile_bloc.dart';
 import 'package:workbridge/features/complete_profile_details/presentation/bloc/complete_profile_event.dart';
 import 'package:workbridge/features/complete_profile_details/presentation/bloc/complete_profile_state.dart';
+import 'package:workbridge/features/complete_profile_details/presentation/widgets/common/dashed_document_card.dart';
 import 'package:workbridge/generated/l10n.dart';
 
 typedef DocumentUpload = DocumentUploadScreen;
@@ -43,6 +43,7 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
   bool _criminalRecordIsMock = false;
 
   Future<void> _handleUpload(DocumentType type) async {
+    final l10n = S.of(context);
     final source = await showModalBottomSheet<_DocumentPhotoSource>(
       context: context,
       showDragHandle: true,
@@ -58,7 +59,7 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
                   onPressed: () =>
                       Navigator.pop(context, _DocumentPhotoSource.gallery),
                   icon: const Icon(Icons.photo_library_outlined),
-                  label: const Text('Pick from gallery'),
+                  label: Text(l10n.pickFromGallery),
                 ),
               ),
               const SizedBox(height: 12),
@@ -68,7 +69,7 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
                   onPressed: () =>
                       Navigator.pop(context, _DocumentPhotoSource.camera),
                   icon: const Icon(Icons.camera_alt_outlined),
-                  label: const Text('Capture with camera'),
+                  label: Text(l10n.captureWithCamera),
                 ),
               ),
               const SizedBox(height: 12),
@@ -78,7 +79,7 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
                   onPressed: () =>
                       Navigator.pop(context, _DocumentPhotoSource.mock),
                   icon: const Icon(Icons.image_outlined),
-                  label: const Text('Try mock photo'),
+                  label: Text(l10n.tryMockPhoto),
                 ),
               ),
             ],
@@ -87,7 +88,7 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
       ),
     );
 
-    if (source == null) return;
+    if (source == null || !mounted) return;
 
     XFile? pickedFile;
 
@@ -107,9 +108,9 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
         pickedFile = XFile(tempFile.path);
       } on Exception {
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Could not load the sample image.')),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(l10n.sampleImageLoadError)));
         }
         return;
       }
@@ -126,8 +127,8 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
             SnackBar(
               content: Text(
                 error.code == 'channel-error'
-                    ? 'Photo picker is unavailable. Restart the app and try again.'
-                    : 'Could not open the photo picker.',
+                    ? l10n.photoPickerUnavailable
+                    : l10n.photoPickerOpenError,
               ),
             ),
           );
@@ -160,18 +161,18 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
   }
 
   void _handleSave() {
+    final l10n = S.of(context);
     final missingDocuments = [
-      if (_nationalIdFrontFile == null) 'National ID (Front)',
-      if (_nationalIdBackFile == null) 'National ID (Back)',
-      if (_criminalRecordFile == null) 'Criminal Record',
+      if (_nationalIdFrontFile == null) l10n.nationalIdFront,
+      if (_nationalIdBackFile == null) l10n.nationalIdBack,
+      if (_criminalRecordFile == null) l10n.criminalRecord,
     ];
 
     if (missingDocuments.isNotEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Please upload all required documents. Missing: '
-            '${missingDocuments.join(', ')}.',
+            l10n.missingDocumentsError(missingDocuments.join(', ')),
           ),
         ),
       );
@@ -216,13 +217,13 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
     return BlocListener<CompleteProfileBloc, CompleteProfileState>(
       listener: (context, state) {
         if (state is DocumentUploaded) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Document uploaded successfully')),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(l10n.documentUploadedSuccess)));
         } else if (state is CompleteProfileFailure) {
           if (state.failure is ConflictFailure) {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Document already uploaded.')),
+              SnackBar(content: Text(l10n.documentAlreadyUploaded)),
             );
           }
         }
@@ -272,10 +273,12 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
           const SizedBox(height: 24),
 
           // Card 1: National ID Front
-          _DashedDocumentCard(
-            title: 'National ID (Front)',
-            subtitle: 'Upload front side of your ID',
+          DashedDocumentCard(
+            title: l10n.nationalIdFront,
+            subtitle: l10n.uploadIdFrontSubtitle,
             buttonText: l10n.uploadID,
+            photoSelectedText: l10n.photoSelected,
+            removePhotoTooltip: l10n.removePhoto,
             imageFile: _nationalIdFrontFile,
             isMockPhoto: _nationalIdFrontIsMock,
             onTapUpload: () => _handleUpload(DocumentType.nationalIdFront),
@@ -284,10 +287,12 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
           const SizedBox(height: 16),
 
           // Card 2: National ID Back
-          _DashedDocumentCard(
-            title: 'National ID (Back)',
-            subtitle: 'Upload back side of your ID',
+          DashedDocumentCard(
+            title: l10n.nationalIdBack,
+            subtitle: l10n.uploadIdBackSubtitle,
             buttonText: l10n.uploadID,
+            photoSelectedText: l10n.photoSelected,
+            removePhotoTooltip: l10n.removePhoto,
             imageFile: _nationalIdBackFile,
             isMockPhoto: _nationalIdBackIsMock,
             onTapUpload: () => _handleUpload(DocumentType.nationalIdBack),
@@ -296,10 +301,12 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
           const SizedBox(height: 16),
 
           // Card 3: Criminal Record
-          _DashedDocumentCard(
+          DashedDocumentCard(
             title: l10n.criminalRecord,
-            subtitle: 'Upload a recent police clearance certificate',
+            subtitle: l10n.uploadCriminalRecordSubtitle,
             buttonText: l10n.uploadFile,
+            photoSelectedText: l10n.photoSelected,
+            removePhotoTooltip: l10n.removePhoto,
             imageFile: _criminalRecordFile,
             isMockPhoto: _criminalRecordIsMock,
             onTapUpload: () => _handleUpload(DocumentType.criminalRecord),
@@ -338,7 +345,7 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
           Center(
             child: TextButton(
               onPressed: widget.onSave,
-              child: const Text('Skip for now'),
+              child: Text(l10n.skipForNow),
             ),
           ),
         ],
@@ -348,218 +355,3 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
 }
 
 enum _DocumentPhotoSource { gallery, camera, mock }
-
-class _DashedDocumentCard extends StatelessWidget {
-  final String title;
-  final String subtitle;
-  final String buttonText;
-  final XFile? imageFile;
-  final bool isMockPhoto;
-  final VoidCallback onTapUpload;
-  final VoidCallback onRemove;
-
-  const _DashedDocumentCard({
-    required this.title,
-    required this.subtitle,
-    required this.buttonText,
-    this.imageFile,
-    this.isMockPhoto = false,
-    required this.onTapUpload,
-    required this.onRemove,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-
-    final primaryTextColor = isDark
-        ? theme.colorScheme.onSurface
-        : AppColors.darkText;
-    final secondaryTextColor = isDark
-        ? AppColors.darkTextSecondary
-        : AppColors.lightTextSecondary;
-
-    return CustomPaint(
-      painter: _DashedBorderPainter(
-        color: AppColors.primary.withValues(alpha: 0.8),
-        strokeWidth: 1.5,
-        dash: 6.0,
-        gap: 4.0,
-        borderRadius: 16.0,
-      ),
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.symmetric(vertical: 18.0, horizontal: 16.0),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16.0),
-          color: isDark
-              ? AppColors.darkSurfaceLow.withValues(alpha: 0.5)
-              : Colors.transparent,
-        ),
-        child: Column(
-          children: [
-            if (imageFile != null || isMockPhoto)
-              Stack(
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(12),
-                    child: SizedBox(
-                      width: 140,
-                      height: 100,
-                      child: imageFile != null
-                          ? Image.file(File(imageFile!.path), fit: BoxFit.cover)
-                          : Container(
-                              color: const Color(0xFFDFF2EE),
-                              child: const Center(
-                                child: Icon(
-                                  Icons.account_circle,
-                                  color: AppColors.primary,
-                                  size: 64,
-                                ),
-                              ),
-                            ),
-                    ),
-                  ),
-                  Positioned(
-                    top: 4,
-                    right: 4,
-                    child: Material(
-                      color: Colors.black54,
-                      shape: const CircleBorder(),
-                      child: IconButton(
-                        onPressed: onRemove,
-                        tooltip: 'Remove photo',
-                        icon: const Icon(
-                          Icons.close,
-                          color: Colors.white,
-                          size: 18,
-                        ),
-                        constraints: const BoxConstraints.tightFor(
-                          width: 32,
-                          height: 32,
-                        ),
-                        padding: EdgeInsets.zero,
-                      ),
-                    ),
-                  ),
-                ],
-              )
-            else
-              const Icon(
-                Icons.file_download_outlined,
-                color: AppColors.primary,
-                size: 36,
-              ),
-            const SizedBox(height: 8),
-
-            Text(
-              title,
-              style: TextStyle(
-                fontSize: 15,
-                fontWeight: FontWeight.bold,
-                color: primaryTextColor,
-              ),
-            ),
-            const SizedBox(height: 4),
-
-            Text(
-              imageFile != null || isMockPhoto ? 'Photo selected' : subtitle,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 12.5,
-                color: imageFile != null || isMockPhoto
-                    ? AppColors.primary
-                    : secondaryTextColor,
-                fontWeight: imageFile != null || isMockPhoto
-                    ? FontWeight.w600
-                    : FontWeight.normal,
-              ),
-            ),
-            const SizedBox(height: 12),
-
-            GestureDetector(
-              onTap: onTapUpload,
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 24,
-                  vertical: 8,
-                ),
-                decoration: BoxDecoration(
-                  color: isDark
-                      ? AppColors.darkSurfaceHigh
-                      : const Color(0xFFDFF2EE),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Text(
-                  buttonText,
-                  style: TextStyle(
-                    color: isDark
-                        ? AppColors.darkSuccessText
-                        : AppColors.primary,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 13,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _DashedBorderPainter extends CustomPainter {
-  final Color color;
-  final double strokeWidth;
-  final double dash;
-  final double gap;
-  final double borderRadius;
-
-  const _DashedBorderPainter({
-    required this.color,
-    this.strokeWidth = 1.5,
-    this.dash = 6.0,
-    this.gap = 4.0,
-    this.borderRadius = 16.0,
-  });
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..strokeWidth = strokeWidth
-      ..style = PaintingStyle.stroke;
-
-    final RRect rrect = RRect.fromRectAndRadius(
-      Rect.fromLTWH(0, 0, size.width, size.height),
-      Radius.circular(borderRadius),
-    );
-
-    final Path path = Path()..addRRect(rrect);
-    final Path dashPath = Path();
-
-    for (final PathMetric metric in path.computeMetrics()) {
-      double distance = 0.0;
-      while (distance < metric.length) {
-        dashPath.addPath(
-          metric.extractPath(distance, distance + dash),
-          Offset.zero,
-        );
-        distance += dash + gap;
-      }
-    }
-
-    canvas.drawPath(dashPath, paint);
-  }
-
-  @override
-  bool shouldRepaint(covariant _DashedBorderPainter oldDelegate) {
-    return oldDelegate.color != color ||
-        oldDelegate.strokeWidth != strokeWidth ||
-        oldDelegate.dash != dash ||
-        oldDelegate.gap != gap ||
-        oldDelegate.borderRadius != borderRadius;
-  }
-}

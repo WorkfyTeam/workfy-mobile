@@ -7,6 +7,8 @@ import 'package:workbridge/features/applications/presentation/pages/applications
 import 'package:workbridge/features/applications/presentation/pages/business_owner/applicant_details_screen.dart';
 import 'package:workbridge/features/applications/presentation/pages/business_owner/job_applicants_screen.dart';
 import 'package:workbridge/features/applications/presentation/pages/job_seeker/seeker_application_details_screen.dart';
+import 'package:workbridge/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:workbridge/features/auth/presentation/bloc/auth_state.dart';
 import 'package:workbridge/features/auth/presentation/pages/login/login_screen.dart';
 import 'package:workbridge/features/auth/presentation/pages/signup/signup_screen.dart';
 import 'package:workbridge/features/auth/presentation/pages/signup/steps/choose_path_step.dart';
@@ -26,6 +28,7 @@ import 'package:workbridge/features/repairs/presentation/pages/seeker/repair_det
 import 'package:workbridge/features/repairs/presentation/pages/shared/user_reviews_screen.dart';
 import 'package:workbridge/features/splash/presentation/pages/splash_screen.dart';
 import 'package:workbridge/generated/l10n.dart';
+import 'package:workbridge/injection_container.dart';
 
 abstract class AppRoutes {
   static const String splash = '/';
@@ -52,18 +55,41 @@ abstract class AppRoutes {
 }
 
 class AppRouter {
-  static final GoRouter router = GoRouter(
-    initialLocation: AppRoutes.splash,
-    debugLogDiagnostics: true,
-    errorBuilder: (context, state) => Scaffold(
+  static String? _requireAuthenticated() {
+    if (!sl.isRegistered<AuthBloc>()) return AppRoutes.login;
+    return sl<AuthBloc>().state is AuthAuthenticated ? null : AppRoutes.login;
+  }
+
+  static Widget _buildErrorScaffold(
+    BuildContext context, {
+    String fallbackRoute = AppRoutes.home,
+  }) {
+    return Scaffold(
       body: SafeArea(
         child: CustomErrorWidget(
           title: S.of(context).error,
           message: S.of(context).notFoundRoute,
-          onRetry: () => context.go(AppRoutes.splash),
+          onRetry: () => context.go(fallbackRoute),
         ),
       ),
-    ),
+    );
+  }
+
+  static String? _requireRole(Set<Role> allowedRoles) {
+    if (!sl.isRegistered<AuthBloc>()) return AppRoutes.login;
+    final authState = sl<AuthBloc>().state;
+    if (authState is! AuthAuthenticated) return AppRoutes.login;
+    if (!allowedRoles.contains(authState.user.role)) {
+      return AppRoutes.home;
+    }
+    return null;
+  }
+
+  static final GoRouter router = GoRouter(
+    initialLocation: AppRoutes.splash,
+    debugLogDiagnostics: true,
+    errorBuilder: (context, state) =>
+        _buildErrorScaffold(context, fallbackRoute: AppRoutes.splash),
     routes: [
       GoRoute(
         path: AppRoutes.splash,
@@ -127,6 +153,7 @@ class AppRouter {
       GoRoute(
         path: AppRoutes.home,
         name: 'home',
+        redirect: (_, _) => _requireAuthenticated(),
         pageBuilder: (context, state) => CustomTransitionPage(
           key: state.pageKey,
           child: const HomeScreen(),
@@ -139,6 +166,7 @@ class AppRouter {
       GoRoute(
         path: AppRoutes.applications,
         name: 'applications',
+        redirect: (_, _) => _requireAuthenticated(),
         pageBuilder: (context, state) => CustomTransitionPage(
           key: state.pageKey,
           child: const ApplicationsScreen(),
@@ -151,6 +179,7 @@ class AppRouter {
       GoRoute(
         path: AppRoutes.profile,
         name: 'profile',
+        redirect: (_, _) => _requireAuthenticated(),
         pageBuilder: (context, state) => CustomTransitionPage(
           key: state.pageKey,
           child: const ProfileScreen(),
@@ -163,69 +192,113 @@ class AppRouter {
       GoRoute(
         path: AppRoutes.seekerApplicationDetails,
         name: 'seekerApplicationDetails',
-        builder: (context, state) => SeekerApplicationDetailsScreen(
-          application: state.extra! as ApplicationEntity,
-        ),
+        redirect: (_, _) => _requireRole({Role.jobSeeker}),
+        builder: (context, state) {
+          final extra = state.extra;
+          if (extra is! ApplicationEntity) {
+            return _buildErrorScaffold(context);
+          }
+          return SeekerApplicationDetailsScreen(application: extra);
+        },
       ),
       GoRoute(
         path: AppRoutes.jobApplicants,
         name: 'jobApplicants',
-        builder: (context, state) =>
-            JobApplicantsScreen(job: state.extra! as JobEntity),
+        redirect: (_, _) => _requireRole({Role.businessOwner}),
+        builder: (context, state) {
+          final extra = state.extra;
+          if (extra is! JobEntity) {
+            return _buildErrorScaffold(context);
+          }
+          return JobApplicantsScreen(job: extra);
+        },
       ),
       GoRoute(
         path: AppRoutes.applicantDetails,
         name: 'applicantDetails',
-        builder: (context, state) => ApplicantDetailsScreen(
-          application: state.extra! as ApplicationEntity,
-        ),
+        redirect: (_, _) => _requireRole({Role.businessOwner}),
+        builder: (context, state) {
+          final extra = state.extra;
+          if (extra is! ApplicationEntity) {
+            return _buildErrorScaffold(context);
+          }
+          return ApplicantDetailsScreen(application: extra);
+        },
       ),
       GoRoute(
         path: AppRoutes.postJob,
         name: 'postJob',
+        redirect: (_, _) => _requireRole({Role.businessOwner}),
         builder: (context, state) => const PostJobScreen(),
       ),
       GoRoute(
         path: AppRoutes.createRepair,
         name: 'createRepair',
+        redirect: (_, _) => _requireRole({Role.homeowner}),
         builder: (context, state) => const CreateEditRepairScreen(),
       ),
       GoRoute(
         path: AppRoutes.editRepair,
         name: 'editRepair',
-        builder: (context, state) => CreateEditRepairScreen(
-          existingRepair: state.extra! as RepairRequestEntity,
-        ),
+        redirect: (_, _) => _requireRole({Role.homeowner}),
+        builder: (context, state) {
+          final extra = state.extra;
+          if (extra is! RepairRequestEntity) {
+            return _buildErrorScaffold(context);
+          }
+          return CreateEditRepairScreen(existingRepair: extra);
+        },
       ),
       GoRoute(
         path: AppRoutes.repairDetails,
         name: 'repairDetails',
-        builder: (context, state) => OwnerRepairDetailsScreen(
-          repair: state.extra! as RepairRequestEntity,
-        ),
+        redirect: (_, _) => _requireRole({Role.homeowner}),
+        builder: (context, state) {
+          final extra = state.extra;
+          if (extra is! RepairRequestEntity) {
+            return _buildErrorScaffold(context);
+          }
+          return OwnerRepairDetailsScreen(repair: extra);
+        },
       ),
       GoRoute(
         path: AppRoutes.seekerRepairDetails,
         name: 'seekerRepairDetails',
-        builder: (context, state) => SeekerRepairDetailsScreen(
-          repairId: state.extra! as String,
-        ),
+        redirect: (_, _) => _requireRole({Role.jobSeeker}),
+        builder: (context, state) {
+          final extra = state.extra;
+          if (extra is! String || extra.isEmpty) {
+            return _buildErrorScaffold(context);
+          }
+          return SeekerRepairDetailsScreen(repairId: extra);
+        },
       ),
       GoRoute(
         path: AppRoutes.repairApplicants,
         name: 'repairApplicants',
-        builder: (context, state) => RepairApplicantsScreen(
-          repair: state.extra! as RepairRequestEntity,
-        ),
+        redirect: (_, _) => _requireRole({Role.homeowner}),
+        builder: (context, state) {
+          final extra = state.extra;
+          if (extra is! RepairRequestEntity) {
+            return _buildErrorScaffold(context);
+          }
+          return RepairApplicantsScreen(repair: extra);
+        },
       ),
       GoRoute(
         path: AppRoutes.repairApplicantDetails,
         name: 'repairApplicantDetails',
+        redirect: (_, _) => _requireRole({Role.homeowner}),
         builder: (context, state) {
-          final map = state.extra! as Map<String, dynamic>;
+          final extra = state.extra;
+          if (extra is! Map<String, dynamic> ||
+              extra['repair'] is! RepairRequestEntity ||
+              extra['applicant'] is! RepairApplicationEntity) {
+            return _buildErrorScaffold(context);
+          }
           return RepairApplicantDetailsScreen(
-            repair: map['repair'] as RepairRequestEntity,
-            applicant: map['applicant'] as RepairApplicationEntity,
+            repair: extra['repair'] as RepairRequestEntity,
+            applicant: extra['applicant'] as RepairApplicationEntity,
           );
         },
       ),
@@ -233,18 +306,29 @@ class AppRouter {
         path: AppRoutes.userReviews,
         name: 'userReviews',
         builder: (context, state) {
-          final map = state.extra! as Map<String, dynamic>;
+          final extra = state.extra;
+          if (extra is! Map<String, dynamic> ||
+              extra['userId'] is! String ||
+              (extra['userId'] as String).isEmpty) {
+            return _buildErrorScaffold(context);
+          }
           return UserReviewsScreen(
-            userId: map['userId'] as String,
-            userName: map['userName'] as String?,
+            userId: extra['userId'] as String,
+            userName: extra['userName'] as String?,
           );
         },
       ),
       GoRoute(
         path: AppRoutes.applyToJob,
         name: 'applyToJob',
-        builder: (context, state) =>
-            ApplyToJobScreen(job: state.extra! as JobEntity),
+        redirect: (_, _) => _requireRole({Role.jobSeeker}),
+        builder: (context, state) {
+          final extra = state.extra;
+          if (extra is! JobEntity) {
+            return _buildErrorScaffold(context);
+          }
+          return ApplyToJobScreen(job: extra);
+        },
       ),
     ],
   );

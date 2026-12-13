@@ -12,6 +12,7 @@ import 'package:workbridge/features/applications/presentation/bloc/applications_
 import 'package:workbridge/features/applications/presentation/bloc/applications_state.dart';
 import 'package:workbridge/features/applications/presentation/widgets/business_owner/applicant_card.dart';
 import 'package:workbridge/features/jobs/domain/entities/job_entity.dart';
+import 'package:workbridge/generated/l10n.dart';
 
 class JobApplicantsScreen extends StatefulWidget {
   final JobEntity job;
@@ -25,11 +26,11 @@ class JobApplicantsScreen extends StatefulWidget {
 class _JobApplicantsScreenState extends State<JobApplicantsScreen> {
   ApplicationStatus? _selectedStatus;
 
-  final List<(String label, ApplicationStatus? status)> _filters = const [
-    ('All', null),
-    ('Applied', ApplicationStatus.applied),
-    ('Accepted', ApplicationStatus.accepted),
-    ('Rejected', ApplicationStatus.rejected),
+  final List<ApplicationStatus?> _filters = const [
+    null,
+    ApplicationStatus.applied,
+    ApplicationStatus.accepted,
+    ApplicationStatus.rejected,
   ];
 
   @override
@@ -60,13 +61,14 @@ class _JobApplicantsScreenState extends State<JobApplicantsScreen> {
     final theme = Theme.of(context);
     final textTheme = theme.textTheme;
     final colors = theme.colorScheme;
+    final l10n = S.of(context);
 
     return Scaffold(
       appBar: AppBar(
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Job Applicants'),
+            Text(l10n.jobApplicants),
             Text(
               widget.job.title,
               style: textTheme.bodySmall?.copyWith(color: colors.outline),
@@ -83,13 +85,21 @@ class _JobApplicantsScreenState extends State<JobApplicantsScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Row(
               children: _filters.map((filter) {
-                final isSelected = _selectedStatus == filter.$2;
+                final isSelected = _selectedStatus == filter;
+                final label = switch (filter) {
+                  null => l10n.allJobs,
+                  ApplicationStatus.applied => l10n.statusApplied,
+                  ApplicationStatus.accepted => l10n.statusAccepted,
+                  ApplicationStatus.rejected => l10n.statusRejected,
+                  ApplicationStatus.withdrawn => l10n.statusWithdrawn,
+                  ApplicationStatus.completed => l10n.statusCompleted,
+                };
                 return Padding(
-                  padding: const EdgeInsets.only(right: 8.0),
+                  padding: const EdgeInsetsDirectional.only(end: 8.0),
                   child: ChoiceChip(
-                    label: Text(filter.$1),
+                    label: Text(label),
                     selected: isSelected,
-                    onSelected: (_) => _onFilterSelected(filter.$2),
+                    onSelected: (_) => _onFilterSelected(filter),
                     selectedColor: colors.primaryContainer,
                     labelStyle: TextStyle(
                       color: isSelected
@@ -131,12 +141,12 @@ class _JobApplicantsScreenState extends State<JobApplicantsScreen> {
                   final isNetwork = state.failure is NetworkFailure;
                   return isNetwork
                       ? CustomErrorWidget.network(
-                          title: "Couldn't connect",
+                          title: l10n.errorCouldNotConnect,
                           message: state.failure.message,
                           onRetry: _fetchApplicants,
                         )
                       : CustomErrorWidget(
-                          title: 'Error',
+                          title: l10n.error,
                           message: state.failure.message,
                           onRetry: _fetchApplicants,
                         );
@@ -157,14 +167,14 @@ class _JobApplicantsScreenState extends State<JobApplicantsScreen> {
                             ),
                             const SizedBox(height: 16),
                             Text(
-                              'No Applicants Found',
+                              l10n.noApplicantsFound,
                               style: textTheme.titleMedium?.copyWith(
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              'No candidates match this filter for "${widget.job.title}".',
+                              l10n.noApplicantsFoundSub,
                               textAlign: TextAlign.center,
                               style: textTheme.bodySmall?.copyWith(
                                 color: colors.outline,

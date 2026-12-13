@@ -119,9 +119,9 @@ class _LoginViewState extends State<_LoginView> {
         return Scaffold(
           body: SafeArea(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.only(
-                left: 20.0,
-                right: 20.0,
+              padding: const EdgeInsetsDirectional.only(
+                start: 20.0,
+                end: 20.0,
                 top: 100.0,
               ),
               child: Form(

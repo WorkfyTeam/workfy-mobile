@@ -62,7 +62,7 @@ class AppTextField extends StatefulWidget {
 
   factory AppTextField.search({
     Key? key,
-    String hint = 'Search jobs, skills or companies...',
+    required String hint,
     TextEditingController? controller,
     ValueChanged<String>? onChanged,
     ValueChanged<String>? onFieldSubmitted,

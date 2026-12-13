@@ -247,9 +247,9 @@ class CustomErrorWidget extends StatelessWidget {
 
           // Optional Top-Right Close Button
           if (shouldShowClose)
-            Positioned(
+            PositionedDirectional(
               top: 8,
-              right: 8,
+              end: 8,
               child: IconButton(
                 onPressed: onDismiss,
                 icon: Icon(

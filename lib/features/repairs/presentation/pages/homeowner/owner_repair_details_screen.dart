@@ -18,7 +18,8 @@ class OwnerRepairDetailsScreen extends StatefulWidget {
   const OwnerRepairDetailsScreen({super.key, required this.repair});
 
   @override
-  State<OwnerRepairDetailsScreen> createState() => _OwnerRepairDetailsScreenState();
+  State<OwnerRepairDetailsScreen> createState() =>
+      _OwnerRepairDetailsScreenState();
 }
 
 class _OwnerRepairDetailsScreenState extends State<OwnerRepairDetailsScreen> {
@@ -31,28 +32,27 @@ class _OwnerRepairDetailsScreenState extends State<OwnerRepairDetailsScreen> {
   }
 
   void _confirmComplete(BuildContext context) {
+    final l10n = S.of(context);
     showDialog<void>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Mark as Completed?'),
-        content: const Text(
-          'Are you sure you want to mark this repair request as completed? This action cannot be undone.',
-        ),
+        title: Text(l10n.markAsCompletedQuestion),
+        content: Text(l10n.markAsCompletedMessage),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Cancel'),
+            child: Text(l10n.cancel),
           ),
           TextButton(
             onPressed: () {
               Navigator.pop(dialogContext);
               context.read<RepairsBloc>().add(
-                    CompleteRepairEvent(widget.repair.id),
-                  );
+                CompleteRepairEvent(widget.repair.id),
+              );
             },
-            child: const Text(
-              'Complete',
-              style: TextStyle(fontWeight: FontWeight.bold),
+            child: Text(
+              l10n.markAsCompleted,
+              style: const TextStyle(fontWeight: FontWeight.bold),
             ),
           ),
         ],
@@ -76,13 +76,13 @@ class _OwnerRepairDetailsScreenState extends State<OwnerRepairDetailsScreen> {
               _currentStatus = RepairStatus.completed;
             });
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Repair marked as completed!')),
+              SnackBar(content: Text(l10n.repairMarkedCompletedSuccess)),
             );
             context.read<RepairsBloc>().add(const LoadMyRepairsEvent());
           } else if (state is RepairsFailure) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(state.failure.message)),
-            );
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(SnackBar(content: Text(state.failure.message)));
           }
         },
         child: ListView(
@@ -94,28 +94,32 @@ class _OwnerRepairDetailsScreenState extends State<OwnerRepairDetailsScreen> {
                   child: Text(
                     widget.repair.title,
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
                 RepairStatusBadge(status: _currentStatus),
               ],
             ),
             const SizedBox(height: 20),
-            if (widget.repair.skillName != null) _row('Skill', widget.repair.skillName!),
-            _row('Description', widget.repair.description),
-            _row('Location', widget.repair.location),
+            if (widget.repair.skillName != null)
+              _row(l10n.skills, widget.repair.skillName!),
+            _row(l10n.repairDescriptionLabel, widget.repair.description),
+            _row(l10n.locationLabel, widget.repair.location),
             _row(
-              'Budget',
+              l10n.budgetLabel,
               'EGP ${widget.repair.budgetMin.toStringAsFixed(0)} - ${widget.repair.budgetMax.toStringAsFixed(0)}',
             ),
-            _row('Applications', '${widget.repair.applicationsCount}'),
             _row(
-              'Created',
+              l10n.applicationsCount(widget.repair.applicationsCount),
+              '${widget.repair.applicationsCount}',
+            ),
+            _row(
+              l10n.posted,
               widget.repair.createdAt.toLocal().toString().split('.').first,
             ),
             if (widget.repair.contactPhone != null)
-              _row('Contact Phone', widget.repair.contactPhone!),
+              _row(l10n.contactPhoneLabel, widget.repair.contactPhone!),
             const SizedBox(height: 18),
             AppButton.secondary(
               text: l10n.viewApplicantsCount(widget.repair.applicationsCount),
@@ -127,25 +131,24 @@ class _OwnerRepairDetailsScreenState extends State<OwnerRepairDetailsScreen> {
             if (isAssigned) ...[
               const SizedBox(height: 12),
               AppButton(
-                text: 'Mark as Completed',
+                text: l10n.markAsCompleted,
                 onPressed: () => _confirmComplete(context),
               ),
             ],
             if (isCompleted) ...[
               const SizedBox(height: 12),
               AppButton.secondary(
-                text: 'Review Worker',
-                onPressed: () => RepairReviewBottomSheet.show(context, widget.repair.id),
+                text: l10n.reviewWorker,
+                onPressed: () =>
+                    RepairReviewBottomSheet.show(context, widget.repair.id),
               ),
             ],
             if (isOpen) ...[
               const SizedBox(height: 12),
               AppButton.primary(
                 text: l10n.editRepairRequest,
-                onPressed: () => context.push(
-                  AppRoutes.editRepair,
-                  extra: widget.repair,
-                ),
+                onPressed: () =>
+                    context.push(AppRoutes.editRepair, extra: widget.repair),
               ),
               const SizedBox(height: 12),
               AppButton.secondary(
@@ -160,31 +163,32 @@ class _OwnerRepairDetailsScreenState extends State<OwnerRepairDetailsScreen> {
   }
 
   Widget _row(String label, String value) => Padding(
-        padding: const EdgeInsets.only(bottom: 14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(label, style: const TextStyle(fontWeight: FontWeight.bold)),
-            const SizedBox(height: 4),
-            Text(value),
-          ],
-        ),
-      );
+    padding: const EdgeInsets.only(bottom: 14),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label, style: const TextStyle(fontWeight: FontWeight.bold)),
+        const SizedBox(height: 4),
+        Text(value),
+      ],
+    ),
+  );
 
   Future<void> _cancel(BuildContext context) async {
+    final l10n = S.of(context);
     final yes = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Cancel request?'),
-        content: const Text('This request cannot be reopened.'),
+        title: Text(l10n.cancelRequestConfirmTitle),
+        content: Text(l10n.cancelRequestConfirmMessage),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(c, false),
-            child: const Text('Keep'),
+            child: Text(l10n.keepRequest),
           ),
           TextButton(
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Cancel request'),
+            child: Text(l10n.cancelRepairRequest),
           ),
         ],
       ),

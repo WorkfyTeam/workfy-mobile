@@ -78,30 +78,3 @@ class ChoosePathStep extends StatelessWidget {
     );
   }
 }
-
-class ChoosePathScreen extends StatefulWidget {
-  const ChoosePathScreen({super.key});
-
-  @override
-  State<ChoosePathScreen> createState() => _ChoosePathScreenState();
-}
-
-class _ChoosePathScreenState extends State<ChoosePathScreen> {
-  UserPath? _selectedPath;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-          child: ChoosePathStep(
-            selectedPath: _selectedPath,
-            onPathSelected: (path) => setState(() => _selectedPath = path),
-            onNext: () {},
-          ),
-        ),
-      ),
-    );
-  }
-}

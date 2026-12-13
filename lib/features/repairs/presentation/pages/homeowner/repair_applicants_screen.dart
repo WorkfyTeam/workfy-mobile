@@ -25,12 +25,12 @@ class RepairApplicantsScreen extends StatefulWidget {
 class _RepairApplicantsScreenState extends State<RepairApplicantsScreen> {
   RepairApplicationStatus? _selectedStatus;
 
-  final List<(String label, RepairApplicationStatus? status)> _filters = const [
-    ('All', null),
-    ('Applied', RepairApplicationStatus.applied),
-    ('Accepted', RepairApplicationStatus.accepted),
-    ('Rejected', RepairApplicationStatus.rejected),
-    ('Withdrawn', RepairApplicationStatus.withdrawn),
+  final List<RepairApplicationStatus?> _filters = const [
+    null,
+    RepairApplicationStatus.applied,
+    RepairApplicationStatus.accepted,
+    RepairApplicationStatus.rejected,
+    RepairApplicationStatus.withdrawn,
   ];
 
   @override
@@ -41,11 +41,11 @@ class _RepairApplicantsScreenState extends State<RepairApplicantsScreen> {
 
   void _fetchApplicants() {
     context.read<RepairsBloc>().add(
-          LoadRepairApplicantsEvent(
-            repairId: widget.repair.id,
-            status: _selectedStatus,
-          ),
-        );
+      LoadRepairApplicantsEvent(
+        repairId: widget.repair.id,
+        status: _selectedStatus,
+      ),
+    );
   }
 
   void _onFilterSelected(RepairApplicationStatus? status) {
@@ -73,18 +73,25 @@ class _RepairApplicantsScreenState extends State<RepairApplicantsScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Row(
               children: _filters.map((filter) {
-                final isSelected = _selectedStatus == filter.$2;
+                final isSelected = _selectedStatus == filter;
+                final label = filter == null
+                    ? l10n.allPosts
+                    : filter.label(l10n);
                 return Padding(
-                  padding: const EdgeInsets.only(right: 8.0),
+                  padding: const EdgeInsetsDirectional.only(end: 8.0),
                   child: ChoiceChip(
                     showCheckmark: false,
-                    label: Text(filter.$1),
+                    label: Text(label),
                     selected: isSelected,
-                    onSelected: (_) => _onFilterSelected(filter.$2),
+                    onSelected: (_) => _onFilterSelected(filter),
                     selectedColor: colors.primaryContainer,
                     labelStyle: TextStyle(
-                      color: isSelected ? colors.onPrimaryContainer : colors.onSurfaceVariant,
-                      fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                      color: isSelected
+                          ? colors.onPrimaryContainer
+                          : colors.onSurfaceVariant,
+                      fontWeight: isSelected
+                          ? FontWeight.bold
+                          : FontWeight.normal,
                     ),
                   ),
                 );

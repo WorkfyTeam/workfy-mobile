@@ -53,7 +53,7 @@ Widget _buildTestApp(AuthBloc authBloc, GoRouter router) =>
       child: MaterialApp.router(
         theme: AppTheme.lightTheme,
         locale: const Locale('en'),
-        supportedLocales: S.delegate.supportedLocales,
+        supportedLocales: S.supportedLocales,
         localizationsDelegates: const [
           S.delegate,
           GlobalMaterialLocalizations.delegate,

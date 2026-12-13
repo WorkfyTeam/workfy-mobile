@@ -62,7 +62,9 @@ class SignupStepCounter extends StatelessWidget {
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 250),
                 height: 6,
-                margin: EdgeInsets.only(right: index < _totalSteps - 1 ? 8 : 0),
+                margin: EdgeInsetsDirectional.only(
+                  end: index < _totalSteps - 1 ? 8 : 0,
+                ),
                 decoration: BoxDecoration(
                   color: isActive ? colors.primary : palette.tagBackground,
                   borderRadius: BorderRadius.circular(100),

@@ -3,16 +3,14 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:workbridge/core/errors/failures.dart';
 import 'package:workbridge/core/routing/app_router.dart';
-import 'package:workbridge/core/widgets/app_button.dart';
 import 'package:workbridge/core/widgets/app_text_field.dart';
 import 'package:workbridge/core/widgets/custom_error_widget.dart';
+import 'package:workbridge/core/widgets/empty_state_view.dart';
 import 'package:workbridge/features/home/presentation/pages/widgets/repair_card.dart';
-import 'package:workbridge/features/jobs/presentation/bloc/jobs_bloc.dart';
-import 'package:workbridge/features/jobs/presentation/bloc/jobs_event.dart';
-import 'package:workbridge/features/jobs/presentation/bloc/jobs_state.dart';
 import 'package:workbridge/features/repairs/presentation/bloc/repairs_bloc.dart';
 import 'package:workbridge/features/repairs/presentation/bloc/repairs_event.dart';
 import 'package:workbridge/features/repairs/presentation/bloc/repairs_state.dart';
+import 'package:workbridge/features/repairs/presentation/widgets/seeker/repairs_filter_bottom_sheet.dart';
 import 'package:workbridge/features/repairs/presentation/widgets/seeker/seeker_repair_card.dart';
 import 'package:workbridge/generated/l10n.dart';
 
@@ -44,171 +42,40 @@ class _RepairsFeedTabState extends State<RepairsFeedTab> {
   void _fetchOpenRepairs() {
     final query = _searchController.text.trim();
     context.read<RepairsBloc>().add(
-          LoadOpenRepairsEvent(
-            search: query.isEmpty ? null : query,
-            location: _selectedLocation,
-            skillId: _selectedSkillId,
-            minBudget: _minBudget,
-            page: 1,
-          ),
-        );
+      LoadOpenRepairsEvent(
+        search: query.isEmpty ? null : query,
+        location: _selectedLocation,
+        skillId: _selectedSkillId,
+        minBudget: _minBudget,
+        page: 1,
+      ),
+    );
   }
 
-  void _openFilterBottomSheet() {
-    final l10n = S.of(context);
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-
-    final locationController = TextEditingController(text: _selectedLocation ?? '');
-    final minBudgetController = TextEditingController(text: _minBudget != null ? _minBudget!.toStringAsFixed(0) : '');
-    String? tempSkillId = _selectedSkillId;
-
-    // Fetch skills if not loaded
-    context.read<JobsBloc>().add(const JobSkillsFetched());
-
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: colors.surface,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      builder: (sheetContext) {
-        return StatefulBuilder(
-          builder: (context, setSheetState) {
-            return Padding(
-              padding: EdgeInsets.only(
-                left: 20,
-                right: 20,
-                top: 20,
-                bottom: MediaQuery.of(sheetContext).viewInsets.bottom + 24,
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Center(
-                    child: Container(
-                      width: 40,
-                      height: 4,
-                      decoration: BoxDecoration(
-                        color: colors.outlineVariant,
-                        borderRadius: BorderRadius.circular(2),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    l10n.filterRepairs,
-                    style: theme.textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  AppTextField(
-                    controller: locationController,
-                    label: l10n.locationLabel,
-                    hint: l10n.locationHint,
-                    prefixIcon: const Icon(Icons.location_on_outlined),
-                  ),
-                  const SizedBox(height: 14),
-                  AppTextField(
-                    controller: minBudgetController,
-                    label: l10n.minBudgetLabel,
-                    hint: 'e.g. 200',
-                    keyboardType: TextInputType.number,
-                    prefixIcon: const Icon(Icons.payments_outlined),
-                  ),
-                  const SizedBox(height: 14),
-                  Text(
-                    l10n.mainSkill,
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  BlocBuilder<JobsBloc, JobsState>(
-                    builder: (context, jobsState) {
-                      if (jobsState is JobSkillsLoaded) {
-                        return Wrap(
-                          spacing: 8,
-                          runSpacing: 6,
-                          children: jobsState.skills.map((skill) {
-                            final isSelected = tempSkillId == skill.id;
-                            return ChoiceChip(
-                              showCheckmark: false,
-                              label: Text(skill.name),
-                              selected: isSelected,
-                              onSelected: (selected) {
-                                setSheetState(() {
-                                  tempSkillId = selected ? skill.id : null;
-                                });
-                              },
-                              selectedColor: colors.primaryContainer,
-                              labelStyle: TextStyle(
-                                color: isSelected
-                                    ? colors.onPrimaryContainer
-                                    : colors.onSurfaceVariant,
-                                fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                              ),
-                            );
-                          }).toList(),
-                        );
-                      }
-                      return const CircularProgressIndicator.adaptive();
-                    },
-                  ),
-                  const SizedBox(height: 24),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: AppButton.secondary(
-                          text: l10n.clearFilters,
-                          onPressed: () {
-                            setState(() {
-                              _selectedLocation = null;
-                              _selectedSkillId = null;
-                              _minBudget = null;
-                            });
-                            Navigator.pop(sheetContext);
-                            _fetchOpenRepairs();
-                          },
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: AppButton(
-                          text: l10n.applyFilters,
-                          onPressed: () {
-                            final parsedMinBudget = double.tryParse(minBudgetController.text.trim());
-                            final parsedLocation = locationController.text.trim();
-
-                            setState(() {
-                              _selectedLocation = parsedLocation.isEmpty ? null : parsedLocation;
-                              _selectedSkillId = tempSkillId;
-                              _minBudget = parsedMinBudget;
-                            });
-
-                            Navigator.pop(sheetContext);
-                            _fetchOpenRepairs();
-                          },
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            );
-          },
-        );
-      },
+  Future<void> _openFilterBottomSheet() async {
+    final result = await RepairsFilterBottomSheet.show(
+      context,
+      initialLocation: _selectedLocation,
+      initialSkillId: _selectedSkillId,
+      initialMinBudget: _minBudget,
     );
+    if (result == null || !mounted) return;
+    setState(() {
+      _selectedLocation = result.location;
+      _selectedSkillId = result.skillId;
+      _minBudget = result.minBudget;
+    });
+    _fetchOpenRepairs();
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = S.of(context);
     final colors = Theme.of(context).colorScheme;
+    final hasActiveFilters =
+        _selectedLocation != null ||
+        _selectedSkillId != null ||
+        _minBudget != null;
 
     return Column(
       children: [
@@ -228,7 +95,7 @@ class _RepairsFeedTabState extends State<RepairsFeedTab> {
                 onPressed: _openFilterBottomSheet,
                 icon: Icon(
                   Icons.filter_list_alt,
-                  color: (_selectedLocation != null || _selectedSkillId != null || _minBudget != null)
+                  color: hasActiveFilters
                       ? colors.primary
                       : colors.onSurfaceVariant,
                 ),
@@ -277,28 +144,9 @@ class _RepairsFeedTabState extends State<RepairsFeedTab> {
 
               if (state is OpenRepairsLoaded) {
                 if (state.repairs.isEmpty) {
-                  return Center(
-                    child: Padding(
-                      padding: const EdgeInsets.all(24.0),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            Icons.home_repair_service_outlined,
-                            size: 64,
-                            color: colors.outline,
-                          ),
-                          const SizedBox(height: 16),
-                          Text(
-                            l10n.noRepairsPostedYet,
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+                  return EmptyStateView(
+                    icon: Icons.home_repair_service_outlined,
+                    title: l10n.noRepairsPostedYet,
                   );
                 }
 

@@ -43,7 +43,7 @@ class SeekerApplicationCard extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      application.jobTitle ?? 'Job Position',
+                      application.jobTitle ?? l10n.jobPosition,
                       style: textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),

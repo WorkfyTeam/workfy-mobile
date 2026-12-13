@@ -33,9 +33,9 @@ class RepairDetailsBottomSheet extends StatelessWidget {
         : '${repair.budgetMin.toStringAsFixed(0)} - ${repair.budgetMax.toStringAsFixed(0)} EGP';
 
     return Padding(
-      padding: EdgeInsets.only(
-        left: 20,
-        right: 20,
+      padding: EdgeInsetsDirectional.only(
+        start: 20,
+        end: 20,
         top: 20,
         bottom: MediaQuery.of(context).viewInsets.bottom + 24,
       ),

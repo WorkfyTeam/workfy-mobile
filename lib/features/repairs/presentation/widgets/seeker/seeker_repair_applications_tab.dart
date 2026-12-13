@@ -14,18 +14,20 @@ class SeekerRepairApplicationsTab extends StatefulWidget {
   const SeekerRepairApplicationsTab({super.key});
 
   @override
-  State<SeekerRepairApplicationsTab> createState() => _SeekerRepairApplicationsTabState();
+  State<SeekerRepairApplicationsTab> createState() =>
+      _SeekerRepairApplicationsTabState();
 }
 
-class _SeekerRepairApplicationsTabState extends State<SeekerRepairApplicationsTab> {
+class _SeekerRepairApplicationsTabState
+    extends State<SeekerRepairApplicationsTab> {
   RepairApplicationStatus? _selectedStatus;
 
-  final List<(String label, RepairApplicationStatus? status)> _filters = const [
-    ('All', null),
-    ('Applied', RepairApplicationStatus.applied),
-    ('Accepted', RepairApplicationStatus.accepted),
-    ('Rejected', RepairApplicationStatus.rejected),
-    ('Withdrawn', RepairApplicationStatus.withdrawn),
+  final List<RepairApplicationStatus?> _filters = const [
+    null,
+    RepairApplicationStatus.applied,
+    RepairApplicationStatus.accepted,
+    RepairApplicationStatus.rejected,
+    RepairApplicationStatus.withdrawn,
   ];
 
   @override
@@ -36,8 +38,8 @@ class _SeekerRepairApplicationsTabState extends State<SeekerRepairApplicationsTa
 
   void _fetchApplications() {
     context.read<RepairsBloc>().add(
-          LoadMyRepairApplicationsEvent(status: _selectedStatus),
-        );
+      LoadMyRepairApplicationsEvent(status: _selectedStatus),
+    );
   }
 
   void _onFilterSelected(RepairApplicationStatus? status) {
@@ -61,18 +63,23 @@ class _SeekerRepairApplicationsTabState extends State<SeekerRepairApplicationsTa
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           child: Row(
             children: _filters.map((filter) {
-              final isSelected = _selectedStatus == filter.$2;
+              final isSelected = _selectedStatus == filter;
+              final label = filter == null ? l10n.allPosts : filter.label(l10n);
               return Padding(
-                padding: const EdgeInsets.only(right: 8.0),
+                padding: const EdgeInsetsDirectional.only(end: 8.0),
                 child: ChoiceChip(
                   showCheckmark: false,
-                  label: Text(filter.$1),
+                  label: Text(label),
                   selected: isSelected,
-                  onSelected: (_) => _onFilterSelected(filter.$2),
+                  onSelected: (_) => _onFilterSelected(filter),
                   selectedColor: colors.primaryContainer,
                   labelStyle: TextStyle(
-                    color: isSelected ? colors.onPrimaryContainer : colors.onSurfaceVariant,
-                    fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                    color: isSelected
+                        ? colors.onPrimaryContainer
+                        : colors.onSurfaceVariant,
+                    fontWeight: isSelected
+                        ? FontWeight.bold
+                        : FontWeight.normal,
                   ),
                 ),
               );
@@ -84,14 +91,14 @@ class _SeekerRepairApplicationsTabState extends State<SeekerRepairApplicationsTa
           child: BlocConsumer<RepairsBloc, RepairsState>(
             listener: (context, state) {
               if (state is RepairApplicationActionSuccess) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(state.message)),
-                );
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(SnackBar(content: Text(state.message)));
                 _fetchApplications();
               } else if (state is RepairsFailure) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(state.failure.message)),
-                );
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(SnackBar(content: Text(state.failure.message)));
               }
             },
             buildWhen: (previous, current) =>
@@ -167,8 +174,8 @@ class _SeekerRepairApplicationsTabState extends State<SeekerRepairApplicationsTa
                         application: app,
                         onWithdraw: () {
                           context.read<RepairsBloc>().add(
-                                WithdrawRepairApplicationEvent(app.id),
-                              );
+                            WithdrawRepairApplicationEvent(app.id),
+                          );
                         },
                       );
                     },

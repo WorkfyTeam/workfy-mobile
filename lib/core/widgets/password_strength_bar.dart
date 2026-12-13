@@ -88,7 +88,7 @@ class _PasswordStrengthBarState extends State<PasswordStrengthBar> {
                 curve: Curves.easeOut,
                 duration: const Duration(milliseconds: 300),
                 height: 5,
-                margin: EdgeInsets.only(right: index < 3 ? 6 : 0),
+                margin: EdgeInsetsDirectional.only(end: index < 3 ? 6 : 0),
                 decoration: BoxDecoration(
                   color: isFilled
                       ? colors.tertiary

@@ -57,7 +57,9 @@ class _HomeownerHomeViewState extends State<HomeownerHomeView> {
           ),
           BlocBuilder<AuthBloc, AuthState>(
             builder: (context, state) {
-              if (state is! AuthAuthenticated || state.user.isVerified) return const SizedBox.shrink();
+              if (state is! AuthAuthenticated || state.user.isVerified) {
+                return const SizedBox.shrink();
+              }
               return Container(
                 margin: const EdgeInsets.only(bottom: 16),
                 padding: const EdgeInsets.all(16),
@@ -69,19 +71,17 @@ class _HomeownerHomeViewState extends State<HomeownerHomeView> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Verification required',
+                      l10n.verificationRequiredRepair,
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     const SizedBox(height: 6),
-                    const Text(
-                      'Verify your account before posting repair requests.',
-                    ),
+                    Text(l10n.verificationRequiredRepairMessage),
                     const SizedBox(height: 10),
                     OutlinedButton(
                       onPressed: _upload,
-                      child: const Text('Upload documents'),
+                      child: Text(l10n.uploadDocumentsActionRepair),
                     ),
                   ],
                 ),
@@ -89,7 +89,7 @@ class _HomeownerHomeViewState extends State<HomeownerHomeView> {
             },
           ),
           AppButton.primary(
-            text: 'Post a Repair Request',
+            text: l10n.postRepairRequest,
             leadingIcon: const Icon(Icons.add_home_work_outlined),
             onPressed: () => context.push(AppRoutes.createRepair),
           ),
@@ -98,29 +98,29 @@ class _HomeownerHomeViewState extends State<HomeownerHomeView> {
             scrollDirection: Axis.horizontal,
             child: Row(
               children: [
-                _chip('All', null),
-                ...RepairStatus.values.map((s) => _chip(s.value, s)),
+                _chip(l10n.allPosts, null),
+                ...RepairStatus.values.map((s) => _chip(s.label(l10n), s)),
               ],
             ),
           ),
           const SizedBox(height: 16),
           BlocBuilder<RepairsBloc, RepairsState>(
             builder: (context, state) {
-              if (state is RepairsInitial || state is RepairsLoading) return const Shimmer(child: ShimmerBox(height: 120));
-              if (state is RepairsFailure)
-                {
+              if (state is RepairsInitial || state is RepairsLoading) {
+                return const Shimmer(child: ShimmerBox(height: 120));
+              }
+              if (state is RepairsFailure) {
                 return CustomErrorWidget(
-                  title: 'Unable to load repairs',
+                  title: l10n.unableToLoadRepairs,
                   message: state.failure.message,
                   onRetry: _load,
                 );
               }
               if (state is MyRepairsLoaded) {
-                if (state.repairs.isEmpty)
-                  {
-                  return const Padding(
+                if (state.repairs.isEmpty) {
+                  return Padding(
                     padding: EdgeInsets.all(32),
-                    child: Center(child: Text('No repair requests yet.')),
+                    child: Center(child: Text(l10n.noRepairRequestsYet)),
                   );
                 }
                 return Column(
@@ -144,7 +144,7 @@ class _HomeownerHomeViewState extends State<HomeownerHomeView> {
   }
 
   Widget _chip(String label, RepairStatus? status) => Padding(
-    padding: const EdgeInsets.only(right: 8),
+    padding: const EdgeInsetsDirectional.only(end: 8),
     child: ChoiceChip(
       label: Text(label),
       selected: _filter == status,

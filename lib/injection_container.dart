@@ -47,18 +47,18 @@ Future<void> init() async {
 
   sl.registerLazySingleton<DioClient>(() => DioClient(sl(), sl()));
 
-  //! Core - Localization & Theme
-  sl.registerFactory<LocaleCubit>(() => LocaleCubit(sl()));
-  sl.registerFactory<ThemeCubit>(() => ThemeCubit(sl()));
+  //! Core - Localization & Theme (app-wide singletons)
+  sl.registerLazySingleton<LocaleCubit>(() => LocaleCubit(sl()));
+  sl.registerLazySingleton<ThemeCubit>(() => ThemeCubit(sl()));
 
-  //! Features - Auth
+  //! Features - Auth (AuthBloc is app-wide singleton)
   sl.registerLazySingleton<AuthRemoteDataSource>(
     () => AuthRemoteDataSourceImpl(sl(), sl()),
   );
   sl.registerLazySingleton<AuthRepository>(
     () => AuthRepositoryImpl(sl(), sl()),
   );
-  sl.registerFactory<AuthBloc>(() => AuthBloc(sl()));
+  sl.registerLazySingleton<AuthBloc>(() => AuthBloc(sl()));
 
   //! Features - Profile & Onboarding
   sl.registerLazySingleton<ProfileRemoteDataSource>(

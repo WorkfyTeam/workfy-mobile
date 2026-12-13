@@ -75,7 +75,7 @@
   "step1": "بيانات اعتماد الحساب",
   "next": "التالي",
   "continueSignupWithOptions": "أو سجّل باستخدام",
-  "HaveLoginAccount": "مسجّل بالفعل؟",
+  "haveLoginAccount": "مسجّل بالفعل؟",
   "haveLoginAccount": "هل أنت مسجّل بالفعل؟",
   "signupScreenFooterTerms": "بتسجيلك، أنت توافق على WorkBridge’s",
   "signupTitle3": "أكمل ملفك الشخصي",
@@ -88,13 +88,11 @@
   "signupSubtitle3BusinessProfile": "قدّم تفاصيل شركتك لنشر الوظائف، واكتشاف المواهب المصرية، وإدارة التوظيف في جميع المحافظات.",
   "emailExample": "email@exmaple.com",
   "emailAddress": "عنوان البريد الإلكتروني",
-  "re-enterPassword": "أعد إدخال كلمة المرور",
   "createSecurePassword": "أنشئ كلمة مرور آمنة",
   "reEnterPassword": "أعد إدخال كلمة المرور",
   "email": "البريد الإلكتروني",
   "yourEmail": "your@email.com",
   "enterYourPassword": "أدخل كلمة المرور",
-  "continue": "متابعة",
   "hirePathTitle": "أريد التوظيف",
   "workPathSubtitle": "إذا كنت تبحث عن فرص عمل مرنة",
   "choosePath": "اختر مسارك",
@@ -128,12 +126,23 @@
   "uploadID": "ارفع بطاقة الهوية",
   "requiredDocumentsSubtitle": "يرجى رفع صور واضحة للتحقق من هويتك",
   "skill": "المهارة {skillNum}",
+  "@skillNum": {
+    "placeholders": {
+      "skillNum": {
+        "type": "int"
+      }
+    }
+  },
   "phoneNumber": "رقم الهاتف",
   "supportedFormats": "الصيغ المدعومة: JPG وPNG وPDF (بحد أقصى 5MB لكل ملف)",
   "jobPreferencesSkills": "تفضيلات الوظائف والمهارات",
   "gender": "الجنس",
   "mainSkill": "المهارة الرئيسية",
   "jobPreferencesSkillsSubtitle": "بما في ذلك المجالات والمهارات التي أتقنتها في كل مجال.",
+  "selectSkills": "اختر المهارات",
+  "jobTypesPreferred": "أنواع الوظائف المفضلة",
+  "yourSkills": "مهاراتك",
+  "noSkillsSelectedPrompt": "لم تختر أي مهارات بعد. اضغط أدناه لاختيار المهارات المتاحة.",
   "basicInformation": "المعلومات الأساسية",
   "selectYourGender": "اختر جنسك",
   "nationalIDCard": "بطاقة الرقم القومي",
@@ -141,7 +150,7 @@
   "city": "المدينة",
   "dateOfBirth": "تاريخ الميلاد",
   "completeYourProfile": "أكمل ملفك الشخصي",
-  "PreferencesSkills": "التفضيلات والمهارات",
+  "preferencesSkills": "التفضيلات والمهارات",
   "uploadDocuments": "رفع المستندات",
   "skipForNow": "تخطي الآن",
   "errorEmailField": "أدخل بريدًا إلكترونيًا صالحًا",
@@ -209,7 +218,7 @@
       }
     }
   },
-  "jobDetails&Apply": "تفاصيل الوظيفة والتقديم",
+  "jobDetailsAndApply": "تفاصيل الوظيفة والتقديم",
   "backToHome": "العودة إلى الصفحة الرئيسية",
   "aboutTheJob": "نبذة عن الوظيفة",
   "youAreAllSet": "أنت جاهز تمامًا!",
@@ -278,6 +287,8 @@
   "noBioAddedYet": "لم تتم إضافة سيرة ذاتية بعد",
   "editBio": "تعديل السيرة الذاتية",
   "businessName": "اسم النشاط التجاري",
+  "businessNameLengthError": "يجب ألا يقل اسم النشاط التجاري عن حرفين",
+  "businessDetails": "تفاصيل النشاط التجاري",
   "industry": "المجال",
   "appPreferences": "تفضيلات التطبيق",
   "darkMode": "الوضع الليلي",
@@ -348,5 +359,147 @@
   "viewPublicHomeownerReviews": "عرض تقييماتك العامة كعميل",
   "accountVerified": "الحساب موثّق",
   "uploadVerificationDocuments": "رفع مستندات التوثيق",
-  "acceptApplicantConfirmContent": "قبول هذا الفني سيقوم بتعيين طلب الصيانة له ورفض بقية المتقدمين تلقائيًا."
+  "acceptApplicantConfirmContent": "قبول هذا الفني سيقوم بتعيين طلب الصيانة له ورفض بقية المتقدمين تلقائيًا.",
+  "homeowner": "صاحب منزل",
+  "myProfile": "ملفي الشخصي",
+  "skills": "المهارات",
+  "copiedEmailToClipboard": "تم نسخ البريد الإلكتروني ({email}) إلى الحافظة",
+  "@copiedEmailToClipboard": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "noEmailAvailable": "لا يوجد بريد إلكتروني متاح",
+  "sunday": "الأحد",
+  "monday": "الإثنين",
+  "tuesday": "الثلاثاء",
+  "wednesday": "الأربعاء",
+  "thursday": "الخميس",
+  "friday": "الجمعة",
+  "saturday": "السبت",
+  "dayNumber": "اليوم {day}",
+  "@dayNumber": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "jobApplicants": "المتقدمون للوظيفة",
+  "deleteJobConfirmTitle": "حذف الوظيفة؟",
+  "deleteJobConfirmMessage": "هل أنت متأكد من حذف \"{jobTitle}\"؟ لا يمكن التراجع عن هذا الإجراء.",
+  "@deleteJobConfirmMessage": {
+    "placeholders": {
+      "jobTitle": {
+        "type": "String"
+      }
+    }
+  },
+  "delete": "حذف",
+  "deleteJobTooltip": "حذف الوظيفة",
+  "jobDeletedSuccess": "تم حذف الوظيفة بنجاح",
+  "postJobEmptySubtitle": "انشر وظيفة لبدء استقبال طلبات المتقدمين.",
+  "jobStatusOpen": "مفتوحة",
+  "jobStatusFilled": "مكتملة",
+  "jobStatusClosed": "مغلقة",
+  "applicantsCountLabel": "{count} متقدم",
+  "@applicantsCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewApplicantsLabel": "عرض المتقدمين",
+  "applicationDetails": "تفاصيل الطلب",
+  "jobPosition": "المسمى الوظيفي",
+  "submittedOnDate": "تم التقديم في {date}",
+  "@submittedOnDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "decisionLabel": "القرار: {status}",
+  "@decisionLabel": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "updatedOnDate": "تم التحديث في {date}",
+  "@updatedOnDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "contactBusiness": "التواصل مع صاحب العمل",
+  "pickFromGallery": "اختيار من المعرض",
+  "captureWithCamera": "التقاط بالكاميرا",
+  "tryMockPhoto": "تجربة صورة افتراضية",
+  "sampleImageLoadError": "تعذر تحميل الصورة التجريبية.",
+  "photoPickerUnavailable": "منتقي الصور غير متاح. أعد تشغيل التطبيق وحاول مرة أخرى.",
+  "photoPickerOpenError": "تعذر فتح منتقي الصور.",
+  "nationalIdFront": "الرقم القومي (الوجه الأمامي)",
+  "nationalIdBack": "الرقم القومي (الوجه الخلفي)",
+  "missingDocumentsError": "يرجى رفع جميع المستندات المطلوبة. الناقص: {docs}.",
+  "@missingDocumentsError": {
+    "placeholders": {
+      "docs": {
+        "type": "String"
+      }
+    }
+  },
+  "documentUploadedSuccess": "تم رفع المستند بنجاح",
+  "documentAlreadyUploaded": "تم رفع المستند بالفعل.",
+  "uploadIdFrontSubtitle": "ارفع الوجه الأمامي لبطاقة الهوية",
+  "uploadIdBackSubtitle": "ارفع الوجه الخلفي لبطاقة الهوية",
+  "uploadCriminalRecordSubtitle": "ارفع شهادة فيش وتشبيه حديثة",
+  "photoSelected": "تم اختيار الصورة",
+  "removePhoto": "إزالة الصورة",
+  "businessNameHint": "مثال: شركة النور للتقنية",
+  "industryHint": "مثال: التقنية، التجزئة، الضيافة",
+  "repairTitleLabel": "العنوان",
+  "repairDescriptionLabel": "الوصف",
+  "skillRequiredLabel": "المهارة *",
+  "budgetMinLabel": "الحد الأدنى للميزانية (ج.م)",
+  "budgetMaxLabel": "الحد الأقصى للميزانية (ج.م)",
+  "budgetLabel": "الميزانية",
+  "contactPhoneLabel": "رقم هاتف التواصل",
+  "markAsCompletedQuestion": "تحديد كمكتمل؟",
+  "markAsCompletedMessage": "تأكيد الإكمال يتيح لك وللعامل إضافة تقييم.",
+  "markAsCompleted": "تحديد كمكتمل",
+  "repairMarkedCompletedSuccess": "تم تحديد طلب الصيانة كمكتمل!",
+  "cancelRequestConfirmTitle": "إلغاء الطلب؟",
+  "cancelRequestConfirmMessage": "لا يمكن إعادة فتح هذا الطلب بعد إلغائه.",
+  "keepRequest": "إبقاء",
+  "unableToLoadRepairs": "تعذر تحميل طلبات الصيانة",
+  "applicationsCount": "{count} طلبات",
+  "@applicationsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "minBudgetHint": "مثال: 200",
+  "reviewsCountLabel": "{count} تقييم",
+  "@reviewsCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewReviews": "عرض التقييمات",
+  "repairStatusOpen": "مفتوح",
+  "repairStatusAssigned": "مُعيّن",
+  "repairStatusCompleted": "مكتمل",
+  "repairStatusCancelled": "ملغي"
 }

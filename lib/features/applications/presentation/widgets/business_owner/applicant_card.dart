@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:workbridge/features/applications/domain/entities/application_entity.dart';
 import 'package:workbridge/features/applications/presentation/widgets/application_status_badge.dart';
+import 'package:workbridge/generated/l10n.dart';
 
 class ApplicantCard extends StatelessWidget {
   final ApplicationEntity application;
@@ -17,6 +18,7 @@ class ApplicantCard extends StatelessWidget {
     final theme = Theme.of(context);
     final textTheme = theme.textTheme;
     final colors = theme.colorScheme;
+    final l10n = S.of(context);
 
     final formattedDate =
         '${application.appliedAt.day}/${application.appliedAt.month}/${application.appliedAt.year}';
@@ -119,13 +121,13 @@ class ApplicantCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Applied on $formattedDate',
+                    l10n.submittedOnDate(formattedDate),
                     style: textTheme.bodySmall?.copyWith(color: colors.outline),
                   ),
                   Row(
                     children: [
                       Text(
-                        'View Profile',
+                        l10n.applicantProfile,
                         style: textTheme.labelMedium?.copyWith(
                           color: colors.primary,
                           fontWeight: FontWeight.bold,

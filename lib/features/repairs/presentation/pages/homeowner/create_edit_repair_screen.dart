@@ -17,6 +17,7 @@ import 'package:workbridge/features/repairs/domain/entities/repair_request_entit
 import 'package:workbridge/features/repairs/presentation/bloc/repairs_bloc.dart';
 import 'package:workbridge/features/repairs/presentation/bloc/repairs_event.dart';
 import 'package:workbridge/features/repairs/presentation/bloc/repairs_state.dart';
+import 'package:workbridge/generated/l10n.dart';
 
 class CreateEditRepairScreen extends StatefulWidget {
   final RepairRequestEntity? existingRepair;
@@ -66,8 +67,9 @@ class _CreateEditRepairScreenState extends State<CreateEditRepairScreen> {
       setState(() {});
       return;
     }
-    final min = double.parse(_min.text.trim());
-    final max = double.parse(_max.text.trim());
+    final min = double.tryParse(_min.text.trim());
+    final max = double.tryParse(_max.text.trim());
+    if (min == null || max == null) return;
     if (_editing) {
       context.read<RepairsBloc>().add(
         UpdateOrCancelRepairEvent(
@@ -97,187 +99,198 @@ class _CreateEditRepairScreenState extends State<CreateEditRepairScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => BlocListener<JobsBloc, JobsState>(
-    listener: (_, state) {
-      if (state is JobSkillsLoaded) setState(() => _skills = state.skills);
-    },
-    child: BlocConsumer<RepairsBloc, RepairsState>(
-      listener: (context, state) {
-        if (state is RepairCreatedSuccess || state is RepairUpdatedSuccess) {
-          context.read<RepairsBloc>().add(const LoadMyRepairsEvent());
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                _editing
-                    ? 'Repair updated successfully'
-                    : 'Repair posted successfully',
-              ),
-            ),
-          );
-          context.pop();
-        }
-        if (state is RepairsFailure) {
-          final f = state.failure;
-          if (f is ServerFailure && f.statusCode == 403) {
-            showDialog(
-              context: context,
-              builder: (dialogContext) => AlertDialog(
-                title: const Text('Verification required'),
-                content: const Text(
-                  'Upload verification documents before posting a repair request.',
+  Widget build(BuildContext context) {
+    final l10n = S.of(context);
+    return BlocListener<JobsBloc, JobsState>(
+      listener: (_, state) {
+        if (state is JobSkillsLoaded) setState(() => _skills = state.skills);
+      },
+      child: BlocConsumer<RepairsBloc, RepairsState>(
+        listener: (context, state) {
+          if (state is RepairCreatedSuccess || state is RepairUpdatedSuccess) {
+            context.read<RepairsBloc>().add(const LoadMyRepairsEvent());
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                  _editing
+                      ? l10n.repairUpdatedSuccess
+                      : l10n.repairPostedSuccess,
                 ),
-                actions: [
-                  TextButton(
-                    onPressed: () => Navigator.pop(dialogContext),
-                    child: const Text('Cancel'),
-                  ),
-                  ElevatedButton(
-                    onPressed: () {
-                      Navigator.pop(dialogContext);
-                      context.push(
-                        '${AppRoutes.completeProfileDetails}?step=1',
-                        extra: UserPath.jobSeeker,
-                      );
-                    },
-                    child: const Text('Upload documents'),
-                  ),
-                ],
               ),
             );
-          } else {
-            showFailureBottomSheet(context, f);
+            context.pop();
           }
-        }
-      },
-      builder: (context, state) {
-        final busy = state is RepairsLoading;
-        return Scaffold(
-          appBar: AppBar(
-            title: Text(
-              _editing ? 'Edit Repair Request' : 'Post a Repair Request',
-            ),
-          ),
-          body: Form(
-            key: _key,
-            child: ListView(
-              padding: const EdgeInsets.all(20),
-              children: [
-                AppTextField(
-                  label: 'Title',
-                  controller: _title,
-                  isRequired: true,
-                  enabled: !busy,
-                  maxLength: 120,
-                  validator: (v) {
-                    final n = v?.trim().length ?? 0;
-                    return n < 3 || n > 120
-                        ? 'Title must be 3-120 characters'
-                        : null;
-                  },
-                ),
-                const SizedBox(height: 16),
-                Text('Skill *', style: Theme.of(context).textTheme.labelLarge),
-                const SizedBox(height: 8),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: _skills
-                      .map(
-                        (s) => AppChoiceChip(
-                          label: Text(s.name),
-                          selected: _skillId == s.id,
-                          enabled: !busy,
-                          onSelected: (_) => setState(() => _skillId = s.id),
-                        ),
-                      )
-                      .toList(),
-                ),
-                if (_skillId == null)
-                  const Padding(
-                    padding: EdgeInsets.only(top: 6),
-                    child: Text(
-                      'Select one skill',
-                      style: TextStyle(color: Colors.red),
+          if (state is RepairsFailure) {
+            final f = state.failure;
+            if (f is ServerFailure && f.statusCode == 403) {
+              showDialog(
+                context: context,
+                builder: (dialogContext) => AlertDialog(
+                  title: Text(l10n.verificationRequiredRepair),
+                  content: Text(l10n.verificationRequiredRepairMessage),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.pop(dialogContext),
+                      child: Text(l10n.cancel),
                     ),
-                  ),
-                const SizedBox(height: 16),
-                AppTextField(
-                  label: 'Description',
-                  controller: _description,
-                  isRequired: true,
-                  maxLength: 2000,
-                  minLines: 4,
-                  maxLines: 6,
-                  validator: (v) =>
-                      (v?.trim().isEmpty ?? true) || (v!.trim().length > 2000)
-                      ? 'Description is required and must be 2000 characters or fewer'
-                      : null,
-                ),
-                const SizedBox(height: 16),
-                AppTextField(
-                  label: 'Location',
-                  controller: _location,
-                  isRequired: true,
-                  validator: (v) =>
-                      v?.trim().isEmpty ?? true ? 'Location is required' : null,
-                ),
-                const SizedBox(height: 16),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: AppTextField(
-                        label: 'Budget min (EGP)',
-                        controller: _min,
-                        isRequired: true,
-                        keyboardType: TextInputType.number,
-                        inputFormatters: [
-                          FilteringTextInputFormatter.allow(RegExp(r'[0-9.]')),
-                        ],
-                        validator: (v) => _numberError(v, false),
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: AppTextField(
-                        label: 'Budget max (EGP)',
-                        controller: _max,
-                        isRequired: true,
-                        keyboardType: TextInputType.number,
-                        inputFormatters: [
-                          FilteringTextInputFormatter.allow(RegExp(r'[0-9.]')),
-                        ],
-                        validator: (v) => _numberError(v, true),
-                      ),
+                    ElevatedButton(
+                      onPressed: () {
+                        Navigator.pop(dialogContext);
+                        context.push(
+                          '${AppRoutes.completeProfileDetails}?step=1',
+                          extra: UserPath.jobSeeker,
+                        );
+                      },
+                      child: Text(l10n.uploadDocumentsActionRepair),
                     ),
                   ],
                 ),
-                const SizedBox(height: 16),
-                AppTextField(
-                  label: 'Contact phone',
-                  controller: _phone,
-                  keyboardType: TextInputType.phone,
-                  helperText: 'This stays hidden until a worker is accepted.',
-                ),
-                const SizedBox(height: 24),
-                AppButton.primary(
-                  text: _editing ? 'Save Changes' : 'Post Request',
-                  isLoading: busy,
-                  onPressed: busy ? null : _submit,
-                ),
-              ],
+              );
+            } else {
+              showFailureBottomSheet(context, f);
+            }
+          }
+        },
+        builder: (context, state) {
+          final busy = state is RepairsLoading;
+          return Scaffold(
+            appBar: AppBar(
+              title: Text(
+                _editing ? l10n.editRepairRequest : l10n.postRepairRequest,
+              ),
             ),
-          ),
-        );
-      },
-    ),
-  );
+            body: Form(
+              key: _key,
+              child: ListView(
+                padding: const EdgeInsets.all(20),
+                children: [
+                  AppTextField(
+                    label: l10n.repairTitleLabel,
+                    controller: _title,
+                    isRequired: true,
+                    enabled: !busy,
+                    maxLength: 120,
+                    validator: (v) {
+                      final n = v?.trim().length ?? 0;
+                      return n < 3 || n > 120
+                          ? l10n.repairTitleLengthError
+                          : null;
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    l10n.skillRequiredLabel,
+                    style: Theme.of(context).textTheme.labelLarge,
+                  ),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: _skills
+                        .map(
+                          (s) => AppChoiceChip(
+                            label: Text(s.name),
+                            selected: _skillId == s.id,
+                            enabled: !busy,
+                            onSelected: (_) => setState(() => _skillId = s.id),
+                          ),
+                        )
+                        .toList(),
+                  ),
+                  if (_skillId == null)
+                    Padding(
+                      padding: EdgeInsets.only(top: 6),
+                      child: Text(
+                        l10n.selectRepairSkill,
+                        style: const TextStyle(color: Colors.red),
+                      ),
+                    ),
+                  const SizedBox(height: 16),
+                  AppTextField(
+                    label: l10n.repairDescriptionLabel,
+                    controller: _description,
+                    isRequired: true,
+                    maxLength: 2000,
+                    minLines: 4,
+                    maxLines: 6,
+                    validator: (v) =>
+                        (v?.trim().isEmpty ?? true) || (v!.trim().length > 2000)
+                        ? l10n.repairDescriptionError
+                        : null,
+                  ),
+                  const SizedBox(height: 16),
+                  AppTextField(
+                    label: l10n.locationLabel,
+                    controller: _location,
+                    isRequired: true,
+                    validator: (v) => v?.trim().isEmpty ?? true
+                        ? l10n.repairLocationRequired
+                        : null,
+                  ),
+                  const SizedBox(height: 16),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: AppTextField(
+                          label: l10n.budgetMinLabel,
+                          controller: _min,
+                          isRequired: true,
+                          keyboardType: TextInputType.number,
+                          inputFormatters: [
+                            FilteringTextInputFormatter.allow(
+                              RegExp(r'[0-9.]'),
+                            ),
+                          ],
+                          validator: (v) => _numberError(v, false),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: AppTextField(
+                          label: l10n.budgetMaxLabel,
+                          controller: _max,
+                          isRequired: true,
+                          keyboardType: TextInputType.number,
+                          inputFormatters: [
+                            FilteringTextInputFormatter.allow(
+                              RegExp(r'[0-9.]'),
+                            ),
+                          ],
+                          validator: (v) => _numberError(v, true),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  AppTextField(
+                    label: l10n.contactPhoneLabel,
+                    controller: _phone,
+                    keyboardType: TextInputType.phone,
+                    helperText: l10n.repairContactPhoneHelper,
+                  ),
+                  const SizedBox(height: 24),
+                  AppButton.primary(
+                    text: _editing ? l10n.save : l10n.postRepairRequest,
+                    isLoading: busy,
+                    onPressed: busy ? null : _submit,
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
   String? _numberError(String? value, bool isMax) {
     final n = double.tryParse(value?.trim() ?? '');
-    if (n == null || n < 0) return 'Enter a number 0 or greater';
+    final l10n = S.of(context);
+    if (n == null || n < 0) return l10n.repairBudgetNumberError;
     if (isMax) {
       final min = double.tryParse(_min.text.trim());
-      if (min != null && n < min) return 'Must be greater than or equal to min';
+      if (min != null && n < min) return l10n.repairBudgetRangeError;
     }
     return null;
   }

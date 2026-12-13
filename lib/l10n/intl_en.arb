@@ -23,6 +23,7 @@
   "errorEmailField": "Enter a valid email",
   "errorConfirmPasswordField": "Password must be 8 length",
   "errorFieldIsEmpty": "This field can't be empty",
+  "errorPhoneOrEmailField": "Enter a valid phone number or email",
   "rememberCheckbox": "Remember me",
   "forgotPassword": "Forgot password?",
   "login": "Log in",
@@ -100,9 +101,13 @@
   "profile": "Profile",
   "completeYourProfile": "Complete Your Profile",
   "basicInformation": "Basic Information",
-  "PreferencesSkills": "Preferences & Skills",
+  "preferencesSkills": "Preferences & Skills",
   "jobPreferencesSkills": "Job Preferences & Skills",
   "jobPreferencesSkillsSubtitle": "including the fields and skills you have mastered in each area.",
+  "selectSkills": "Select Skills",
+  "jobTypesPreferred": "Job Types Preferred",
+  "yourSkills": "Your Skills",
+  "noSkillsSelectedPrompt": "No skills selected yet. Tap below to pick from available skills.",
   "requiredDocuments": "Required Documents",
   "uploadDocuments": "Upload Documents",
   "requiredDocumentsSubtitle": "Please upload clear photos to verify your identity",
@@ -133,6 +138,7 @@
   "somethingWentWrong": "Something went wrong",
   "applicationSent": "Application sent",
   "jobDetailsAndApply": "Job details & Apply",
+  "totalRequestedForPosition": "Total workers requested for this position",
   "aboutTheJob": "About the job",
   "noAvailableDescriptionForJob": "No description provided for this job role.",
   "applyForPosition": "Apply for this position",
@@ -260,6 +266,8 @@
   "noBioAddedYet": "No bio added yet",
   "editBio": "Edit Bio",
   "businessName": "Business Name",
+  "businessNameLengthError": "Business name must be at least 2 characters",
+  "businessDetails": "Business Details",
   "industry": "Industry",
   "appPreferences": "App Preferences",
   "darkMode": "Dark Mode",
@@ -349,5 +357,147 @@
   "viewPublicHomeownerReviews": "View your public homeowner reviews",
   "accountVerified": "Account Verified",
   "uploadVerificationDocuments": "Upload verification documents",
-  "acceptApplicantConfirmContent": "Accepting this worker will assign the repair request to them and automatically reject other applicants."
+  "acceptApplicantConfirmContent": "Accepting this worker will assign the repair request to them and automatically reject other applicants.",
+  "homeowner": "Homeowner",
+  "myProfile": "My Profile",
+  "skills": "Skills",
+  "copiedEmailToClipboard": "Copied email ({email}) to clipboard",
+  "@copiedEmailToClipboard": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "noEmailAvailable": "No email address available",
+  "sunday": "Sunday",
+  "monday": "Monday",
+  "tuesday": "Tuesday",
+  "wednesday": "Wednesday",
+  "thursday": "Thursday",
+  "friday": "Friday",
+  "saturday": "Saturday",
+  "dayNumber": "Day {day}",
+  "@dayNumber": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "jobApplicants": "Job Applicants",
+  "deleteJobConfirmTitle": "Delete Job?",
+  "deleteJobConfirmMessage": "Are you sure you want to delete \"{jobTitle}\"? This action cannot be undone.",
+  "@deleteJobConfirmMessage": {
+    "placeholders": {
+      "jobTitle": {
+        "type": "String"
+      }
+    }
+  },
+  "delete": "Delete",
+  "deleteJobTooltip": "Delete job",
+  "jobDeletedSuccess": "Job deleted successfully",
+  "postJobEmptySubtitle": "Post a job to start receiving applicant submissions.",
+  "jobStatusOpen": "Open",
+  "jobStatusFilled": "Filled",
+  "jobStatusClosed": "Closed",
+  "applicantsCountLabel": "{count} Applicants",
+  "@applicantsCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewApplicantsLabel": "View Applicants",
+  "applicationDetails": "Application Details",
+  "jobPosition": "Job Position",
+  "submittedOnDate": "Submitted on {date}",
+  "@submittedOnDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "decisionLabel": "Decision: {status}",
+  "@decisionLabel": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "updatedOnDate": "Updated on {date}",
+  "@updatedOnDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "contactBusiness": "Contact Business",
+  "pickFromGallery": "Pick from gallery",
+  "captureWithCamera": "Capture with camera",
+  "tryMockPhoto": "Try mock photo",
+  "sampleImageLoadError": "Could not load the sample image.",
+  "photoPickerUnavailable": "Photo picker is unavailable. Restart the app and try again.",
+  "photoPickerOpenError": "Could not open the photo picker.",
+  "nationalIdFront": "National ID (Front)",
+  "nationalIdBack": "National ID (Back)",
+  "missingDocumentsError": "Please upload all required documents. Missing: {docs}.",
+  "@missingDocumentsError": {
+    "placeholders": {
+      "docs": {
+        "type": "String"
+      }
+    }
+  },
+  "documentUploadedSuccess": "Document uploaded successfully",
+  "documentAlreadyUploaded": "Document already uploaded.",
+  "uploadIdFrontSubtitle": "Upload front side of your ID",
+  "uploadIdBackSubtitle": "Upload back side of your ID",
+  "uploadCriminalRecordSubtitle": "Upload a recent police clearance certificate",
+  "photoSelected": "Photo selected",
+  "removePhoto": "Remove photo",
+  "businessNameHint": "e.g. Acme Tech Solutions",
+  "industryHint": "e.g. Technology, Retail, Hospitality",
+  "repairTitleLabel": "Title",
+  "repairDescriptionLabel": "Description",
+  "skillRequiredLabel": "Skill *",
+  "budgetMinLabel": "Budget min (EGP)",
+  "budgetMaxLabel": "Budget max (EGP)",
+  "budgetLabel": "Budget",
+  "contactPhoneLabel": "Contact phone",
+  "markAsCompletedQuestion": "Mark as Completed?",
+  "markAsCompletedMessage": "Confirming completion lets both you and the worker leave a review.",
+  "markAsCompleted": "Mark as Completed",
+  "repairMarkedCompletedSuccess": "Repair marked as completed!",
+  "cancelRequestConfirmTitle": "Cancel request?",
+  "cancelRequestConfirmMessage": "This request cannot be reopened.",
+  "keepRequest": "Keep",
+  "unableToLoadRepairs": "Unable to load repairs",
+  "applicationsCount": "{count} applications",
+  "@applicationsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "minBudgetHint": "e.g. 200",
+  "reviewsCountLabel": "{count} Reviews",
+  "@reviewsCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewReviews": "View Reviews",
+  "repairStatusOpen": "Open",
+  "repairStatusAssigned": "Assigned",
+  "repairStatusCompleted": "Completed",
+  "repairStatusCancelled": "Cancelled"
 }

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:workbridge/core/enums/enums.dart';
 import 'package:workbridge/core/theme/theme_extension.dart';
+import 'package:workbridge/core/widgets/status_badge.dart';
 import 'package:workbridge/generated/l10n.dart';
 
 class RepairApplicationStatusBadge extends StatelessWidget {
@@ -38,20 +39,12 @@ class RepairApplicationStatusBadge extends StatelessWidget {
       ),
     };
 
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(999),
-      ),
-      child: Text(
-        label.toUpperCase(),
-        style: theme.textTheme.labelMedium?.copyWith(
-          color: fg,
-          fontWeight: FontWeight.w700,
-          fontSize: 11,
-        ),
-      ),
+    return StatusBadge(
+      label: label,
+      foregroundColor: fg,
+      backgroundColor: bg,
+      fontSize: 11,
+      uppercase: true,
     );
   }
 }

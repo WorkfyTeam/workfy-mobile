@@ -59,7 +59,9 @@ class ApplicationsScreen extends StatelessWidget {
                                 indicatorSize: TabBarIndicatorSize.tab,
                                 labelColor: colors.onPrimaryContainer,
                                 unselectedLabelColor: colors.onSurfaceVariant,
-                                labelStyle: const TextStyle(fontWeight: FontWeight.bold),
+                                labelStyle: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                ),
                                 tabs: [
                                   Tab(text: l10n.jobApplications),
                                   Tab(text: l10n.repairApplications),
@@ -82,9 +84,9 @@ class ApplicationsScreen extends StatelessWidget {
                 ),
               ),
             ),
-            const Positioned(
-              left: 0,
-              right: 0,
+            const PositionedDirectional(
+              start: 0,
+              end: 0,
               bottom: 0,
               child: AppNavigationBar(),
             ),

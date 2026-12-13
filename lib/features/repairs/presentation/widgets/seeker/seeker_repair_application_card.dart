@@ -1,4 +1,5 @@
 import 'package:flutter/services.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:workbridge/core/enums/enums.dart';
@@ -39,7 +40,10 @@ class SeekerRepairApplicationCard extends StatelessWidget {
             },
             child: Text(
               l10n.withdrawApplication,
-              style: const TextStyle(color: Colors.red, fontWeight: FontWeight.bold),
+              style: const TextStyle(
+                color: Colors.red,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
         ],
@@ -57,16 +61,13 @@ class SeekerRepairApplicationCard extends StatelessWidget {
   void _copyToClipboard(BuildContext context, String phone) {
     final l10n = S.of(context);
     Clipboard.setData(ClipboardData(text: phone));
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(l10n.phoneCopied)),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(l10n.phoneCopied)));
   }
 
-  String _formatDate(DateTime date) {
-    final months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-    final day = date.day.toString().padLeft(2, '0');
-    return '$day ${months[date.month - 1]}, ${date.year}';
-  }
+  String _formatDate(DateTime date, String locale) =>
+      DateFormat.yMMMd(locale).format(date);
 
   @override
   Widget build(BuildContext context) {
@@ -76,17 +77,18 @@ class SeekerRepairApplicationCard extends StatelessWidget {
     final palette = theme.extension<WorkBridgeThemeExtension>()!;
 
     final request = application.request;
-    final title = request?.title ?? 'Repair Request';
+    final title = request?.title ?? l10n.repairDetails;
     final location = request?.location ?? '';
     final budgetText = request != null
         ? (request.budgetMin == request.budgetMax
-            ? '${request.budgetMin.toStringAsFixed(0)} EGP'
-            : '${request.budgetMin.toStringAsFixed(0)} - ${request.budgetMax.toStringAsFixed(0)} EGP')
+              ? '${request.budgetMin.toStringAsFixed(0)} EGP'
+              : '${request.budgetMin.toStringAsFixed(0)} - ${request.budgetMax.toStringAsFixed(0)} EGP')
         : '';
 
     final contactPhone = request?.contactPhone;
     final isAccepted = application.status == RepairApplicationStatus.accepted;
-    final showContactPhone = isAccepted && contactPhone != null && contactPhone.isNotEmpty;
+    final showContactPhone =
+        isAccepted && contactPhone != null && contactPhone.isNotEmpty;
     final isCompleted = isAccepted && request?.status == RepairStatus.completed;
 
     return Container(
@@ -116,7 +118,7 @@ class SeekerRepairApplicationCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        "${l10n.posted}: ${_formatDate(application.appliedAt)}",
+                        "${l10n.posted}: ${_formatDate(application.appliedAt, l10n.localeName)}",
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: colors.outline,
                         ),
@@ -223,7 +225,7 @@ class SeekerRepairApplicationCard extends StatelessWidget {
               Divider(height: 1, color: colors.outlineVariant.withAlpha(80)),
               const SizedBox(height: 8),
               Align(
-                alignment: Alignment.centerRight,
+                alignment: AlignmentDirectional.centerEnd,
                 child: TextButton.icon(
                   onPressed: () {
                     if (request != null) {
@@ -231,9 +233,9 @@ class SeekerRepairApplicationCard extends StatelessWidget {
                     }
                   },
                   icon: const Icon(Icons.rate_review_outlined, size: 18),
-                  label: const Text(
-                    'Review Homeowner',
-                    style: TextStyle(fontWeight: FontWeight.bold),
+                  label: Text(
+                    l10n.reviewHomeowner,
+                    style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
                 ),
               ),
@@ -245,13 +247,20 @@ class SeekerRepairApplicationCard extends StatelessWidget {
               Divider(height: 1, color: colors.outlineVariant.withAlpha(80)),
               const SizedBox(height: 8),
               Align(
-                alignment: Alignment.centerRight,
+                alignment: AlignmentDirectional.centerEnd,
                 child: TextButton.icon(
                   onPressed: () => _confirmWithdraw(context),
-                  icon: const Icon(Icons.cancel_outlined, size: 16, color: Colors.red),
+                  icon: const Icon(
+                    Icons.cancel_outlined,
+                    size: 16,
+                    color: Colors.red,
+                  ),
                   label: Text(
                     l10n.withdrawApplication,
-                    style: const TextStyle(color: Colors.red, fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                      color: Colors.red,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
               ),

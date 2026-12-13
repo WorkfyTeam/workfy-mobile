@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:workbridge/core/enums/enums.dart';
+import 'package:workbridge/core/widgets/status_badge.dart';
 import 'package:workbridge/generated/l10n.dart';
 
 class ApplicationStatusBadge extends StatelessWidget {
@@ -45,21 +46,13 @@ class ApplicationStatusBadge extends StatelessWidget {
       ),
     };
 
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
-        color: bgColor,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: textColor.withAlpha(60), width: 0.8),
-      ),
-      child: Text(
-        label,
-        style: TextStyle(
-          color: textColor,
-          fontSize: fontSize,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
+    return StatusBadge(
+      label: label,
+      foregroundColor: textColor,
+      backgroundColor: bgColor,
+      borderColor: textColor.withAlpha(60),
+      fontSize: fontSize,
+      borderRadius: 12,
     );
   }
 }

@@ -76,7 +76,7 @@ class _SkillsAndPreferencesState extends State<SkillsAndPreferences> {
               ),
               const SizedBox(height: 16),
               Text(
-                'Select Skills',
+                S.of(context).selectSkills,
                 style: Theme.of(
                   context,
                 ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
@@ -167,7 +167,7 @@ class _SkillsAndPreferencesState extends State<SkillsAndPreferences> {
               const SizedBox(height: 24),
 
               Text(
-                'Job Types Preferred',
+                l10n.jobTypesPreferred,
                 style: textTheme.labelLarge?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
@@ -195,7 +195,7 @@ class _SkillsAndPreferencesState extends State<SkillsAndPreferences> {
               const SizedBox(height: 28),
 
               Text(
-                'Your Skills',
+                l10n.yourSkills,
                 style: textTheme.labelLarge?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
@@ -203,7 +203,7 @@ class _SkillsAndPreferencesState extends State<SkillsAndPreferences> {
               const SizedBox(height: 10),
               if (_selectedSkills.isEmpty)
                 Text(
-                  'No skills selected yet. Tap below to pick from available skills.',
+                  l10n.noSkillsSelectedPrompt,
                   style: textTheme.bodySmall?.copyWith(color: colors.outline),
                 )
               else

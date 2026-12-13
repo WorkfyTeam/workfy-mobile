@@ -39,9 +39,9 @@ class WorkBridgeApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider<LocaleCubit>(create: (_) => di.sl<LocaleCubit>()),
-        BlocProvider<ThemeCubit>(create: (_) => di.sl<ThemeCubit>()),
-        BlocProvider<AuthBloc>(create: (_) => di.sl<AuthBloc>()),
+        BlocProvider<LocaleCubit>.value(value: di.sl<LocaleCubit>()),
+        BlocProvider<ThemeCubit>.value(value: di.sl<ThemeCubit>()),
+        BlocProvider<AuthBloc>.value(value: di.sl<AuthBloc>()),
         BlocProvider<JobsBloc>(create: (_) => di.sl<JobsBloc>()),
         BlocProvider<ApplicationsBloc>(
           create: (_) => di.sl<ApplicationsBloc>(),
@@ -72,7 +72,7 @@ class _WorkBridgeMaterialApp extends StatelessWidget {
       themeMode: themeMode,
 
       locale: currentLocale,
-      supportedLocales: S.delegate.supportedLocales,
+      supportedLocales: S.supportedLocales,
       localizationsDelegates: [
         S.delegate,
         GlobalMaterialLocalizations.delegate,

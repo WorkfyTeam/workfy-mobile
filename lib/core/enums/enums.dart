@@ -233,6 +233,36 @@ extension ApplicationStatusL10n on ApplicationStatus {
   }
 }
 
+extension RepairStatusL10n on RepairStatus {
+  String label(S l10n) {
+    switch (this) {
+      case RepairStatus.open:
+        return l10n.repairStatusOpen;
+      case RepairStatus.assigned:
+        return l10n.repairStatusAssigned;
+      case RepairStatus.completed:
+        return l10n.repairStatusCompleted;
+      case RepairStatus.cancelled:
+        return l10n.repairStatusCancelled;
+    }
+  }
+}
+
+extension RepairApplicationStatusL10n on RepairApplicationStatus {
+  String label(S l10n) {
+    switch (this) {
+      case RepairApplicationStatus.applied:
+        return l10n.statusApplied;
+      case RepairApplicationStatus.accepted:
+        return l10n.statusAccepted;
+      case RepairApplicationStatus.rejected:
+        return l10n.statusRejected;
+      case RepairApplicationStatus.withdrawn:
+        return l10n.statusWithdrawn;
+    }
+  }
+}
+
 extension DocumentTypeL10n on DocumentType {
   String label(S l10n) {
     switch (this) {
