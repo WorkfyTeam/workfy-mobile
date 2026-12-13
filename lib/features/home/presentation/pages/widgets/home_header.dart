@@ -53,10 +53,17 @@ class HomeHeader extends StatelessWidget {
                     onTap: () => context.go(AppRoutes.profile),
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(100),
-                      child: Image.asset(AppAssets.defaultUserProfile, height: 40, width: 40),
+                      child: Image.asset(
+                        AppAssets.defaultUserProfile,
+                        height: 40,
+                        width: 40,
+                      ),
                     ),
                   ),
-                  IconButton(onPressed: () {}, icon: const Icon(Icons.notifications_none_rounded)),
+                  IconButton(
+                    onPressed: () {},
+                    icon: const Icon(Icons.notifications_none_rounded),
+                  ),
                 ],
               ),
             ],
@@ -64,30 +71,46 @@ class HomeHeader extends StatelessWidget {
           const SizedBox(height: 8),
           BlocBuilder<AuthBloc, AuthState>(
             builder: (context, authState) {
-              final userName = authState is AuthAuthenticated ? authState.user.firstName : '';
+              final userName = authState is AuthAuthenticated
+                  ? authState.user.firstName
+                  : '';
               final roleLabel = authState is AuthAuthenticated
                   ? (authState.user.role == Role.businessOwner
-                      ? l10n.businessOwner
-                      : (authState.user.role == Role.jobSeeker ? l10n.jobSeeker : l10n.user))
+                        ? l10n.businessOwner
+                        : (authState.user.role == Role.jobSeeker
+                              ? l10n.jobSeeker
+                              : l10n.user))
                   : '';
-              final isVerified = authState is AuthAuthenticated ? authState.user.isVerified : false;
+              final isVerified = authState is AuthAuthenticated
+                  ? authState.user.isVerified
+                  : false;
 
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
                     children: [
-                      Text("👋 ${l10n.hello}, $userName", style: textTheme.headlineMedium),
+                      Text(
+                        "👋 ${l10n.hello}, $userName",
+                        style: textTheme.headlineMedium,
+                      ),
                       if (isVerified) ...[
                         const SizedBox(width: 6),
-                        const Icon(Icons.verified_rounded, color: Colors.blue, size: 20),
+                        const Icon(
+                          Icons.verified_rounded,
+                          color: Colors.blue,
+                          size: 20,
+                        ),
                       ],
                     ],
                   ),
                   const SizedBox(height: 2),
                   Text(
                     roleLabel,
-                    style: textTheme.bodySmall?.copyWith(color: colors.outline, fontWeight: FontWeight.w600),
+                    style: textTheme.bodySmall?.copyWith(
+                      color: colors.outline,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ],
               );
@@ -96,7 +119,9 @@ class HomeHeader extends StatelessWidget {
           const SizedBox(height: 12),
           BlocBuilder<AuthBloc, AuthState>(
             builder: (context, authState) {
-              final isBusinessOwner = authState is AuthAuthenticated && authState.user.role == Role.businessOwner;
+              final isBusinessOwner =
+                  authState is AuthAuthenticated &&
+                  authState.user.role == Role.businessOwner;
 
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -105,7 +130,9 @@ class HomeHeader extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        showMyJobsOnly ? l10n.myPostedJobs : l10n.exploreOpportunities,
+                        showMyJobsOnly
+                            ? l10n.myPostedJobs
+                            : l10n.exploreOpportunities,
                         style: textTheme.titleSmall?.copyWith(
                           color: colors.onSurfaceVariant,
                           fontWeight: FontWeight.bold,
@@ -114,7 +141,10 @@ class HomeHeader extends StatelessWidget {
                       if (isBusinessOwner)
                         TextButton.icon(
                           onPressed: onPostJob,
-                          icon: const Icon(Icons.add_business_rounded, size: 18),
+                          icon: const Icon(
+                            Icons.add_business_rounded,
+                            size: 18,
+                          ),
                           label: Text(l10n.postAJob),
                           style: TextButton.styleFrom(
                             visualDensity: VisualDensity.compact,

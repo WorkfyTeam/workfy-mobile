@@ -8,11 +8,7 @@ class RepairCard extends StatelessWidget {
   final RepairRequestEntity repair;
   final VoidCallback? onTap;
 
-  const RepairCard({
-    super.key,
-    required this.repair,
-    this.onTap,
-  });
+  const RepairCard({super.key, required this.repair, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -63,7 +59,10 @@ class RepairCard extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(repair.title, style: theme.textTheme.titleMedium),
+                          Text(
+                            repair.title,
+                            style: theme.textTheme.titleMedium,
+                          ),
                           const SizedBox(height: 4),
                           if (repair.homeownerFirstName != null &&
                               repair.homeownerFirstName!.isNotEmpty)
@@ -75,10 +74,17 @@ class RepairCard extends StatelessWidget {
                                 ),
                                 if (repair.homeownerAverageScore != null) ...[
                                   const SizedBox(width: 4),
-                                  Icon(Icons.star_rounded, size: 16, color: Colors.amber.shade700),
+                                  Icon(
+                                    Icons.star_rounded,
+                                    size: 16,
+                                    color: Colors.amber.shade700,
+                                  ),
                                   Text(
-                                    repair.homeownerAverageScore!.toStringAsFixed(1),
-                                    style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold),
+                                    repair.homeownerAverageScore!
+                                        .toStringAsFixed(1),
+                                    style: theme.textTheme.bodySmall?.copyWith(
+                                      fontWeight: FontWeight.bold,
+                                    ),
                                   ),
                                 ],
                               ],
@@ -87,7 +93,10 @@ class RepairCard extends StatelessWidget {
                       ),
                     ),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
+                      ),
                       decoration: BoxDecoration(
                         color: palette.matchBackground,
                         borderRadius: BorderRadius.circular(999),
@@ -108,7 +117,9 @@ class RepairCard extends StatelessWidget {
                     repair.description,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: colors.onSurfaceVariant,
+                    ),
                   ),
                 ],
                 const SizedBox(height: 12),
@@ -119,12 +130,17 @@ class RepairCard extends StatelessWidget {
                     Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.location_on_outlined, size: 14, color: colors.outline),
+                        Icon(
+                          Icons.location_on_outlined,
+                          size: 14,
+                          color: colors.outline,
+                        ),
                         const SizedBox(width: 2),
                         Text(repair.location, style: theme.textTheme.bodySmall),
                       ],
                     ),
-                    if (repair.skillName != null && repair.skillName!.isNotEmpty) ...[
+                    if (repair.skillName != null &&
+                        repair.skillName!.isNotEmpty) ...[
                       Text("●", style: theme.textTheme.bodySmall),
                       Text(repair.skillName!, style: theme.textTheme.bodySmall),
                     ],
@@ -196,7 +212,11 @@ class RepairCardSkeleton extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 12),
-            const ShimmerBox(width: double.infinity, height: 12, borderRadius: 4),
+            const ShimmerBox(
+              width: double.infinity,
+              height: 12,
+              borderRadius: 4,
+            ),
             const SizedBox(height: 6),
             const ShimmerBox(width: 180, height: 12, borderRadius: 4),
             const SizedBox(height: 12),

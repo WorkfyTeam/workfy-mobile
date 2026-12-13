@@ -27,15 +27,15 @@ class RepairApplicantWorkerEntity extends Equatable {
 
   @override
   List<Object?> get props => [
-        id,
-        firstName,
-        lastName,
-        bio,
-        location,
-        skills,
-        averageScore,
-        reviewCount,
-      ];
+    id,
+    firstName,
+    lastName,
+    bio,
+    location,
+    skills,
+    averageScore,
+    reviewCount,
+  ];
 }
 
 class RepairApplicationRequestSummaryEntity extends Equatable {
@@ -59,14 +59,14 @@ class RepairApplicationRequestSummaryEntity extends Equatable {
 
   @override
   List<Object?> get props => [
-        id,
-        title,
-        location,
-        budgetMin,
-        budgetMax,
-        status,
-        contactPhone,
-      ];
+    id,
+    title,
+    location,
+    budgetMin,
+    budgetMax,
+    status,
+    contactPhone,
+  ];
 }
 
 class RepairApplicationEntity extends Equatable {
@@ -118,13 +118,13 @@ class RepairApplicationEntity extends Equatable {
 
   @override
   List<Object?> get props => [
-        id,
-        requestId,
-        seekerId,
-        status,
-        appliedAt,
-        decidedAt,
-        worker,
-        request,
-      ];
+    id,
+    requestId,
+    seekerId,
+    status,
+    appliedAt,
+    decidedAt,
+    worker,
+    request,
+  ];
 }

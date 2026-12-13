@@ -64,25 +64,44 @@ class RepairDetailsBottomSheet extends StatelessWidget {
                   color: colors.secondaryContainer.withAlpha(120),
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: Icon(Icons.home_repair_service_rounded, color: colors.secondary, size: 28),
+                child: Icon(
+                  Icons.home_repair_service_rounded,
+                  color: colors.secondary,
+                  size: 28,
+                ),
               ),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(repair.title, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+                    Text(
+                      repair.title,
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                     const SizedBox(height: 4),
-                    if (repair.homeownerFirstName != null && repair.homeownerFirstName!.isNotEmpty)
+                    if (repair.homeownerFirstName != null &&
+                        repair.homeownerFirstName!.isNotEmpty)
                       Row(
                         children: [
-                          Text("${l10n.postedBy}: ${repair.homeownerFirstName}", style: theme.textTheme.bodyMedium),
+                          Text(
+                            "${l10n.postedBy}: ${repair.homeownerFirstName}",
+                            style: theme.textTheme.bodyMedium,
+                          ),
                           if (repair.homeownerAverageScore != null) ...[
                             const SizedBox(width: 4),
-                            Icon(Icons.star_rounded, size: 16, color: Colors.amber.shade700),
+                            Icon(
+                              Icons.star_rounded,
+                              size: 16,
+                              color: Colors.amber.shade700,
+                            ),
                             Text(
                               repair.homeownerAverageScore!.toStringAsFixed(1),
-                              style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold),
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ],
                         ],
@@ -113,12 +132,23 @@ class RepairDetailsBottomSheet extends StatelessWidget {
             children: [
               Icon(Icons.payments_outlined, size: 18, color: colors.primary),
               const SizedBox(width: 8),
-              Text(budgetText, style: theme.textTheme.titleMedium?.copyWith(color: colors.primary, fontWeight: FontWeight.bold)),
+              Text(
+                budgetText,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  color: colors.primary,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
             ],
           ),
           if (repair.description.isNotEmpty) ...[
             const SizedBox(height: 16),
-            Text(l10n.jobDescription, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold)),
+            Text(
+              l10n.jobDescription,
+              style: theme.textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
+            ),
             const SizedBox(height: 6),
             Text(repair.description, style: theme.textTheme.bodyMedium),
           ],
@@ -134,7 +164,9 @@ class RepairDetailsBottomSheet extends StatelessWidget {
               label: Text(l10n.applyForRepair),
               style: ElevatedButton.styleFrom(
                 padding: const EdgeInsets.symmetric(vertical: 14),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
             ),
           ),

@@ -148,6 +148,11 @@ class _StubJobRepository implements JobRepository {
   Future<Either<Failure, JobEntity>> getJobById(String id) {
     throw UnimplementedError();
   }
+
+  @override
+  Future<Either<Failure, void>> deleteJob(String id) async {
+    return const Right(null);
+  }
 }
 
 UserEntity _makeUser({required bool isVerified}) => UserEntity(

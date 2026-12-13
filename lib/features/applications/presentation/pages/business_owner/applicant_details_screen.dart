@@ -22,7 +22,15 @@ class ApplicantDetailsScreen extends StatefulWidget {
 class _ApplicantDetailsScreenState extends State<ApplicantDetailsScreen> {
   late ApplicationEntity _application;
 
-  static const List<String> _weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  static const List<String> _weekdays = [
+    'Sunday',
+    'Monday',
+    'Tuesday',
+    'Wednesday',
+    'Thursday',
+    'Friday',
+    'Saturday',
+  ];
 
   @override
   void initState() {
@@ -34,16 +42,24 @@ class _ApplicantDetailsScreenState extends State<ApplicantDetailsScreen> {
     final email = _application.applicantEmail;
     if (email != null && email.isNotEmpty) {
       Clipboard.setData(ClipboardData(text: email));
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Copied candidate email ($email) to clipboard')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Copied candidate email ($email) to clipboard')),
+      );
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('No email address available for applicant')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('No email address available for applicant'),
+        ),
+      );
     }
   }
 
   Future<void> _onStatusAction(ApplicationStatus targetStatus) async {
     final isAccept = targetStatus == ApplicationStatus.accepted;
     final actionTitle = isAccept ? 'Accept Applicant?' : 'Reject Applicant?';
-    final actionMessage = isAccept ? 'Are you sure you want to accept this candidate for the position?' : 'Are you sure you want to reject this candidate application?';
+    final actionMessage = isAccept
+        ? 'Are you sure you want to accept this candidate for the position?'
+        : 'Are you sure you want to reject this candidate application?';
 
     final confirmed = await showDialog<bool>(
       context: context,
@@ -51,10 +67,15 @@ class _ApplicantDetailsScreenState extends State<ApplicantDetailsScreen> {
         title: Text(actionTitle),
         content: Text(actionMessage),
         actions: [
-          TextButton(onPressed: () => Navigator.of(ctx).pop(false), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Cancel'),
+          ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            style: TextButton.styleFrom(foregroundColor: isAccept ? Colors.green : Colors.red),
+            style: TextButton.styleFrom(
+              foregroundColor: isAccept ? Colors.green : Colors.red,
+            ),
             child: Text(isAccept ? 'Accept' : 'Reject'),
           ),
         ],
@@ -62,7 +83,12 @@ class _ApplicantDetailsScreenState extends State<ApplicantDetailsScreen> {
     );
 
     if (confirmed == true && mounted) {
-      context.read<ApplicationsBloc>().add(UpdateApplicationStatusEvent(applicationId: _application.id, status: targetStatus));
+      context.read<ApplicationsBloc>().add(
+        UpdateApplicationStatusEvent(
+          applicationId: _application.id,
+          status: targetStatus,
+        ),
+      );
     }
   }
 
@@ -85,7 +111,9 @@ class _ApplicantDetailsScreenState extends State<ApplicantDetailsScreen> {
     return BlocListener<ApplicationsBloc, ApplicationsState>(
       listener: (context, state) {
         if (state is ApplicationActionSuccess) {
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(state.message)));
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(state.message)));
           if (state.updatedApplication != null) {
             setState(() {
               _application = state.updatedApplication!;
@@ -100,26 +128,40 @@ class _ApplicantDetailsScreenState extends State<ApplicantDetailsScreen> {
                 padding: const EdgeInsets.all(16.0),
                 decoration: BoxDecoration(
                   color: colors.surface,
-                  boxShadow: [BoxShadow(color: colors.shadow.withAlpha(20), blurRadius: 8, offset: const Offset(0, -4))],
+                  boxShadow: [
+                    BoxShadow(
+                      color: colors.shadow.withAlpha(20),
+                      blurRadius: 8,
+                      offset: const Offset(0, -4),
+                    ),
+                  ],
                 ),
                 child: SafeArea(
                   child: Row(
                     children: [
                       Expanded(
                         child: OutlinedButton(
-                          onPressed: () => _onStatusAction(ApplicationStatus.rejected),
+                          onPressed: () =>
+                              _onStatusAction(ApplicationStatus.rejected),
                           style: OutlinedButton.styleFrom(
                             foregroundColor: Colors.red,
                             side: const BorderSide(color: Colors.red),
                             padding: const EdgeInsets.symmetric(vertical: 14),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
                           ),
                           child: const Text('Reject'),
                         ),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
-                        child: AppButton(text: 'Accept', backgroundColor: Colors.green, onPressed: () => _onStatusAction(ApplicationStatus.accepted)),
+                        child: AppButton(
+                          text: 'Accept',
+                          backgroundColor: Colors.green,
+                          onPressed: () =>
+                              _onStatusAction(ApplicationStatus.accepted),
+                        ),
                       ),
                     ],
                   ),
@@ -154,29 +196,56 @@ class _ApplicantDetailsScreenState extends State<ApplicantDetailsScreen> {
                                   radius: 24,
                                   backgroundColor: colors.primaryContainer,
                                   child: Text(
-                                    _application.applicantFirstName?.isNotEmpty == true ? _application.applicantFirstName![0].toUpperCase() : 'A',
-                                    style: textTheme.titleLarge?.copyWith(color: colors.onPrimaryContainer, fontWeight: FontWeight.bold),
+                                    _application
+                                                .applicantFirstName
+                                                ?.isNotEmpty ==
+                                            true
+                                        ? _application.applicantFirstName![0]
+                                              .toUpperCase()
+                                        : 'A',
+                                    style: textTheme.titleLarge?.copyWith(
+                                      color: colors.onPrimaryContainer,
+                                      fontWeight: FontWeight.bold,
+                                    ),
                                   ),
                                 ),
                                 const SizedBox(width: 12),
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Row(
                                         children: [
                                           Flexible(
                                             child: Text(
                                               _application.applicantFullName,
-                                              style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                                              style: textTheme.titleMedium
+                                                  ?.copyWith(
+                                                    fontWeight: FontWeight.bold,
+                                                  ),
                                               maxLines: 1,
                                               overflow: TextOverflow.ellipsis,
                                             ),
                                           ),
-                                          if (_application.applicantIsVerified) ...[const SizedBox(width: 6), const Icon(Icons.verified_rounded, color: Colors.blue, size: 18)],
+                                          if (_application
+                                              .applicantIsVerified) ...[
+                                            const SizedBox(width: 6),
+                                            const Icon(
+                                              Icons.verified_rounded,
+                                              color: Colors.blue,
+                                              size: 18,
+                                            ),
+                                          ],
                                         ],
                                       ),
-                                      if (_application.applicantEmail != null) Text(_application.applicantEmail!, style: textTheme.bodySmall?.copyWith(color: colors.outline)),
+                                      if (_application.applicantEmail != null)
+                                        Text(
+                                          _application.applicantEmail!,
+                                          style: textTheme.bodySmall?.copyWith(
+                                            color: colors.outline,
+                                          ),
+                                        ),
                                     ],
                                   ),
                                 ),
@@ -186,13 +255,23 @@ class _ApplicantDetailsScreenState extends State<ApplicantDetailsScreen> {
                           ApplicationStatusBadge(status: _application.status),
                         ],
                       ),
-                      if (_application.applicantLocation != null && _application.applicantLocation!.isNotEmpty) ...[
+                      if (_application.applicantLocation != null &&
+                          _application.applicantLocation!.isNotEmpty) ...[
                         const SizedBox(height: 12),
                         Row(
                           children: [
-                            Icon(Icons.location_on_outlined, size: 16, color: colors.outline),
+                            Icon(
+                              Icons.location_on_outlined,
+                              size: 16,
+                              color: colors.outline,
+                            ),
                             const SizedBox(width: 4),
-                            Text(_application.applicantLocation!, style: textTheme.bodyMedium?.copyWith(color: colors.outline)),
+                            Text(
+                              _application.applicantLocation!,
+                              style: textTheme.bodyMedium?.copyWith(
+                                color: colors.outline,
+                              ),
+                            ),
                           ],
                         ),
                       ],
@@ -203,17 +282,43 @@ class _ApplicantDetailsScreenState extends State<ApplicantDetailsScreen> {
               const SizedBox(height: 20),
 
               // Bio Section
-              if (_application.applicantBio != null && _application.applicantBio!.isNotEmpty) ...[Text('Bio', style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)), const SizedBox(height: 8), Text(_application.applicantBio!, style: textTheme.bodyMedium?.copyWith(color: colors.onSurfaceVariant, height: 1.4)), const SizedBox(height: 20)],
+              if (_application.applicantBio != null &&
+                  _application.applicantBio!.isNotEmpty) ...[
+                Text(
+                  'Bio',
+                  style: textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  _application.applicantBio!,
+                  style: textTheme.bodyMedium?.copyWith(
+                    color: colors.onSurfaceVariant,
+                    height: 1.4,
+                  ),
+                ),
+                const SizedBox(height: 20),
+              ],
 
               // Job Preferences Section
               if (_application.applicantJobPreferences.isNotEmpty) ...[
-                Text('Job Preferences', style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+                Text(
+                  'Job Preferences',
+                  style: textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 8,
                   runSpacing: 8,
                   children: _application.applicantJobPreferences.map((pref) {
-                    return Chip(label: Text(pref.label(l10n)), backgroundColor: colors.surfaceContainer, visualDensity: VisualDensity.compact);
+                    return Chip(
+                      label: Text(pref.label(l10n)),
+                      backgroundColor: colors.surfaceContainer,
+                      visualDensity: VisualDensity.compact,
+                    );
                   }).toList(),
                 ),
                 const SizedBox(height: 20),
@@ -221,7 +326,12 @@ class _ApplicantDetailsScreenState extends State<ApplicantDetailsScreen> {
 
               // Skills Section
               if (_application.applicantSkills.isNotEmpty) ...[
-                Text('Skills', style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+                Text(
+                  'Skills',
+                  style: textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 8,
@@ -230,7 +340,10 @@ class _ApplicantDetailsScreenState extends State<ApplicantDetailsScreen> {
                     return Chip(
                       label: Text(skill.name),
                       backgroundColor: colors.primaryContainer.withAlpha(100),
-                      labelStyle: TextStyle(color: colors.onPrimaryContainer, fontWeight: FontWeight.w600),
+                      labelStyle: TextStyle(
+                        color: colors.onPrimaryContainer,
+                        fontWeight: FontWeight.w600,
+                      ),
                       visualDensity: VisualDensity.compact,
                     );
                   }).toList(),
@@ -240,26 +353,50 @@ class _ApplicantDetailsScreenState extends State<ApplicantDetailsScreen> {
 
               // Availability Schedule Section
               if (_application.applicantAvailability.isNotEmpty) ...[
-                Text('Availability Schedule', style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+                Text(
+                  'Availability Schedule',
+                  style: textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
                 const SizedBox(height: 8),
                 Card(
                   elevation: 0,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
-                    side: BorderSide(color: colors.outlineVariant.withAlpha(100)),
+                    side: BorderSide(
+                      color: colors.outlineVariant.withAlpha(100),
+                    ),
                   ),
                   child: ListView.separated(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     itemCount: _application.applicantAvailability.length,
-                    separatorBuilder: (context, index) => Divider(height: 1, color: colors.outlineVariant.withAlpha(60)),
+                    separatorBuilder: (context, index) => Divider(
+                      height: 1,
+                      color: colors.outlineVariant.withAlpha(60),
+                    ),
                     itemBuilder: (context, index) {
                       final item = _application.applicantAvailability[index];
                       return ListTile(
                         dense: true,
-                        leading: Icon(Icons.schedule_rounded, size: 20, color: colors.primary),
-                        title: Text(_formatDayOfWeek(item.dayOfWeek), style: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold)),
-                        trailing: Text('${item.startTime} - ${item.endTime}', style: textTheme.bodyMedium?.copyWith(color: colors.onSurfaceVariant)),
+                        leading: Icon(
+                          Icons.schedule_rounded,
+                          size: 20,
+                          color: colors.primary,
+                        ),
+                        title: Text(
+                          _formatDayOfWeek(item.dayOfWeek),
+                          style: textTheme.bodyMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        trailing: Text(
+                          '${item.startTime} - ${item.endTime}',
+                          style: textTheme.bodyMedium?.copyWith(
+                            color: colors.onSurfaceVariant,
+                          ),
+                        ),
                       );
                     },
                   ),
@@ -268,7 +405,11 @@ class _ApplicantDetailsScreenState extends State<ApplicantDetailsScreen> {
               ],
 
               // Contact Button
-              AppButton.secondary(text: 'Contact Candidate (Email)', leadingIcon: const Icon(Icons.email_outlined), onPressed: _onEmailApplicant),
+              AppButton.secondary(
+                text: 'Contact Candidate (Email)',
+                leadingIcon: const Icon(Icons.email_outlined),
+                onPressed: _onEmailApplicant,
+              ),
               const SizedBox(height: 16),
             ],
           ),

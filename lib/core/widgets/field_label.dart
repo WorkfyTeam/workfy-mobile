@@ -20,7 +20,11 @@ class FieldLabel extends StatelessWidget {
           if (isRequired)
             TextSpan(
               text: ' *',
-              style: TextStyle(fontFamily: 'Inter', color: palette.dangerForeground, fontWeight: FontWeight.w700),
+              style: TextStyle(
+                fontFamily: 'Inter',
+                color: palette.dangerForeground,
+                fontWeight: FontWeight.w700,
+              ),
             ),
         ],
       ),

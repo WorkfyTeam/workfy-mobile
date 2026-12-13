@@ -22,8 +22,10 @@ class ApiConstants {
   static const String businessCreateJob = '/business/jobs';
   static const String businessGetJobs = '/business/jobs';
   static String businessJobById(String id) => '/business/jobs/$id';
-  static String jobApplicants(String jobId) => '/business/jobs/$jobId/applicants';
-  static String updateApplicationStatus(String id) => '/business/applications/$id/status';
+  static String jobApplicants(String jobId) =>
+      '/business/jobs/$jobId/applicants';
+  static String updateApplicationStatus(String id) =>
+      '/business/applications/$id/status';
 
   // Document Endpoints
   static const String documents = '/documents';
@@ -45,15 +47,20 @@ class ApiConstants {
   static const String repairs = '/repairs';
   static const String myRepairs = '/repairs/mine';
   static String repairById(String id) => '/repairs/$id';
-  static String repairApplicants(String repairId) => '/repairs/$repairId/applicants';
-  static String completeRepair(String repairId) => '/repairs/$repairId/complete';
+  static String repairApplicants(String repairId) =>
+      '/repairs/$repairId/applicants';
+  static String completeRepair(String repairId) =>
+      '/repairs/$repairId/complete';
   static String applyToRepair(String repairId) => '/repairs/$repairId/apply';
   static String reviewRepair(String repairId) => '/repairs/$repairId/review';
 
   // Repair Application & Reviews Endpoints
   static const String myRepairApplications = '/repair-applications/me';
-  static String acceptRepairApplication(String id) => '/repair-applications/$id/accept';
-  static String rejectRepairApplication(String id) => '/repair-applications/$id/reject';
-  static String withdrawRepairApplication(String id) => '/repair-applications/$id/withdraw';
+  static String acceptRepairApplication(String id) =>
+      '/repair-applications/$id/accept';
+  static String rejectRepairApplication(String id) =>
+      '/repair-applications/$id/reject';
+  static String withdrawRepairApplication(String id) =>
+      '/repair-applications/$id/withdraw';
   static String userReviews(String userId) => '/users/$userId/reviews';
 }

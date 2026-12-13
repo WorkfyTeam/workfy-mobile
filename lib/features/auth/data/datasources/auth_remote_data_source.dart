@@ -5,11 +5,21 @@ import 'package:workbridge/core/utils/secure_storage_service.dart';
 import 'package:workbridge/features/auth/data/models/user_model.dart';
 
 abstract class AuthRemoteDataSource {
-  Future<UserModel> register({required String firstName, required String lastName, required String email, required String password, required Role role});
+  Future<UserModel> register({
+    required String firstName,
+    required String lastName,
+    required String email,
+    required String password,
+    required Role role,
+  });
 
   Future<bool> isEmailExist({required String email});
 
-  Future<UserModel> login({required String email, required String password, bool rememberMe = false});
+  Future<UserModel> login({
+    required String email,
+    required String password,
+    bool rememberMe = false,
+  });
 
   Future<UserModel> getCurrentUser();
 
@@ -23,8 +33,23 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   AuthRemoteDataSourceImpl(this._dioClient, this._secureStorageService);
 
   @override
-  Future<UserModel> register({required String firstName, required String lastName, required String email, required String password, required Role role}) async {
-    final response = await _dioClient.post(ApiConstants.register, data: {'firstName': firstName, 'lastName': lastName, 'email': email, 'password': password, 'role': role.toJson()});
+  Future<UserModel> register({
+    required String firstName,
+    required String lastName,
+    required String email,
+    required String password,
+    required Role role,
+  }) async {
+    final response = await _dioClient.post(
+      ApiConstants.register,
+      data: {
+        'firstName': firstName,
+        'lastName': lastName,
+        'email': email,
+        'password': password,
+        'role': role.toJson(),
+      },
+    );
 
     final data = response.data as Map<String, dynamic>;
     await _secureStorageService.saveUserRole(role.toJson());
@@ -48,8 +73,15 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   // }
 
   @override
-  Future<UserModel> login({required String email, required String password, bool rememberMe = false}) async {
-    final response = await _dioClient.post(ApiConstants.login, data: {'email': email, 'password': password});
+  Future<UserModel> login({
+    required String email,
+    required String password,
+    bool rememberMe = false,
+  }) async {
+    final response = await _dioClient.post(
+      ApiConstants.login,
+      data: {'email': email, 'password': password},
+    );
 
     final data = response.data as Map<String, dynamic>;
     await _persistSession(data, rememberMe: rememberMe);
@@ -70,13 +102,19 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     await _secureStorageService.clearSession();
   }
 
-  Future<void> _persistSession(Map<String, dynamic> data, {String? fallbackRole, bool rememberMe = false}) async {
+  Future<void> _persistSession(
+    Map<String, dynamic> data, {
+    String? fallbackRole,
+    bool rememberMe = false,
+  }) async {
     final accessToken = data['accessToken'] as String?;
     if (accessToken != null && accessToken.isNotEmpty) {
       await _secureStorageService.saveToken(accessToken);
     }
 
-    final userJson = data['user'] is Map<String, dynamic> ? data['user'] as Map<String, dynamic> : data;
+    final userJson = data['user'] is Map<String, dynamic>
+        ? data['user'] as Map<String, dynamic>
+        : data;
     final userRole = userJson['role'] as String? ?? fallbackRole;
     if (userRole != null && userRole.isNotEmpty) {
       await _secureStorageService.saveUserRole(userRole);
@@ -84,7 +122,9 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
     final expiresIn = data['expiresIn'];
     if (rememberMe && expiresIn is int) {
-      final expiresAt = DateTime.now().add(Duration(seconds: expiresIn)).toIso8601String();
+      final expiresAt = DateTime.now()
+          .add(Duration(seconds: expiresIn))
+          .toIso8601String();
       await _secureStorageService.saveTokenExpiration(expiresAt);
     }
   }

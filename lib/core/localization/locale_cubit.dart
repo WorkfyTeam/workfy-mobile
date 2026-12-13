@@ -6,7 +6,8 @@ class LocaleCubit extends Cubit<Locale> {
   static const String _localeKey = 'selected_language_code';
   final SharedPreferences _sharedPreferences;
 
-  LocaleCubit(this._sharedPreferences) : super(_getSavedLocale(_sharedPreferences));
+  LocaleCubit(this._sharedPreferences)
+    : super(_getSavedLocale(_sharedPreferences));
 
   static Locale _getSavedLocale(SharedPreferences prefs) {
     final languageCode = prefs.getString(_localeKey);

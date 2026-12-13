@@ -25,15 +25,19 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m1(currentPage, totalPages) =>
       "Page ${currentPage} of ${totalPages}";
 
-  static String m2(skillNum) => "Skill ${skillNum}";
+  static String m2(count) => "(${count} reviews)";
 
-  static String m3(step, finalStep) => "Step ${step} of ${finalStep}";
+  static String m3(skillNum) => "Skill ${skillNum}";
 
-  static String m4(count) => "View Applicants (${count})";
+  static String m4(step, finalStep) => "Step ${step} of ${finalStep}";
 
-  static String m5(userName) => "Welcome back, ${userName}!";
+  static String m5(count) => "View Applicants (${count})";
 
-  static String m6(jobTitle) =>
+  static String m6(count) => "View Applicants (${count})";
+
+  static String m7(userName) => "Welcome back, ${userName}!";
+
+  static String m8(jobTitle) =>
       "Your application for ${jobTitle} has been recorded.";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -54,6 +58,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "allJobs": MessageLookupByLibrary.simpleMessage("All Jobs"),
     "allPosts": MessageLookupByLibrary.simpleMessage("All Posts"),
+    "alreadyAppliedRepair": MessageLookupByLibrary.simpleMessage(
+      "You have already applied to this repair request.",
+    ),
     "appName": MessageLookupByLibrary.simpleMessage("WorkBridge"),
     "appPreferences": MessageLookupByLibrary.simpleMessage("App Preferences"),
     "appTitle": MessageLookupByLibrary.simpleMessage("WorkBridge Platform"),
@@ -65,10 +72,14 @@ class MessageLookup extends MessageLookupByLibrary {
       "Application Timeline",
     ),
     "applications": MessageLookupByLibrary.simpleMessage("Applications"),
+    "applyFilters": MessageLookupByLibrary.simpleMessage("Apply Filters"),
     "applyForPosition": MessageLookupByLibrary.simpleMessage(
       "Apply for this position",
     ),
     "applyForRepair": MessageLookupByLibrary.simpleMessage("Apply for Service"),
+    "applyForRepairAction": MessageLookupByLibrary.simpleMessage(
+      "Apply for Repair",
+    ),
     "arabic": MessageLookupByLibrary.simpleMessage("Arabic"),
     "availabilitySchedule": MessageLookupByLibrary.simpleMessage(
       "Availability Schedule",
@@ -81,13 +92,21 @@ class MessageLookup extends MessageLookupByLibrary {
     "bio": MessageLookupByLibrary.simpleMessage("Bio"),
     "businessName": MessageLookupByLibrary.simpleMessage("Business Name"),
     "businessOwner": MessageLookupByLibrary.simpleMessage("Business Owner"),
+    "callHomeowner": MessageLookupByLibrary.simpleMessage("Call Homeowner"),
     "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
+    "cancelRepairRequest": MessageLookupByLibrary.simpleMessage(
+      "Cancel Request",
+    ),
     "changeLanguage": MessageLookupByLibrary.simpleMessage("Change language"),
     "chatPrototype": MessageLookupByLibrary.simpleMessage("Chat (Prototype)"),
     "choosePath": MessageLookupByLibrary.simpleMessage("Choose your path"),
     "city": MessageLookupByLibrary.simpleMessage("City"),
     "clearEndDateTooltip": MessageLookupByLibrary.simpleMessage(
       "Clear end date",
+    ),
+    "clearFilters": MessageLookupByLibrary.simpleMessage("Clear Filters"),
+    "comingNextPhase": MessageLookupByLibrary.simpleMessage(
+      "Coming in next phase",
     ),
     "compensationAndPositionsSection": MessageLookupByLibrary.simpleMessage(
       "Compensation & Positions",
@@ -101,6 +120,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "contactCandidate": MessageLookupByLibrary.simpleMessage(
       "Contact Candidate (Email)",
     ),
+    "contactInformation": MessageLookupByLibrary.simpleMessage(
+      "Contact Information",
+    ),
     "continueKeyword": MessageLookupByLibrary.simpleMessage("Continue"),
     "continueLoginWithOptions": MessageLookupByLibrary.simpleMessage(
       "OR CONTINUE WITH",
@@ -108,6 +130,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "continueSignupWithOptions": MessageLookupByLibrary.simpleMessage(
       "OR SIGN UP WITH",
     ),
+    "copyPhone": MessageLookupByLibrary.simpleMessage("Copy Phone Number"),
     "createSecurePassword": MessageLookupByLibrary.simpleMessage(
       "Create a secure password",
     ),
@@ -125,6 +148,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "due": MessageLookupByLibrary.simpleMessage("Due"),
     "editBio": MessageLookupByLibrary.simpleMessage("Edit Bio"),
+    "editRepairRequest": MessageLookupByLibrary.simpleMessage(
+      "Edit Repair Request",
+    ),
     "egyptPhoneCode": MessageLookupByLibrary.simpleMessage("Egypt (+20)"),
     "email": MessageLookupByLibrary.simpleMessage("Email"),
     "emailAddress": MessageLookupByLibrary.simpleMessage("Email Address"),
@@ -157,6 +183,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "exploreOpportunities": MessageLookupByLibrary.simpleMessage(
       "Explore opportunities",
     ),
+    "filterRepairs": MessageLookupByLibrary.simpleMessage("Filter Repairs"),
     "findYourNextGreatHire": MessageLookupByLibrary.simpleMessage(
       "Find your next great hire",
     ),
@@ -175,6 +202,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "hirePathTitle": MessageLookupByLibrary.simpleMessage("I Want to Hire"),
     "home": MessageLookupByLibrary.simpleMessage("Home"),
+    "homeRepairs": MessageLookupByLibrary.simpleMessage("Home Repairs"),
     "homeServicePathSubtitle": MessageLookupByLibrary.simpleMessage(
       "Post a home repair issue and choose the best technician to fix it.",
     ),
@@ -183,6 +211,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "homeServices": MessageLookupByLibrary.simpleMessage("Home Services"),
     "industry": MessageLookupByLibrary.simpleMessage("Industry"),
+    "jobApplications": MessageLookupByLibrary.simpleMessage("Job Applications"),
     "jobDescription": MessageLookupByLibrary.simpleMessage("Description"),
     "jobDescriptionHint": MessageLookupByLibrary.simpleMessage(
       "Describe the role, responsibilities, and requirements...",
@@ -246,9 +275,11 @@ class MessageLookup extends MessageLookupByLibrary {
       "Check your internet connection and try again",
     ),
     "messages": MessageLookupByLibrary.simpleMessage("Messages"),
+    "minBudgetLabel": MessageLookupByLibrary.simpleMessage("Min Budget (EGP)"),
     "myApplications": MessageLookupByLibrary.simpleMessage("My Applications"),
     "myPostedJobs": MessageLookupByLibrary.simpleMessage("My Posted Jobs"),
     "myPostedJobsOnly": MessageLookupByLibrary.simpleMessage("My Posted Jobs"),
+    "myRepairs": MessageLookupByLibrary.simpleMessage("My Repairs"),
     "nationalIDCard": MessageLookupByLibrary.simpleMessage("National ID Card"),
     "networkConnectionError": MessageLookupByLibrary.simpleMessage(
       "Network connection error",
@@ -256,6 +287,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "networkError": MessageLookupByLibrary.simpleMessage(
       "Please check your internet connection",
     ),
+    "newLabel": MessageLookupByLibrary.simpleMessage("New"),
     "next": MessageLookupByLibrary.simpleMessage("Next"),
     "nextPage": MessageLookupByLibrary.simpleMessage("Next"),
     "nextSignupStep": MessageLookupByLibrary.simpleMessage(
@@ -280,6 +312,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "noBioAddedYet": MessageLookupByLibrary.simpleMessage("No bio added yet"),
     "noJobsPostedYet": MessageLookupByLibrary.simpleMessage(
       "No jobs posted yet.",
+    ),
+    "noRepairApplicationsFound": MessageLookupByLibrary.simpleMessage(
+      "No repair applications found for this filter.",
+    ),
+    "noRepairRequestsYet": MessageLookupByLibrary.simpleMessage(
+      "No repair requests yet.",
     ),
     "noRepairsPostedYet": MessageLookupByLibrary.simpleMessage(
       "No home services or repairs found.",
@@ -321,6 +359,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "payPeriodMonth": MessageLookupByLibrary.simpleMessage("Per Month"),
     "payPeriodProject": MessageLookupByLibrary.simpleMessage("Per Project"),
     "payPeriodWeek": MessageLookupByLibrary.simpleMessage("Per Week"),
+    "phoneCopied": MessageLookupByLibrary.simpleMessage(
+      "Phone number copied to clipboard!",
+    ),
     "phoneNumber": MessageLookupByLibrary.simpleMessage("Phone Number"),
     "phoneOrEmailField": MessageLookupByLibrary.simpleMessage(
       "Phone number or email",
@@ -336,6 +377,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "postAJob": MessageLookupByLibrary.simpleMessage("Post a job"),
     "postJob": MessageLookupByLibrary.simpleMessage("Post Job"),
+    "postRepairRequest": MessageLookupByLibrary.simpleMessage(
+      "Post a Repair Request",
+    ),
     "posted": MessageLookupByLibrary.simpleMessage("Posted"),
     "postedBy": MessageLookupByLibrary.simpleMessage("Posted by"),
     "postedJobsAndApplicants": MessageLookupByLibrary.simpleMessage(
@@ -358,7 +402,34 @@ class MessageLookup extends MessageLookupByLibrary {
       "Reject Applicant?",
     ),
     "rememberCheckbox": MessageLookupByLibrary.simpleMessage("Remember me"),
+    "repairApplications": MessageLookupByLibrary.simpleMessage(
+      "Repair Applications",
+    ),
+    "repairBudgetNumberError": MessageLookupByLibrary.simpleMessage(
+      "Enter a number 0 or greater",
+    ),
+    "repairBudgetRangeError": MessageLookupByLibrary.simpleMessage(
+      "Must be greater than or equal to min",
+    ),
+    "repairContactPhoneHelper": MessageLookupByLibrary.simpleMessage(
+      "This stays hidden until a worker is accepted.",
+    ),
+    "repairDescriptionError": MessageLookupByLibrary.simpleMessage(
+      "Description is required and must be 2000 characters or fewer",
+    ),
     "repairDetails": MessageLookupByLibrary.simpleMessage("Service Details"),
+    "repairLocationRequired": MessageLookupByLibrary.simpleMessage(
+      "Location is required",
+    ),
+    "repairPostedSuccess": MessageLookupByLibrary.simpleMessage(
+      "Repair posted successfully",
+    ),
+    "repairTitleLengthError": MessageLookupByLibrary.simpleMessage(
+      "Title must be 3-120 characters",
+    ),
+    "repairUpdatedSuccess": MessageLookupByLibrary.simpleMessage(
+      "Repair updated successfully",
+    ),
     "requiredDocuments": MessageLookupByLibrary.simpleMessage(
       "Required Documents",
     ),
@@ -369,6 +440,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Required Skills",
     ),
     "retry": MessageLookupByLibrary.simpleMessage("Retry"),
+    "reviewsCount": m2,
     "save": MessageLookupByLibrary.simpleMessage("Save"),
     "saved": MessageLookupByLibrary.simpleMessage("Saved"),
     "scheduleSection": MessageLookupByLibrary.simpleMessage("Schedule"),
@@ -381,6 +453,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "selectDateHint": MessageLookupByLibrary.simpleMessage("Select date"),
     "selectJobToViewApplicants": MessageLookupByLibrary.simpleMessage(
       "Select a job to view and manage candidate applications.",
+    ),
+    "selectRepairSkill": MessageLookupByLibrary.simpleMessage(
+      "Select one skill",
     ),
     "selectYourGender": MessageLookupByLibrary.simpleMessage(
       "Select Your Gender",
@@ -421,7 +496,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "signupTitle3BusinessProfile": MessageLookupByLibrary.simpleMessage(
       "Set Up Business Profile",
     ),
-    "skill": m2,
+    "skill": m3,
     "skillsLoadFailed": MessageLookupByLibrary.simpleMessage(
       "Failed to load skills. Please try again.",
     ),
@@ -448,7 +523,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "statusCompleted": MessageLookupByLibrary.simpleMessage("Completed"),
     "statusRejected": MessageLookupByLibrary.simpleMessage("Rejected"),
     "statusWithdrawn": MessageLookupByLibrary.simpleMessage("Withdrawn"),
-    "step": m3,
+    "step": m4,
     "step1": MessageLookupByLibrary.simpleMessage("Account Credentials"),
     "step2": MessageLookupByLibrary.simpleMessage("Select Your Role"),
     "step3": MessageLookupByLibrary.simpleMessage("Personal Details"),
@@ -462,6 +537,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "uploadDocumentsAction": MessageLookupByLibrary.simpleMessage(
       "Upload Documents",
     ),
+    "uploadDocumentsActionRepair": MessageLookupByLibrary.simpleMessage(
+      "Upload documents",
+    ),
     "uploadFile": MessageLookupByLibrary.simpleMessage("Upload File"),
     "uploadID": MessageLookupByLibrary.simpleMessage("Upload ID Card"),
     "user": MessageLookupByLibrary.simpleMessage("User"),
@@ -471,15 +549,22 @@ class MessageLookup extends MessageLookupByLibrary {
     "verificationRequiredDialogMessage": MessageLookupByLibrary.simpleMessage(
       "Your business account must be verified to post jobs. Please upload your verification documents to continue.",
     ),
+    "verificationRequiredRepair": MessageLookupByLibrary.simpleMessage(
+      "Verification required",
+    ),
+    "verificationRequiredRepairMessage": MessageLookupByLibrary.simpleMessage(
+      "Verify your account before posting repair requests.",
+    ),
     "verificationRequiredTitle": MessageLookupByLibrary.simpleMessage(
       "Account Verification Required",
     ),
-    "viewApplicants": m4,
+    "viewApplicants": m5,
+    "viewApplicantsCount": m6,
     "weCurrentlyExpandingJobMarketplaceForJobSeekers":
         MessageLookupByLibrary.simpleMessage(
           "We are currently expanding the job marketplace for job seekers.",
         ),
-    "welcomeUser": m5,
+    "welcomeUser": m7,
     "whatWeCallYouSignup": MessageLookupByLibrary.simpleMessage(
       "What shall we call you?",
     ),
@@ -492,6 +577,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "withdrawApplicationConfirmTitle": MessageLookupByLibrary.simpleMessage(
       "Withdraw Application?",
     ),
+    "withdrawRepairApplicationConfirmMessage":
+        MessageLookupByLibrary.simpleMessage(
+          "Are you sure you want to withdraw your application for this repair request?",
+        ),
+    "withdrawRepairApplicationConfirmTitle":
+        MessageLookupByLibrary.simpleMessage("Withdraw Application?"),
     "withdrawSuccess": MessageLookupByLibrary.simpleMessage(
       "Application withdrawn successfully",
     ),
@@ -500,7 +591,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "workPathTitle": MessageLookupByLibrary.simpleMessage("I Want to Work"),
     "youAreAllSet": MessageLookupByLibrary.simpleMessage("You\'re all set!"),
-    "yourApplicationForJobRecorded": m6,
+    "yourApplicationForJobRecorded": m8,
     "yourEmail": MessageLookupByLibrary.simpleMessage("your@email.com"),
     "yourFirstName": MessageLookupByLibrary.simpleMessage("Your first name"),
     "yourLastName": MessageLookupByLibrary.simpleMessage("Your last name"),

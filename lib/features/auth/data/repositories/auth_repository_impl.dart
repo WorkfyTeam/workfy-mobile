@@ -14,13 +14,37 @@ class AuthRepositoryImpl implements AuthRepository {
   AuthRepositoryImpl(this._remoteDataSource, this._secureStorageService);
 
   @override
-  Future<Either<Failure, UserEntity>> login(String email, String password, {bool rememberMe = false}) {
-    return _guard(() => _remoteDataSource.login(email: email, password: password, rememberMe: rememberMe));
+  Future<Either<Failure, UserEntity>> login(
+    String email,
+    String password, {
+    bool rememberMe = false,
+  }) {
+    return _guard(
+      () => _remoteDataSource.login(
+        email: email,
+        password: password,
+        rememberMe: rememberMe,
+      ),
+    );
   }
 
   @override
-  Future<Either<Failure, UserEntity>> register(String firstName, String lastName, String email, String password, Role role) {
-    return _guard(() => _remoteDataSource.register(firstName: firstName, lastName: lastName, email: email, password: password, role: role));
+  Future<Either<Failure, UserEntity>> register(
+    String firstName,
+    String lastName,
+    String email,
+    String password,
+    Role role,
+  ) {
+    return _guard(
+      () => _remoteDataSource.register(
+        firstName: firstName,
+        lastName: lastName,
+        email: email,
+        password: password,
+        role: role,
+      ),
+    );
   }
 
   @override
@@ -54,7 +78,9 @@ class AuthRepositoryImpl implements AuthRepository {
     } on NetworkException catch (e) {
       return Left(NetworkFailure(e.message ?? 'Network connection error'));
     } on ServerException catch (e) {
-      return Left(ServerFailure(e.message ?? 'Server error', statusCode: e.statusCode));
+      return Left(
+        ServerFailure(e.message ?? 'Server error', statusCode: e.statusCode),
+      );
     } on CacheException catch (e) {
       return Left(CacheFailure(e.message ?? 'Cache error'));
     } catch (e) {

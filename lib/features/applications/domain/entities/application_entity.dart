@@ -62,7 +62,8 @@ class ApplicationEntity extends Equatable {
   });
 
   String get applicantFullName {
-    final name = '${applicantFirstName ?? ''} ${applicantLastName ?? ''}'.trim();
+    final name = '${applicantFirstName ?? ''} ${applicantLastName ?? ''}'
+        .trim();
     return name.isNotEmpty ? name : 'Applicant';
   }
 
@@ -123,12 +124,39 @@ class ApplicationEntity extends Equatable {
       applicantIsVerified: applicantIsVerified ?? this.applicantIsVerified,
       applicantBio: applicantBio ?? this.applicantBio,
       applicantLocation: applicantLocation ?? this.applicantLocation,
-      applicantJobPreferences: applicantJobPreferences ?? this.applicantJobPreferences,
+      applicantJobPreferences:
+          applicantJobPreferences ?? this.applicantJobPreferences,
       applicantSkills: applicantSkills ?? this.applicantSkills,
-      applicantAvailability: applicantAvailability ?? this.applicantAvailability,
+      applicantAvailability:
+          applicantAvailability ?? this.applicantAvailability,
     );
   }
 
   @override
-  List<Object?> get props => [id, jobId, seekerId, status, appliedAt, decidedAt, jobTitle, businessName, jobLocation, jobType, payMin, payMax, payPeriod, jobDescription, contactEmail, applicantFirstName, applicantLastName, applicantEmail, applicantIsVerified, applicantBio, applicantLocation, applicantJobPreferences, applicantSkills, applicantAvailability];
+  List<Object?> get props => [
+    id,
+    jobId,
+    seekerId,
+    status,
+    appliedAt,
+    decidedAt,
+    jobTitle,
+    businessName,
+    jobLocation,
+    jobType,
+    payMin,
+    payMax,
+    payPeriod,
+    jobDescription,
+    contactEmail,
+    applicantFirstName,
+    applicantLastName,
+    applicantEmail,
+    applicantIsVerified,
+    applicantBio,
+    applicantLocation,
+    applicantJobPreferences,
+    applicantSkills,
+    applicantAvailability,
+  ];
 }

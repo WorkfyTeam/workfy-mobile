@@ -19,7 +19,10 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<AuthBloc>(create: (_) => sl<AuthBloc>(), child: const _LoginView());
+    return BlocProvider<AuthBloc>(
+      create: (_) => sl<AuthBloc>(),
+      child: const _LoginView(),
+    );
   }
 }
 
@@ -60,7 +63,13 @@ class _LoginViewState extends State<_LoginView> {
     final email = _emailController.text.trim();
     final password = _passwordController.text.trim();
 
-    context.read<AuthBloc>().add(AuthLoginRequested(email: email, password: password, rememberMe: _rememberValue));
+    context.read<AuthBloc>().add(
+      AuthLoginRequested(
+        email: email,
+        password: password,
+        rememberMe: _rememberValue,
+      ),
+    );
   }
 
   String? _validateEmail(String? value, S l10n) {
@@ -95,7 +104,9 @@ class _LoginViewState extends State<_LoginView> {
     return BlocConsumer<AuthBloc, AuthState>(
       listener: (context, state) {
         if (state is AuthAuthenticated) {
-          final userPath = (state.user.role == Role.businessOwner) ? UserPath.jobSeeker : UserPath.businessOwner;
+          final userPath = (state.user.role == Role.businessOwner)
+              ? UserPath.jobSeeker
+              : UserPath.businessOwner;
 
           context.go(AppRoutes.home, extra: userPath);
         } else if (state is AuthFailure) {
@@ -108,14 +119,24 @@ class _LoginViewState extends State<_LoginView> {
         return Scaffold(
           body: SafeArea(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.only(left: 20.0, right: 20.0, top: 100.0),
+              padding: const EdgeInsets.only(
+                left: 20.0,
+                right: 20.0,
+                top: 100.0,
+              ),
               child: Form(
                 key: _formKey,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Image.asset(AppAssets.appIconTextNoBG, height: 172, width: 172, fit: BoxFit.contain, semanticLabel: l10n.appName),
+                    Image.asset(
+                      AppAssets.appIconTextNoBG,
+                      height: 172,
+                      width: 172,
+                      fit: BoxFit.contain,
+                      semanticLabel: l10n.appName,
+                    ),
                     const SizedBox(height: 60),
                     AppTextField(
                       controller: _emailController,
@@ -126,7 +147,10 @@ class _LoginViewState extends State<_LoginView> {
                       keyboardType: TextInputType.emailAddress,
                       textInputAction: TextInputAction.next,
                       validator: (value) => _validateEmail(value, l10n),
-                      prefixIcon: Icon(Icons.mail_outline_rounded, color: colors.outline),
+                      prefixIcon: Icon(
+                        Icons.mail_outline_rounded,
+                        color: colors.outline,
+                      ),
                     ),
                     const SizedBox(height: 16),
                     AppTextField(
@@ -137,9 +161,13 @@ class _LoginViewState extends State<_LoginView> {
                       isRequired: true,
                       enabled: !isLoading,
                       textInputAction: TextInputAction.done,
-                      onFieldSubmitted: (_) => isLoading ? null : _handleLogin(),
+                      onFieldSubmitted: (_) =>
+                          isLoading ? null : _handleLogin(),
                       validator: (value) => _validatePassword(value, l10n),
-                      prefixIcon: Icon(Icons.lock_outline_rounded, color: colors.outline),
+                      prefixIcon: Icon(
+                        Icons.lock_outline_rounded,
+                        color: colors.outline,
+                      ),
                     ),
                     const SizedBox(height: 8),
                     Row(
@@ -148,15 +176,35 @@ class _LoginViewState extends State<_LoginView> {
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            Checkbox(value: _rememberValue, activeColor: colors.primary, onChanged: isLoading ? null : (value) => setState(() => _rememberValue = value ?? false)),
-                            Text(l10n.rememberCheckbox, style: textTheme.labelMedium),
+                            Checkbox(
+                              value: _rememberValue,
+                              activeColor: colors.primary,
+                              onChanged: isLoading
+                                  ? null
+                                  : (value) => setState(
+                                      () => _rememberValue = value ?? false,
+                                    ),
+                            ),
+                            Text(
+                              l10n.rememberCheckbox,
+                              style: textTheme.labelMedium,
+                            ),
                           ],
                         ),
-                        TextButton(onPressed: isLoading ? null : () {}, child: Text(l10n.forgotPassword)),
+                        TextButton(
+                          onPressed: isLoading ? null : () {},
+                          child: Text(l10n.forgotPassword),
+                        ),
                       ],
                     ),
                     const SizedBox(height: 32),
-                    AppButton.primary(text: l10n.login, trailingIcon: const Icon(Icons.arrow_forward_rounded), isLoading: isLoading, onPressed: isLoading ? null : _handleLogin, height: 50),
+                    AppButton.primary(
+                      text: l10n.login,
+                      trailingIcon: const Icon(Icons.arrow_forward_rounded),
+                      isLoading: isLoading,
+                      onPressed: isLoading ? null : _handleLogin,
+                      height: 50,
+                    ),
                     const SizedBox(height: 40),
                     Align(
                       alignment: Alignment.bottomCenter,
@@ -165,14 +213,27 @@ class _LoginViewState extends State<_LoginView> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Text(l10n.haveNoLoginAccount, style: textTheme.bodyMedium),
+                              Text(
+                                l10n.haveNoLoginAccount,
+                                style: textTheme.bodyMedium,
+                              ),
                               const SizedBox(width: 4),
                               TextButton(
-                                style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: Size.zero, tapTargetSize: MaterialTapTargetSize.shrinkWrap),
-                                onPressed: isLoading ? null : () => context.push(AppRoutes.signup),
+                                style: TextButton.styleFrom(
+                                  padding: EdgeInsets.zero,
+                                  minimumSize: Size.zero,
+                                  tapTargetSize:
+                                      MaterialTapTargetSize.shrinkWrap,
+                                ),
+                                onPressed: isLoading
+                                    ? null
+                                    : () => context.push(AppRoutes.signup),
                                 child: Text(
                                   l10n.signup,
-                                  style: textTheme.bodyMedium?.copyWith(color: colors.primary, fontWeight: FontWeight.bold),
+                                  style: textTheme.bodyMedium?.copyWith(
+                                    color: colors.primary,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
                               ),
                             ],

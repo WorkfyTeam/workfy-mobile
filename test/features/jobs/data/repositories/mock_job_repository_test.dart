@@ -1,8 +1,15 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:workbridge/core/enums/enums.dart';
 import 'package:workbridge/features/jobs/data/models/job_model.dart';
+import 'package:workbridge/generated/l10n.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(() async {
+    await S.load(const Locale('en'));
+  });
+
   test('JobModel.fromJson parses OpenAPI Job object properly', () {
     final json = {
       'id': 'job-uuid-1',
@@ -35,6 +42,6 @@ void main() {
     expect(model.payPeriod, PayPeriod.month);
     expect(model.skills.first.id, 's1');
     expect(model.skills.first.name, 'Figma');
-    expect(model.salaryText, '15000 - 25000 EGP / month');
+    expect(model.salaryText(S.current), '15000 - 25000 EGP Per Month');
   });
 }

@@ -25,12 +25,25 @@ class JobsLoaded extends JobsState {
   final int totalJobs;
   final bool isMyJobsOnly;
 
-  const JobsLoaded(this.jobs, {this.searchQuery, this.currentPage = 1, this.totalJobs = 0, this.isMyJobsOnly = false});
+  const JobsLoaded(
+    this.jobs, {
+    this.searchQuery,
+    this.currentPage = 1,
+    this.totalJobs = 0,
+    this.isMyJobsOnly = false,
+  });
 
-  int get totalPages => (totalJobs / 10).ceil() < 1 ? 1 : (totalJobs / 10).ceil();
+  int get totalPages =>
+      (totalJobs / 10).ceil() < 1 ? 1 : (totalJobs / 10).ceil();
 
   @override
-  List<Object?> get props => [jobs, searchQuery, currentPage, totalJobs, isMyJobsOnly];
+  List<Object?> get props => [
+    jobs,
+    searchQuery,
+    currentPage,
+    totalJobs,
+    isMyJobsOnly,
+  ];
 }
 
 class JobSkillsLoading extends JobsState {
@@ -71,4 +84,13 @@ class JobsFailure extends JobsState {
 
   @override
   List<Object?> get props => [failure];
+}
+
+class JobDeletedSuccess extends JobsState {
+  final List<JobEntity> jobs;
+
+  const JobDeletedSuccess(this.jobs);
+
+  @override
+  List<Object?> get props => [jobs];
 }

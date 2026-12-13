@@ -26,15 +26,19 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m1(currentPage, totalPages) =>
       "صفحة ${currentPage} من ${totalPages}";
 
-  static String m2(skillNum) => "المهارة ${skillNum}";
+  static String m2(count) => "(${count} تقييم)";
 
-  static String m3(step, finalStep) => "الخطوة ${step} من ${finalStep}";
+  static String m3(skillNum) => "المهارة ${skillNum}";
 
-  static String m4(count) => "عرض المتقدمين (${count})";
+  static String m4(step, finalStep) => "الخطوة ${step} من ${finalStep}";
 
-  static String m5(userName) => "أهلاً بعودتك، ${userName}!";
+  static String m5(count) => "عرض المتقدمين (${count})";
 
-  static String m6(jobTitle) => "تم تسجيل طلبك لوظيفة ${jobTitle}.";
+  static String m6(count) => "عرض المتقدمين (${count})";
+
+  static String m7(userName) => "أهلاً بعودتك، ${userName}!";
+
+  static String m8(jobTitle) => "تم تسجيل طلبك لوظيفة ${jobTitle}.";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -52,6 +56,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "addAnotherSkill": MessageLookupByLibrary.simpleMessage("أضف مهارة أخرى"),
     "allJobs": MessageLookupByLibrary.simpleMessage("جميع الوظائف"),
     "allPosts": MessageLookupByLibrary.simpleMessage("كل المنشورات"),
+    "alreadyAppliedRepair": MessageLookupByLibrary.simpleMessage(
+      "لقد قدمت بالفعل على طلب الصيانة هذا.",
+    ),
     "appName": MessageLookupByLibrary.simpleMessage("WorkBridge"),
     "appPreferences": MessageLookupByLibrary.simpleMessage("تفضيلات التطبيق"),
     "appTitle": MessageLookupByLibrary.simpleMessage("منصة WorkBridge"),
@@ -61,10 +68,14 @@ class MessageLookup extends MessageLookupByLibrary {
       "الجدول الزمني للطلب",
     ),
     "applications": MessageLookupByLibrary.simpleMessage("الطلبات"),
+    "applyFilters": MessageLookupByLibrary.simpleMessage("تطبيق التصفية"),
     "applyForPosition": MessageLookupByLibrary.simpleMessage(
       "تقدّم لهذه الوظيفة",
     ),
     "applyForRepair": MessageLookupByLibrary.simpleMessage("تقديم على الخدمة"),
+    "applyForRepairAction": MessageLookupByLibrary.simpleMessage(
+      "تقديم على الخدمة",
+    ),
     "arabic": MessageLookupByLibrary.simpleMessage("العربية"),
     "availabilitySchedule": MessageLookupByLibrary.simpleMessage("جدول التفرغ"),
     "backToHome": MessageLookupByLibrary.simpleMessage(
@@ -79,13 +90,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "bio": MessageLookupByLibrary.simpleMessage("السيرة الذاتية"),
     "businessName": MessageLookupByLibrary.simpleMessage("اسم النشاط التجاري"),
     "businessOwner": MessageLookupByLibrary.simpleMessage("صاحب عمل"),
+    "callHomeowner": MessageLookupByLibrary.simpleMessage("الاتصال بالعميل"),
     "cancel": MessageLookupByLibrary.simpleMessage("إلغاء"),
+    "cancelRepairRequest": MessageLookupByLibrary.simpleMessage("إلغاء الطلب"),
     "changeLanguage": MessageLookupByLibrary.simpleMessage("تغيير اللغة"),
     "chatPrototype": MessageLookupByLibrary.simpleMessage("محادثة (تجريبية)"),
     "choosePath": MessageLookupByLibrary.simpleMessage("اختر مسارك"),
     "city": MessageLookupByLibrary.simpleMessage("المدينة"),
     "clearEndDateTooltip": MessageLookupByLibrary.simpleMessage(
       "مسح تاريخ الانتهاء",
+    ),
+    "clearFilters": MessageLookupByLibrary.simpleMessage("مسح التصفية"),
+    "comingNextPhase": MessageLookupByLibrary.simpleMessage(
+      "متاح في المرحلة القادمة",
     ),
     "compensationAndPositionsSection": MessageLookupByLibrary.simpleMessage(
       "الأجر وعدد الوظائف",
@@ -99,6 +116,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "contactCandidate": MessageLookupByLibrary.simpleMessage(
       "التواصل مع المرشح (عبر البريد)",
     ),
+    "contactInformation": MessageLookupByLibrary.simpleMessage(
+      "معلومات الاتصال",
+    ),
     "continueKeyword": MessageLookupByLibrary.simpleMessage("متابعة"),
     "continueLoginWithOptions": MessageLookupByLibrary.simpleMessage(
       "أو الإستمرار من خلال",
@@ -106,6 +126,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "continueSignupWithOptions": MessageLookupByLibrary.simpleMessage(
       "أو سجّل باستخدام",
     ),
+    "copyPhone": MessageLookupByLibrary.simpleMessage("نسخ رقم الهاتف"),
     "createSecurePassword": MessageLookupByLibrary.simpleMessage(
       "أنشئ كلمة مرور آمنة",
     ),
@@ -123,6 +144,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "due": MessageLookupByLibrary.simpleMessage("مستحق"),
     "editBio": MessageLookupByLibrary.simpleMessage("تعديل السيرة الذاتية"),
+    "editRepairRequest": MessageLookupByLibrary.simpleMessage(
+      "تعديل طلب الإصلاح",
+    ),
     "egyptPhoneCode": MessageLookupByLibrary.simpleMessage("مصر (+20)"),
     "email": MessageLookupByLibrary.simpleMessage("البريد الإلكتروني"),
     "emailAddress": MessageLookupByLibrary.simpleMessage(
@@ -159,6 +183,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "exploreOpportunities": MessageLookupByLibrary.simpleMessage(
       "استكشف الفرص",
     ),
+    "filterRepairs": MessageLookupByLibrary.simpleMessage("تصفية الخدمات"),
     "findYourNextGreatHire": MessageLookupByLibrary.simpleMessage(
       "اعثر على موظفك المثالي القادم",
     ),
@@ -177,6 +202,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "hirePathTitle": MessageLookupByLibrary.simpleMessage("أريد التوظيف"),
     "home": MessageLookupByLibrary.simpleMessage("الرئيسية"),
+    "homeRepairs": MessageLookupByLibrary.simpleMessage("صيانة منزلية"),
     "homeServicePathSubtitle": MessageLookupByLibrary.simpleMessage(
       "انشر مشكلة صيانة في منزلك واختر الفني الأنسب لإصلاحها.",
     ),
@@ -185,6 +211,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "homeServices": MessageLookupByLibrary.simpleMessage("خدمات منزلية"),
     "industry": MessageLookupByLibrary.simpleMessage("المجال"),
+    "jobApplications": MessageLookupByLibrary.simpleMessage("طلبات الوظائف"),
     "jobDescription": MessageLookupByLibrary.simpleMessage("الوصف الوظيفي"),
     "jobDescriptionHint": MessageLookupByLibrary.simpleMessage(
       "صف الدور الوظيفي والمسؤوليات والمتطلبات...",
@@ -246,9 +273,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "تحقق من اتصالك بالإنترنت وحاول مرة أخرى",
     ),
     "messages": MessageLookupByLibrary.simpleMessage("الرسائل"),
+    "minBudgetLabel": MessageLookupByLibrary.simpleMessage(
+      "الحد الأدنى للميزانية (ج.م)",
+    ),
     "myApplications": MessageLookupByLibrary.simpleMessage("طلباتي"),
     "myPostedJobs": MessageLookupByLibrary.simpleMessage("وظائفي المنشورة"),
     "myPostedJobsOnly": MessageLookupByLibrary.simpleMessage("وظائفي المنشورة"),
+    "myRepairs": MessageLookupByLibrary.simpleMessage("إصلاحاتي"),
     "nationalIDCard": MessageLookupByLibrary.simpleMessage(
       "بطاقة الرقم القومي",
     ),
@@ -258,6 +289,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "networkError": MessageLookupByLibrary.simpleMessage(
       "يرجى التحقق من الاتصال بالإنترنت",
     ),
+    "newLabel": MessageLookupByLibrary.simpleMessage("جديد"),
     "next": MessageLookupByLibrary.simpleMessage("التالي"),
     "nextPage": MessageLookupByLibrary.simpleMessage("التالي"),
     "nextSignupStep": MessageLookupByLibrary.simpleMessage(
@@ -286,6 +318,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "noJobsPostedYet": MessageLookupByLibrary.simpleMessage(
       "لم تنشر أي وظائف بعد.",
+    ),
+    "noRepairApplicationsFound": MessageLookupByLibrary.simpleMessage(
+      "لم يتم العثور على طلبات صيانة لهذا التصفية.",
+    ),
+    "noRepairRequestsYet": MessageLookupByLibrary.simpleMessage(
+      "لا توجد طلبات إصلاح بعد.",
     ),
     "noRepairsPostedYet": MessageLookupByLibrary.simpleMessage(
       "لا توجد خدمات منزلية أو إصلاحات حالياً.",
@@ -329,6 +367,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "payPeriodMonth": MessageLookupByLibrary.simpleMessage("بالشهر"),
     "payPeriodProject": MessageLookupByLibrary.simpleMessage("بالمشروع"),
     "payPeriodWeek": MessageLookupByLibrary.simpleMessage("بالأسبوع"),
+    "phoneCopied": MessageLookupByLibrary.simpleMessage(
+      "تم نسخ رقم الهاتف إلى الحافظة!",
+    ),
     "phoneNumber": MessageLookupByLibrary.simpleMessage("رقم الهاتف"),
     "phoneOrEmailField": MessageLookupByLibrary.simpleMessage(
       "رقم الهاتف أو البريد إلكتروني",
@@ -344,6 +385,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "postAJob": MessageLookupByLibrary.simpleMessage("نشر وظيفة"),
     "postJob": MessageLookupByLibrary.simpleMessage("نشر الوظيفة"),
+    "postRepairRequest": MessageLookupByLibrary.simpleMessage("نشر طلب إصلاح"),
     "posted": MessageLookupByLibrary.simpleMessage("تم النشر"),
     "postedBy": MessageLookupByLibrary.simpleMessage("تم النشر بواسطة"),
     "postedJobsAndApplicants": MessageLookupByLibrary.simpleMessage(
@@ -366,7 +408,32 @@ class MessageLookup extends MessageLookupByLibrary {
       "رفض المتقدم؟",
     ),
     "rememberCheckbox": MessageLookupByLibrary.simpleMessage("تذكرني"),
+    "repairApplications": MessageLookupByLibrary.simpleMessage("طلبات الصيانة"),
+    "repairBudgetNumberError": MessageLookupByLibrary.simpleMessage(
+      "أدخل رقماً يساوي صفراً أو أكبر",
+    ),
+    "repairBudgetRangeError": MessageLookupByLibrary.simpleMessage(
+      "يجب أن يكون أكبر من أو يساوي الحد الأدنى",
+    ),
+    "repairContactPhoneHelper": MessageLookupByLibrary.simpleMessage(
+      "سيظل مخفياً حتى يتم قبول العامل.",
+    ),
+    "repairDescriptionError": MessageLookupByLibrary.simpleMessage(
+      "الوصف مطلوب ولا يتجاوز 2000 حرف",
+    ),
     "repairDetails": MessageLookupByLibrary.simpleMessage("تفاصيل الخدمة"),
+    "repairLocationRequired": MessageLookupByLibrary.simpleMessage(
+      "الموقع مطلوب",
+    ),
+    "repairPostedSuccess": MessageLookupByLibrary.simpleMessage(
+      "تم نشر طلب الإصلاح بنجاح",
+    ),
+    "repairTitleLengthError": MessageLookupByLibrary.simpleMessage(
+      "يجب أن يكون العنوان من 3 إلى 120 حرفاً",
+    ),
+    "repairUpdatedSuccess": MessageLookupByLibrary.simpleMessage(
+      "تم تحديث طلب الإصلاح بنجاح",
+    ),
     "requiredDocuments": MessageLookupByLibrary.simpleMessage(
       "المستندات المطلوبة",
     ),
@@ -377,6 +444,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "المهارات المطلوبة",
     ),
     "retry": MessageLookupByLibrary.simpleMessage("إعادة المحاولة"),
+    "reviewsCount": m2,
     "save": MessageLookupByLibrary.simpleMessage("حفظ"),
     "saved": MessageLookupByLibrary.simpleMessage("المحفوظات"),
     "scheduleSection": MessageLookupByLibrary.simpleMessage("الجدول الزمني"),
@@ -389,6 +457,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "selectDateHint": MessageLookupByLibrary.simpleMessage("اختر التاريخ"),
     "selectJobToViewApplicants": MessageLookupByLibrary.simpleMessage(
       "حدد وظيفة لعرض طلبات المرشحين وإدارتها.",
+    ),
+    "selectRepairSkill": MessageLookupByLibrary.simpleMessage(
+      "اختر مهارة واحدة",
     ),
     "selectYourGender": MessageLookupByLibrary.simpleMessage("اختر جنسك"),
     "selectYourLocation": MessageLookupByLibrary.simpleMessage("اختر موقعك"),
@@ -423,7 +494,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "signupTitle3BusinessProfile": MessageLookupByLibrary.simpleMessage(
       "إعداد ملف النشاط التجاري",
     ),
-    "skill": m2,
+    "skill": m3,
     "skillsLoadFailed": MessageLookupByLibrary.simpleMessage(
       "تعذر تحميل المهارات. يرجى المحاولة مرة أخرى.",
     ),
@@ -448,7 +519,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "statusCompleted": MessageLookupByLibrary.simpleMessage("مكتمل"),
     "statusRejected": MessageLookupByLibrary.simpleMessage("مرفوض"),
     "statusWithdrawn": MessageLookupByLibrary.simpleMessage("منسحب"),
-    "step": m3,
+    "step": m4,
     "step1": MessageLookupByLibrary.simpleMessage("بيانات اعتماد الحساب"),
     "step2": MessageLookupByLibrary.simpleMessage("اختر دورك"),
     "step3": MessageLookupByLibrary.simpleMessage("البيانات الشخصية"),
@@ -462,6 +533,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "uploadDocumentsAction": MessageLookupByLibrary.simpleMessage(
       "رفع المستندات",
     ),
+    "uploadDocumentsActionRepair": MessageLookupByLibrary.simpleMessage(
+      "رفع المستندات",
+    ),
     "uploadFile": MessageLookupByLibrary.simpleMessage("رفع ملف"),
     "uploadID": MessageLookupByLibrary.simpleMessage("ارفع بطاقة الهوية"),
     "user": MessageLookupByLibrary.simpleMessage("مستخدم"),
@@ -471,15 +545,22 @@ class MessageLookup extends MessageLookupByLibrary {
     "verificationRequiredDialogMessage": MessageLookupByLibrary.simpleMessage(
       "يجب توثيق حساب عملك لنشر الوظائف. يرجى رفع مستندات التحقق للمتابعة.",
     ),
+    "verificationRequiredRepair": MessageLookupByLibrary.simpleMessage(
+      "التحقق مطلوب",
+    ),
+    "verificationRequiredRepairMessage": MessageLookupByLibrary.simpleMessage(
+      "يجب التحقق من حسابك قبل نشر طلبات الإصلاح.",
+    ),
     "verificationRequiredTitle": MessageLookupByLibrary.simpleMessage(
       "مطلوب توثيق الحساب",
     ),
-    "viewApplicants": m4,
+    "viewApplicants": m5,
+    "viewApplicantsCount": m6,
     "weCurrentlyExpandingJobMarketplaceForJobSeekers":
         MessageLookupByLibrary.simpleMessage(
           "نعمل حاليًا على توسيع سوق الوظائف للباحثين عن عمل.",
         ),
-    "welcomeUser": m5,
+    "welcomeUser": m7,
     "whatWeCallYouSignup": MessageLookupByLibrary.simpleMessage(
       "بماذا نناديك؟",
     ),
@@ -490,6 +571,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "withdrawApplicationConfirmTitle": MessageLookupByLibrary.simpleMessage(
       "سحب الطلب؟",
     ),
+    "withdrawRepairApplicationConfirmMessage":
+        MessageLookupByLibrary.simpleMessage(
+          "هل أنت متأكد من رغبتك في سحب طلبك لخدمة الصيانة هذه؟",
+        ),
+    "withdrawRepairApplicationConfirmTitle":
+        MessageLookupByLibrary.simpleMessage("سحب الطلب؟"),
     "withdrawSuccess": MessageLookupByLibrary.simpleMessage(
       "تم سحب الطلب بنجاح",
     ),
@@ -498,7 +585,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "workPathTitle": MessageLookupByLibrary.simpleMessage("أريد العمل"),
     "youAreAllSet": MessageLookupByLibrary.simpleMessage("أنت جاهز تمامًا!"),
-    "yourApplicationForJobRecorded": m6,
+    "yourApplicationForJobRecorded": m8,
     "yourEmail": MessageLookupByLibrary.simpleMessage("your@email.com"),
     "yourFirstName": MessageLookupByLibrary.simpleMessage("اسمك الأول"),
     "yourLastName": MessageLookupByLibrary.simpleMessage("اسم عائلتك"),

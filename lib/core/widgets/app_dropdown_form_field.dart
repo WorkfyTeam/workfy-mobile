@@ -10,7 +10,17 @@ class AppDropdownFormField<T> extends StatelessWidget {
   final Widget? hint;
   final Widget? icon;
 
-  const AppDropdownFormField({super.key, this.initialValue, required this.items, this.onChanged, this.enabled = true, this.decoration, this.validator, this.hint, this.icon});
+  const AppDropdownFormField({
+    super.key,
+    this.initialValue,
+    required this.items,
+    this.onChanged,
+    this.enabled = true,
+    this.decoration,
+    this.validator,
+    this.hint,
+    this.icon,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +28,9 @@ class AppDropdownFormField<T> extends StatelessWidget {
 
     final defaultDecoration = InputDecoration(
       filled: true,
-      fillColor: enabled ? colors.surfaceContainer : colors.surfaceContainerHigh,
+      fillColor: enabled
+          ? colors.surfaceContainer
+          : colors.surfaceContainerHigh,
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
         borderSide: BorderSide(color: colors.outlineVariant),
@@ -33,6 +45,14 @@ class AppDropdownFormField<T> extends StatelessWidget {
       ),
     );
 
-    return DropdownButtonFormField<T>(initialValue: initialValue, items: items, onChanged: enabled ? onChanged : null, decoration: decoration ?? defaultDecoration, validator: validator, hint: hint, icon: icon);
+    return DropdownButtonFormField<T>(
+      initialValue: initialValue,
+      items: items,
+      onChanged: enabled ? onChanged : null,
+      decoration: decoration ?? defaultDecoration,
+      validator: validator,
+      hint: hint,
+      icon: icon,
+    );
   }
 }

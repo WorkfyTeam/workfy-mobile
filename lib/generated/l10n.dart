@@ -2154,6 +2154,366 @@ class S {
   String get postedBy {
     return Intl.message('Posted by', name: 'postedBy', desc: '', args: []);
   }
+
+  /// `My Repairs`
+  String get myRepairs {
+    return Intl.message('My Repairs', name: 'myRepairs', desc: '', args: []);
+  }
+
+  /// `Post a Repair Request`
+  String get postRepairRequest {
+    return Intl.message(
+      'Post a Repair Request',
+      name: 'postRepairRequest',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Verification required`
+  String get verificationRequiredRepair {
+    return Intl.message(
+      'Verification required',
+      name: 'verificationRequiredRepair',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Verify your account before posting repair requests.`
+  String get verificationRequiredRepairMessage {
+    return Intl.message(
+      'Verify your account before posting repair requests.',
+      name: 'verificationRequiredRepairMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Upload documents`
+  String get uploadDocumentsActionRepair {
+    return Intl.message(
+      'Upload documents',
+      name: 'uploadDocumentsActionRepair',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Title must be 3-120 characters`
+  String get repairTitleLengthError {
+    return Intl.message(
+      'Title must be 3-120 characters',
+      name: 'repairTitleLengthError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select one skill`
+  String get selectRepairSkill {
+    return Intl.message(
+      'Select one skill',
+      name: 'selectRepairSkill',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Description is required and must be 2000 characters or fewer`
+  String get repairDescriptionError {
+    return Intl.message(
+      'Description is required and must be 2000 characters or fewer',
+      name: 'repairDescriptionError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Location is required`
+  String get repairLocationRequired {
+    return Intl.message(
+      'Location is required',
+      name: 'repairLocationRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter a number 0 or greater`
+  String get repairBudgetNumberError {
+    return Intl.message(
+      'Enter a number 0 or greater',
+      name: 'repairBudgetNumberError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Must be greater than or equal to min`
+  String get repairBudgetRangeError {
+    return Intl.message(
+      'Must be greater than or equal to min',
+      name: 'repairBudgetRangeError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This stays hidden until a worker is accepted.`
+  String get repairContactPhoneHelper {
+    return Intl.message(
+      'This stays hidden until a worker is accepted.',
+      name: 'repairContactPhoneHelper',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Repair posted successfully`
+  String get repairPostedSuccess {
+    return Intl.message(
+      'Repair posted successfully',
+      name: 'repairPostedSuccess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Repair updated successfully`
+  String get repairUpdatedSuccess {
+    return Intl.message(
+      'Repair updated successfully',
+      name: 'repairUpdatedSuccess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No repair requests yet.`
+  String get noRepairRequestsYet {
+    return Intl.message(
+      'No repair requests yet.',
+      name: 'noRepairRequestsYet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Edit Repair Request`
+  String get editRepairRequest {
+    return Intl.message(
+      'Edit Repair Request',
+      name: 'editRepairRequest',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cancel Request`
+  String get cancelRepairRequest {
+    return Intl.message(
+      'Cancel Request',
+      name: 'cancelRepairRequest',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `View Applicants ({count})`
+  String viewApplicantsCount(Object count) {
+    return Intl.message(
+      'View Applicants ($count)',
+      name: 'viewApplicantsCount',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Coming in next phase`
+  String get comingNextPhase {
+    return Intl.message(
+      'Coming in next phase',
+      name: 'comingNextPhase',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Home Repairs`
+  String get homeRepairs {
+    return Intl.message(
+      'Home Repairs',
+      name: 'homeRepairs',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Job Applications`
+  String get jobApplications {
+    return Intl.message(
+      'Job Applications',
+      name: 'jobApplications',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Repair Applications`
+  String get repairApplications {
+    return Intl.message(
+      'Repair Applications',
+      name: 'repairApplications',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Apply for Repair`
+  String get applyForRepairAction {
+    return Intl.message(
+      'Apply for Repair',
+      name: 'applyForRepairAction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You have already applied to this repair request.`
+  String get alreadyAppliedRepair {
+    return Intl.message(
+      'You have already applied to this repair request.',
+      name: 'alreadyAppliedRepair',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Withdraw Application?`
+  String get withdrawRepairApplicationConfirmTitle {
+    return Intl.message(
+      'Withdraw Application?',
+      name: 'withdrawRepairApplicationConfirmTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Are you sure you want to withdraw your application for this repair request?`
+  String get withdrawRepairApplicationConfirmMessage {
+    return Intl.message(
+      'Are you sure you want to withdraw your application for this repair request?',
+      name: 'withdrawRepairApplicationConfirmMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Phone number copied to clipboard!`
+  String get phoneCopied {
+    return Intl.message(
+      'Phone number copied to clipboard!',
+      name: 'phoneCopied',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Call Homeowner`
+  String get callHomeowner {
+    return Intl.message(
+      'Call Homeowner',
+      name: 'callHomeowner',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Copy Phone Number`
+  String get copyPhone {
+    return Intl.message(
+      'Copy Phone Number',
+      name: 'copyPhone',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Contact Information`
+  String get contactInformation {
+    return Intl.message(
+      'Contact Information',
+      name: 'contactInformation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `New`
+  String get newLabel {
+    return Intl.message('New', name: 'newLabel', desc: '', args: []);
+  }
+
+  /// `({count} reviews)`
+  String reviewsCount(Object count) {
+    return Intl.message(
+      '($count reviews)',
+      name: 'reviewsCount',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `No repair applications found for this filter.`
+  String get noRepairApplicationsFound {
+    return Intl.message(
+      'No repair applications found for this filter.',
+      name: 'noRepairApplicationsFound',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Filter Repairs`
+  String get filterRepairs {
+    return Intl.message(
+      'Filter Repairs',
+      name: 'filterRepairs',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Min Budget (EGP)`
+  String get minBudgetLabel {
+    return Intl.message(
+      'Min Budget (EGP)',
+      name: 'minBudgetLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Clear Filters`
+  String get clearFilters {
+    return Intl.message(
+      'Clear Filters',
+      name: 'clearFilters',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Apply Filters`
+  String get applyFilters {
+    return Intl.message(
+      'Apply Filters',
+      name: 'applyFilters',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -41,8 +41,14 @@ class JobCard extends StatelessWidget {
                     Container(
                       width: 48,
                       height: 48,
-                      decoration: BoxDecoration(color: palette.tagBackground, borderRadius: BorderRadius.circular(12)),
-                      child: Icon(Icons.work_outline_rounded, color: colors.primary),
+                      decoration: BoxDecoration(
+                        color: palette.tagBackground,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Icon(
+                        Icons.work_outline_rounded,
+                        color: colors.primary,
+                      ),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
@@ -51,22 +57,39 @@ class JobCard extends StatelessWidget {
                         children: [
                           Text(job.title, style: theme.textTheme.titleMedium),
                           const SizedBox(height: 4),
-                          Text(job.businessName, style: theme.textTheme.bodyMedium),
+                          Text(
+                            job.businessName,
+                            style: theme.textTheme.bodyMedium,
+                          ),
                         ],
                       ),
                     ),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                      decoration: BoxDecoration(color: palette.matchBackground, borderRadius: BorderRadius.circular(999)),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: palette.matchBackground,
+                        borderRadius: BorderRadius.circular(999),
+                      ),
                       child: Text(
                         job.status.value.toUpperCase(),
-                        style: theme.textTheme.labelMedium?.copyWith(color: palette.matchForeground, fontWeight: FontWeight.w700),
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: palette.matchForeground,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                   ],
                 ),
                 const SizedBox(height: 6),
-                Text("${l10n.due}: ${job.startDateCustom} - ${job.endDateCustom}", style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w900)),
+                Text(
+                  job.endDateCustom.isNotEmpty ? "${l10n.due}: ${job.startDateCustom} - ${job.endDateCustom}" : "${l10n.due}: ${job.startDateCustom}",
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
                 const SizedBox(height: 12),
                 Wrap(
                   spacing: 6,
@@ -74,7 +97,10 @@ class JobCard extends StatelessWidget {
                   children: [
                     Text(job.location, style: theme.textTheme.bodySmall),
                     Text("●", style: theme.textTheme.bodySmall),
-                    Text(job.jobType.label(l10n), style: theme.textTheme.bodySmall),
+                    Text(
+                      job.jobType.label(l10n),
+                      style: theme.textTheme.bodySmall,
+                    ),
                   ],
                 ),
                 const SizedBox(height: 6),
@@ -83,9 +109,17 @@ class JobCard extends StatelessWidget {
                   children: [
                     Text(
                       job.salaryText(l10n),
-                      style: theme.textTheme.bodySmall?.copyWith(color: colors.primary, fontWeight: FontWeight.w600),
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: colors.primary,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
-                    Text(job.applicationsCount > 0 ? l10n.currentlyAppliedCount(job.applicationsCount) : l10n.noAppliesYet, style: theme.textTheme.bodySmall),
+                    Text(
+                      job.applicationsCount > 0
+                          ? l10n.currentlyAppliedCount(job.applicationsCount)
+                          : l10n.noAppliesYet,
+                      style: theme.textTheme.bodySmall,
+                    ),
                   ],
                 ),
                 if (job.skills.isNotEmpty) ...[
@@ -98,9 +132,20 @@ class JobCard extends StatelessWidget {
                     children: job.skills
                         .map(
                           (skill) => Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                            decoration: BoxDecoration(color: palette.tagBackground, borderRadius: BorderRadius.circular(999)),
-                            child: Text(skill.name, style: theme.textTheme.labelMedium?.copyWith(color: palette.tagForeground)),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: palette.tagBackground,
+                              borderRadius: BorderRadius.circular(999),
+                            ),
+                            child: Text(
+                              skill.name,
+                              style: theme.textTheme.labelMedium?.copyWith(
+                                color: palette.tagForeground,
+                              ),
+                            ),
                           ),
                         )
                         .toList(),

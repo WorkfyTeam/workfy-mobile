@@ -11,7 +11,16 @@ class PositionsStepperField extends StatelessWidget {
   final ValueChanged<String> onChanged;
   final String? Function(String?) validator;
 
-  const PositionsStepperField({super.key, required this.controller, required this.positionsCount, required this.enabled, required this.onDecrement, required this.onIncrement, required this.onChanged, required this.validator});
+  const PositionsStepperField({
+    super.key,
+    required this.controller,
+    required this.positionsCount,
+    required this.enabled,
+    required this.onDecrement,
+    required this.onIncrement,
+    required this.onChanged,
+    required this.validator,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +31,10 @@ class PositionsStepperField extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        StepperButton(icon: Icons.remove_rounded, onPressed: enabled && positionsCount > 1 ? onDecrement : null),
+        StepperButton(
+          icon: Icons.remove_rounded,
+          onPressed: enabled && positionsCount > 1 ? onDecrement : null,
+        ),
         const SizedBox(width: 10),
         Expanded(
           child: TextFormField(
@@ -36,8 +48,13 @@ class PositionsStepperField extends StatelessWidget {
             style: theme.textTheme.titleMedium,
             decoration: InputDecoration(
               filled: true,
-              fillColor: enabled ? colors.surfaceContainer : colors.surfaceContainerHigh,
-              contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+              fillColor: enabled
+                  ? colors.surfaceContainer
+                  : colors.surfaceContainerHigh,
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 12,
+                vertical: 14,
+              ),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(14),
                 borderSide: BorderSide(color: colors.outlineVariant),
@@ -56,13 +73,19 @@ class PositionsStepperField extends StatelessWidget {
               ),
               focusedErrorBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(14),
-                borderSide: BorderSide(color: palette.dangerForeground, width: 1.5),
+                borderSide: BorderSide(
+                  color: palette.dangerForeground,
+                  width: 1.5,
+                ),
               ),
             ),
           ),
         ),
         const SizedBox(width: 10),
-        StepperButton(icon: Icons.add_rounded, onPressed: enabled ? onIncrement : null),
+        StepperButton(
+          icon: Icons.add_rounded,
+          onPressed: enabled ? onIncrement : null,
+        ),
       ],
     );
   }
@@ -85,7 +108,9 @@ class StepperButton extends StatelessWidget {
         style: OutlinedButton.styleFrom(
           padding: EdgeInsets.zero,
           side: BorderSide(color: colors.outlineVariant),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
         ),
         child: Icon(icon, size: 20),
       ),

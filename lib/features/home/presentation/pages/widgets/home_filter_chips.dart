@@ -47,7 +47,9 @@ class HomeFilterChips extends StatelessWidget {
                   color: selectedFilter == HomeFeedFilter.all
                       ? colors.onPrimaryContainer
                       : colors.onSurfaceVariant,
-                  fontWeight: selectedFilter == HomeFeedFilter.all ? FontWeight.bold : FontWeight.normal,
+                  fontWeight: selectedFilter == HomeFeedFilter.all
+                      ? FontWeight.bold
+                      : FontWeight.normal,
                 ),
               ),
               const SizedBox(width: 8),
@@ -68,7 +70,9 @@ class HomeFilterChips extends StatelessWidget {
                   color: selectedFilter == HomeFeedFilter.jobs
                       ? colors.onPrimaryContainer
                       : colors.onSurfaceVariant,
-                  fontWeight: selectedFilter == HomeFeedFilter.jobs ? FontWeight.bold : FontWeight.normal,
+                  fontWeight: selectedFilter == HomeFeedFilter.jobs
+                      ? FontWeight.bold
+                      : FontWeight.normal,
                 ),
               ),
               const SizedBox(width: 8),
@@ -89,30 +93,38 @@ class HomeFilterChips extends StatelessWidget {
                   color: selectedFilter == HomeFeedFilter.services
                       ? colors.onPrimaryContainer
                       : colors.onSurfaceVariant,
-                  fontWeight: selectedFilter == HomeFeedFilter.services ? FontWeight.bold : FontWeight.normal,
+                  fontWeight: selectedFilter == HomeFeedFilter.services
+                      ? FontWeight.bold
+                      : FontWeight.normal,
                 ),
               ),
+              const SizedBox(width: 8),
+              if (isBusinessOwner &&
+                  selectedFilter != HomeFeedFilter.services) ...[
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    FilterChip(
+                      showCheckmark: false,
+                      label: Text(l10n.myPostedJobsOnly),
+                      selected: showMyJobsOnly,
+                      onSelected: onMyJobsToggled,
+                      selectedColor: colors.secondaryContainer,
+                      labelStyle: TextStyle(
+                        color: showMyJobsOnly
+                            ? colors.onSecondaryContainer
+                            : colors.onSurfaceVariant,
+                        fontWeight: showMyJobsOnly
+                            ? FontWeight.bold
+                            : FontWeight.normal,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
             ],
           ),
         ),
-        if (isBusinessOwner && selectedFilter != HomeFeedFilter.services) ...[
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              FilterChip(
-                showCheckmark: false,
-                label: Text(l10n.myPostedJobsOnly),
-                selected: showMyJobsOnly,
-                onSelected: onMyJobsToggled,
-                selectedColor: colors.secondaryContainer,
-                labelStyle: TextStyle(
-                  color: showMyJobsOnly ? colors.onSecondaryContainer : colors.onSurfaceVariant,
-                  fontWeight: showMyJobsOnly ? FontWeight.bold : FontWeight.normal,
-                ),
-              ),
-            ],
-          ),
-        ],
       ],
     );
   }

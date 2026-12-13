@@ -13,7 +13,7 @@ enum Role {
 
   static Role fromJson(String? value) {
     return Role.values.firstWhere(
-          (e) => e.value == value || e.name == value,
+      (e) => e.value == value || e.name == value,
       orElse: () => Role.jobSeeker,
     );
   }
@@ -32,7 +32,7 @@ enum JobType {
 
   static JobType fromJson(String? value) {
     return JobType.values.firstWhere(
-          (e) => e.value == value || e.name == value,
+      (e) => e.value == value || e.name == value,
       orElse: () => JobType.partTime,
     );
   }
@@ -52,7 +52,7 @@ enum PayPeriod {
 
   static PayPeriod fromJson(String? value) {
     return PayPeriod.values.firstWhere(
-          (e) => e.value == value || e.name == value,
+      (e) => e.value == value || e.name == value,
       orElse: () => PayPeriod.project,
     );
   }
@@ -70,7 +70,7 @@ enum JobStatus {
 
   static JobStatus fromJson(String? value) {
     return JobStatus.values.firstWhere(
-          (e) => e.value == value || e.name == value,
+      (e) => e.value == value || e.name == value,
       orElse: () => JobStatus.open,
     );
   }
@@ -90,7 +90,7 @@ enum ApplicationStatus {
 
   static ApplicationStatus fromJson(String? value) {
     return ApplicationStatus.values.firstWhere(
-          (e) => e.value == value || e.name == value,
+      (e) => e.value == value || e.name == value,
       orElse: () => ApplicationStatus.applied,
     );
   }
@@ -108,7 +108,7 @@ enum DocumentType {
 
   static DocumentType fromJson(String? value) {
     return DocumentType.values.firstWhere(
-          (e) => e.value == value || e.name == value,
+      (e) => e.value == value || e.name == value,
       orElse: () => DocumentType.nationalIdFront,
     );
   }
@@ -126,7 +126,7 @@ enum DocumentStatus {
 
   static DocumentStatus fromJson(String? value) {
     return DocumentStatus.values.firstWhere(
-          (e) => e.value == value || e.name == value,
+      (e) => e.value == value || e.name == value,
       orElse: () => DocumentStatus.pending,
     );
   }
@@ -145,7 +145,7 @@ enum RepairStatus {
 
   static RepairStatus fromJson(String? value) {
     return RepairStatus.values.firstWhere(
-          (e) => e.value == value || e.name == value,
+      (e) => e.value == value || e.name == value,
       orElse: () => RepairStatus.open,
     );
   }
@@ -164,7 +164,7 @@ enum RepairApplicationStatus {
 
   static RepairApplicationStatus fromJson(String? value) {
     return RepairApplicationStatus.values.firstWhere(
-          (e) => e.value == value || e.name == value,
+      (e) => e.value == value || e.name == value,
       orElse: () => RepairApplicationStatus.applied,
     );
   }

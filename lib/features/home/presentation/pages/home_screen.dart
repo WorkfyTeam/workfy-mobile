@@ -9,7 +9,7 @@ import 'package:workbridge/core/widgets/shimmer_loading.dart';
 import 'package:workbridge/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:workbridge/features/auth/presentation/bloc/auth_event.dart';
 import 'package:workbridge/features/auth/presentation/bloc/auth_state.dart';
-import 'package:workbridge/features/home/presentation/pages/widgets/app_navigation_bar.dart';
+import 'package:workbridge/core/widgets/app_navigation_bar.dart';
 import 'package:workbridge/features/home/presentation/pages/widgets/home_header.dart';
 import 'package:workbridge/features/home/presentation/pages/widgets/home_search_filter_bar.dart';
 import 'package:workbridge/features/home/presentation/pages/widgets/job_card.dart';
@@ -24,6 +24,8 @@ import 'package:workbridge/features/repairs/domain/entities/repair_request_entit
 import 'package:workbridge/features/repairs/presentation/bloc/repairs_bloc.dart';
 import 'package:workbridge/features/repairs/presentation/bloc/repairs_event.dart';
 import 'package:workbridge/features/repairs/presentation/bloc/repairs_state.dart';
+import 'package:workbridge/features/repairs/presentation/widgets/homeowner/homeowner_home_view.dart';
+import 'package:workbridge/features/repairs/presentation/widgets/seeker/repairs_feed_tab.dart';
 import 'package:workbridge/generated/l10n.dart';
 
 enum HomeFeedFilter { all, jobs, services }
@@ -56,7 +58,12 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const _HomeView();
+    return BlocBuilder<AuthBloc, AuthState>(
+      builder: (context, state) =>
+          state is AuthAuthenticated && state.user.role == Role.homeowner
+          ? const HomeownerHomeView()
+          : const _HomeView(),
+    );
   }
 }
 
@@ -145,6 +152,30 @@ class _HomeViewState extends State<_HomeView> {
 
   @override
   Widget build(BuildContext context) {
+    final authState = context.watch<AuthBloc>().state;
+    final isJobSeeker = authState is AuthAuthenticated && authState.user.role == Role.jobSeeker;
+    final l10n = S.of(context);
+    final colors = Theme.of(context).colorScheme;
+
+    final defaultFeedView = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        HomeHeader(
+          onPostJob: _openPostJob,
+          selectedFilter: _selectedFilter,
+          onFilterChanged: _onFilterTabChanged,
+          showMyJobsOnly: _showMyJobsOnly,
+          onMyJobsToggled: _onMyJobsFilterToggled,
+        ),
+        HomeSearchFilterBar(
+          searchController: _searchController,
+          onFieldSubmitted: _onSearchSubmitted,
+          onFilterPressed: () {},
+        ),
+        Expanded(child: _buildFeedContent(context)),
+      ],
+    );
+
     return MultiBlocListener(
       listeners: [
         BlocListener<AuthBloc, AuthState>(
@@ -175,24 +206,51 @@ class _HomeViewState extends State<_HomeView> {
         body: SafeArea(
           child: Stack(
             children: [
-              Positioned.fill(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    HomeHeader(
-                      onPostJob: _openPostJob,
-                      selectedFilter: _selectedFilter,
-                      onFilterChanged: _onFilterTabChanged,
-                      showMyJobsOnly: _showMyJobsOnly,
-                      onMyJobsToggled: _onMyJobsFilterToggled,
-                    ),
-                    HomeSearchFilterBar(
-                      searchController: _searchController,
-                      onFieldSubmitted: _onSearchSubmitted,
-                      onFilterPressed: () {},
-                    ),
-                    Expanded(child: _buildFeedContent(context)),
-                  ],
+              Padding(
+                padding: const EdgeInsets.only(bottom: 60.0),
+                child: Positioned.fill(
+                  child: isJobSeeker
+                      ? DefaultTabController(
+                          length: 2,
+                          child: Column(
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                                child: Container(
+                                  height: 44,
+                                  padding: const EdgeInsets.all(4),
+                                  decoration: BoxDecoration(
+                                    color: colors.surfaceContainer,
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  child: TabBar(
+                                    indicator: BoxDecoration(
+                                      color: colors.primaryContainer,
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                    indicatorSize: TabBarIndicatorSize.tab,
+                                    labelColor: colors.onPrimaryContainer,
+                                    unselectedLabelColor: colors.onSurfaceVariant,
+                                    labelStyle: const TextStyle(fontWeight: FontWeight.bold),
+                                    tabs: [
+                                      Tab(text: l10n.jobs),
+                                      Tab(text: l10n.homeRepairs),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              Expanded(
+                                child: TabBarView(
+                                  children: [
+                                    defaultFeedView,
+                                    const RepairsFeedTab(),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        )
+                      : defaultFeedView,
                 ),
               ),
               const Positioned(

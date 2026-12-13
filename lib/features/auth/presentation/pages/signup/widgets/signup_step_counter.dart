@@ -7,7 +7,12 @@ class SignupStepCounter extends StatelessWidget {
   final int step;
   final String? stepName;
 
-  const SignupStepCounter({super.key, this.showBadgeCounter = false, required this.step, this.stepName});
+  const SignupStepCounter({
+    super.key,
+    this.showBadgeCounter = false,
+    required this.step,
+    this.stepName,
+  });
 
   static const int _totalSteps = 3;
 
@@ -26,13 +31,25 @@ class SignupStepCounter extends StatelessWidget {
             if (showBadgeCounter)
               Container(
                 padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 8),
-                decoration: BoxDecoration(color: palette.activeFilterBackground, borderRadius: BorderRadius.circular(100)),
-                child: Text(l10n.step(step + 1, _totalSteps), style: textTheme.labelMedium?.copyWith(color: colors.onPrimaryContainer)),
+                decoration: BoxDecoration(
+                  color: palette.activeFilterBackground,
+                  borderRadius: BorderRadius.circular(100),
+                ),
+                child: Text(
+                  l10n.step(step + 1, _totalSteps),
+                  style: textTheme.labelMedium?.copyWith(
+                    color: colors.onPrimaryContainer,
+                  ),
+                ),
               ),
             if (stepName != null) const SizedBox(width: 12),
             if (stepName != null)
               Expanded(
-                child: Text(stepName!, style: textTheme.labelLarge, overflow: TextOverflow.ellipsis),
+                child: Text(
+                  stepName!,
+                  style: textTheme.labelLarge,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
           ],
         ),
@@ -46,7 +63,10 @@ class SignupStepCounter extends StatelessWidget {
                 duration: const Duration(milliseconds: 250),
                 height: 6,
                 margin: EdgeInsets.only(right: index < _totalSteps - 1 ? 8 : 0),
-                decoration: BoxDecoration(color: isActive ? colors.primary : palette.tagBackground, borderRadius: BorderRadius.circular(100)),
+                decoration: BoxDecoration(
+                  color: isActive ? colors.primary : palette.tagBackground,
+                  borderRadius: BorderRadius.circular(100),
+                ),
               ),
             );
           }),

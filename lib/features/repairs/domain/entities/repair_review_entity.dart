@@ -28,17 +28,17 @@ class RepairReviewEntity extends Equatable {
 
   @override
   List<Object?> get props => [
-        id,
-        requestId,
-        reviewerId,
-        reviewerFirstName,
-        reviewerRole,
-        revieweeId,
-        revieweeFirstName,
-        score,
-        comment,
-        createdAt,
-      ];
+    id,
+    requestId,
+    reviewerId,
+    reviewerFirstName,
+    reviewerRole,
+    revieweeId,
+    revieweeFirstName,
+    score,
+    comment,
+    createdAt,
+  ];
 }
 
 class UserReviewsSummary extends Equatable {

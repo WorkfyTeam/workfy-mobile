@@ -22,7 +22,11 @@ class UpdateSeekerProfileRequested extends CompleteProfileEvent {
   final List<JobType>? jobPreferences;
   final List<String>? skillIds;
 
-  const UpdateSeekerProfileRequested({this.location, this.jobPreferences, this.skillIds});
+  const UpdateSeekerProfileRequested({
+    this.location,
+    this.jobPreferences,
+    this.skillIds,
+  });
 
   @override
   List<Object?> get props => [location, jobPreferences, skillIds];
@@ -33,7 +37,11 @@ class UpdateBusinessProfileRequested extends CompleteProfileEvent {
   final String? industry;
   final String? location;
 
-  const UpdateBusinessProfileRequested({required this.businessName, this.industry, this.location});
+  const UpdateBusinessProfileRequested({
+    required this.businessName,
+    this.industry,
+    this.location,
+  });
 
   @override
   List<Object?> get props => [businessName, industry, location];
@@ -43,7 +51,10 @@ class UploadDocumentRequested extends CompleteProfileEvent {
   final DocumentType documentType;
   final String filePath;
 
-  const UploadDocumentRequested({required this.documentType, required this.filePath});
+  const UploadDocumentRequested({
+    required this.documentType,
+    required this.filePath,
+  });
 
   @override
   List<Object?> get props => [documentType, filePath];

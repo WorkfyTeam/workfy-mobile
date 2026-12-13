@@ -26,7 +26,14 @@ class LoadOpenRepairsEvent extends RepairsEvent {
   });
 
   @override
-  List<Object?> get props => [search, location, skillId, minBudget, page, limit];
+  List<Object?> get props => [
+    search,
+    location,
+    skillId,
+    minBudget,
+    page,
+    limit,
+  ];
 }
 
 class LoadMyRepairsEvent extends RepairsEvent {
@@ -115,6 +122,15 @@ class UpdateOrCancelRepairEvent extends RepairsEvent {
     contactPhone,
     status,
   ];
+}
+
+class CancelRepairEvent extends RepairsEvent {
+  final String repairId;
+
+  const CancelRepairEvent(this.repairId);
+
+  @override
+  List<Object?> get props => [repairId];
 }
 
 class CompleteRepairEvent extends RepairsEvent {

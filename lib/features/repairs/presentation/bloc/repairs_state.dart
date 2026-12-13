@@ -37,22 +37,19 @@ class OpenRepairsLoaded extends RepairsState {
 
   @override
   List<Object?> get props => [
-        repairs,
-        searchQuery,
-        locationFilter,
-        skillIdFilter,
-        minBudgetFilter,
-      ];
+    repairs,
+    searchQuery,
+    locationFilter,
+    skillIdFilter,
+    minBudgetFilter,
+  ];
 }
 
 class MyRepairsLoaded extends RepairsState {
   final List<RepairRequestEntity> repairs;
   final RepairStatus? selectedStatusFilter;
 
-  const MyRepairsLoaded({
-    required this.repairs,
-    this.selectedStatusFilter,
-  });
+  const MyRepairsLoaded({required this.repairs, this.selectedStatusFilter});
 
   @override
   List<Object?> get props => [repairs, selectedStatusFilter];
@@ -99,10 +96,7 @@ class UserReviewsLoaded extends RepairsState {
   final String userId;
   final UserReviewsSummary summary;
 
-  const UserReviewsLoaded({
-    required this.userId,
-    required this.summary,
-  });
+  const UserReviewsLoaded({required this.userId, required this.summary});
 
   @override
   List<Object?> get props => [userId, summary];

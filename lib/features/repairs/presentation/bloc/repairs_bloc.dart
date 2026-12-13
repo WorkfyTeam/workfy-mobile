@@ -14,6 +14,7 @@ class RepairsBloc extends Bloc<RepairsEvent, RepairsState> {
     on<LoadRepairDetailsEvent>(_onLoadRepairDetails);
     on<CreateRepairEvent>(_onCreateRepair);
     on<UpdateOrCancelRepairEvent>(_onUpdateOrCancelRepair);
+    on<CancelRepairEvent>(_onCancelRepair);
     on<CompleteRepairEvent>(_onCompleteRepair);
     on<LoadRepairApplicantsEvent>(_onLoadRepairApplicants);
     on<ApplyToRepairEvent>(_onApplyToRepair);
@@ -65,10 +66,7 @@ class RepairsBloc extends Bloc<RepairsEvent, RepairsState> {
     result.fold(
       (failure) => emit(RepairsFailure(failure)),
       (repairs) => emit(
-        MyRepairsLoaded(
-          repairs: repairs,
-          selectedStatusFilter: event.status,
-        ),
+        MyRepairsLoaded(repairs: repairs, selectedStatusFilter: event.status),
       ),
     );
   }
@@ -129,6 +127,17 @@ class RepairsBloc extends Bloc<RepairsEvent, RepairsState> {
       (repair) => emit(RepairUpdatedSuccess(repair)),
     );
   }
+
+  Future<void> _onCancelRepair(
+    CancelRepairEvent event,
+    Emitter<RepairsState> emit,
+  ) => _onUpdateOrCancelRepair(
+    UpdateOrCancelRepairEvent(
+      repairId: event.repairId,
+      status: RepairStatus.cancelled,
+    ),
+    emit,
+  );
 
   Future<void> _onCompleteRepair(
     CompleteRepairEvent event,
@@ -211,41 +220,38 @@ class RepairsBloc extends Bloc<RepairsEvent, RepairsState> {
     final result = await _repairsRepository.acceptRepairApplication(
       event.applicationId,
     );
-    result.fold(
-      (failure) => emit(RepairsFailure(failure)),
-      (updatedApp) {
+    result.fold((failure) => emit(RepairsFailure(failure)), (updatedApp) {
+      emit(
+        RepairApplicationActionSuccess(
+          message: 'Applicant accepted successfully',
+          application: updatedApp,
+        ),
+      );
+      if (currentState is RepairApplicantsLoaded) {
+        final updatedList = currentState.applicants.map((app) {
+          if (app.id == event.applicationId) {
+            return app.copyWith(
+              status: RepairApplicationStatus.accepted,
+              decidedAt: updatedApp.decidedAt ?? DateTime.now(),
+            );
+          }
+          if (app.status == RepairApplicationStatus.applied) {
+            return app.copyWith(
+              status: RepairApplicationStatus.rejected,
+              decidedAt: updatedApp.decidedAt ?? DateTime.now(),
+            );
+          }
+          return app;
+        }).toList();
         emit(
-          RepairApplicationActionSuccess(
-            message: 'Applicant accepted successfully',
-            application: updatedApp,
+          RepairApplicantsLoaded(
+            repairId: currentState.repairId,
+            applicants: updatedList,
+            selectedStatusFilter: currentState.selectedStatusFilter,
           ),
         );
-        if (currentState is RepairApplicantsLoaded) {
-          final updatedList = currentState.applicants.map((app) {
-            if (app.id == event.applicationId) {
-              return app.copyWith(
-                status: RepairApplicationStatus.accepted,
-                decidedAt: updatedApp.decidedAt ?? DateTime.now(),
-              );
-            }
-            if (app.status == RepairApplicationStatus.applied) {
-              return app.copyWith(
-                status: RepairApplicationStatus.rejected,
-                decidedAt: updatedApp.decidedAt ?? DateTime.now(),
-              );
-            }
-            return app;
-          }).toList();
-          emit(
-            RepairApplicantsLoaded(
-              repairId: currentState.repairId,
-              applicants: updatedList,
-              selectedStatusFilter: currentState.selectedStatusFilter,
-            ),
-          );
-        }
-      },
-    );
+      }
+    });
   }
 
   Future<void> _onRejectRepairApplication(
@@ -256,35 +262,32 @@ class RepairsBloc extends Bloc<RepairsEvent, RepairsState> {
     final result = await _repairsRepository.rejectRepairApplication(
       event.applicationId,
     );
-    result.fold(
-      (failure) => emit(RepairsFailure(failure)),
-      (updatedApp) {
+    result.fold((failure) => emit(RepairsFailure(failure)), (updatedApp) {
+      emit(
+        RepairApplicationActionSuccess(
+          message: 'Applicant rejected successfully',
+          application: updatedApp,
+        ),
+      );
+      if (currentState is RepairApplicantsLoaded) {
+        final updatedList = currentState.applicants.map((app) {
+          if (app.id == event.applicationId) {
+            return app.copyWith(
+              status: RepairApplicationStatus.rejected,
+              decidedAt: updatedApp.decidedAt ?? DateTime.now(),
+            );
+          }
+          return app;
+        }).toList();
         emit(
-          RepairApplicationActionSuccess(
-            message: 'Applicant rejected successfully',
-            application: updatedApp,
+          RepairApplicantsLoaded(
+            repairId: currentState.repairId,
+            applicants: updatedList,
+            selectedStatusFilter: currentState.selectedStatusFilter,
           ),
         );
-        if (currentState is RepairApplicantsLoaded) {
-          final updatedList = currentState.applicants.map((app) {
-            if (app.id == event.applicationId) {
-              return app.copyWith(
-                status: RepairApplicationStatus.rejected,
-                decidedAt: updatedApp.decidedAt ?? DateTime.now(),
-              );
-            }
-            return app;
-          }).toList();
-          emit(
-            RepairApplicantsLoaded(
-              repairId: currentState.repairId,
-              applicants: updatedList,
-              selectedStatusFilter: currentState.selectedStatusFilter,
-            ),
-          );
-        }
-      },
-    );
+      }
+    });
   }
 
   Future<void> _onWithdrawRepairApplication(
@@ -295,34 +298,31 @@ class RepairsBloc extends Bloc<RepairsEvent, RepairsState> {
     final result = await _repairsRepository.withdrawRepairApplication(
       event.applicationId,
     );
-    result.fold(
-      (failure) => emit(RepairsFailure(failure)),
-      (updatedApp) {
+    result.fold((failure) => emit(RepairsFailure(failure)), (updatedApp) {
+      emit(
+        RepairApplicationActionSuccess(
+          message: 'Application withdrawn successfully',
+          application: updatedApp,
+        ),
+      );
+      if (currentState is MyRepairApplicationsLoaded) {
+        final updatedList = currentState.applications.map((app) {
+          if (app.id == event.applicationId) {
+            return app.copyWith(
+              status: RepairApplicationStatus.withdrawn,
+              decidedAt: updatedApp.decidedAt ?? DateTime.now(),
+            );
+          }
+          return app;
+        }).toList();
         emit(
-          RepairApplicationActionSuccess(
-            message: 'Application withdrawn successfully',
-            application: updatedApp,
+          MyRepairApplicationsLoaded(
+            applications: updatedList,
+            selectedStatusFilter: currentState.selectedStatusFilter,
           ),
         );
-        if (currentState is MyRepairApplicationsLoaded) {
-          final updatedList = currentState.applications.map((app) {
-            if (app.id == event.applicationId) {
-              return app.copyWith(
-                status: RepairApplicationStatus.withdrawn,
-                decidedAt: updatedApp.decidedAt ?? DateTime.now(),
-              );
-            }
-            return app;
-          }).toList();
-          emit(
-            MyRepairApplicationsLoaded(
-              applications: updatedList,
-              selectedStatusFilter: currentState.selectedStatusFilter,
-            ),
-          );
-        }
-      },
-    );
+      }
+    });
   }
 
   Future<void> _onSubmitRepairReview(
@@ -353,7 +353,8 @@ class RepairsBloc extends Bloc<RepairsEvent, RepairsState> {
     );
     result.fold(
       (failure) => emit(RepairsFailure(failure)),
-      (summary) => emit(UserReviewsLoaded(userId: event.userId, summary: summary)),
+      (summary) =>
+          emit(UserReviewsLoaded(userId: event.userId, summary: summary)),
     );
   }
 }

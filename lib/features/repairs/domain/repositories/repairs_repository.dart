@@ -47,9 +47,12 @@ abstract class RepairsRepository {
 
   Future<Either<Failure, RepairRequestEntity>> completeRepair(String repairId);
 
-  Future<Either<Failure, RepairApplicationEntity>> applyToRepair(String repairId);
+  Future<Either<Failure, RepairApplicationEntity>> applyToRepair(
+    String repairId,
+  );
 
-  Future<Either<Failure, List<RepairApplicationEntity>>> getMyRepairApplications({
+  Future<Either<Failure, List<RepairApplicationEntity>>>
+  getMyRepairApplications({
     RepairApplicationStatus? status,
     int page = 1,
     int limit = 20,

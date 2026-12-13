@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:workbridge/core/routing/app_router.dart';
 import 'package:workbridge/core/theme/app_theme.dart';
-import 'package:workbridge/features/home/presentation/pages/widgets/app_navigation_bar.dart';
+import 'package:workbridge/core/widgets/app_navigation_bar.dart';
 import 'package:workbridge/generated/l10n.dart';
 
 Widget _buildTestApp(GoRouter router) => MaterialApp.router(
