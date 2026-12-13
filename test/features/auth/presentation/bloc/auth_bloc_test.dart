@@ -13,6 +13,7 @@ class _StubAuthRepository implements AuthRepository {
   Either<Failure, UserEntity>? registerResult;
   Either<Failure, UserEntity>? currentUserResult;
   Either<Failure, void> logoutResult = const Right(null);
+  Either<Failure, void> deleteAccountResult = const Right(null);
   Either<Failure, bool>? isEmailExistResult;
 
   @override
@@ -41,6 +42,9 @@ class _StubAuthRepository implements AuthRepository {
 
   @override
   Future<Either<Failure, void>> logout() async => logoutResult;
+
+  @override
+  Future<Either<Failure, void>> deleteAccount() async => deleteAccountResult;
 }
 
 void main() {
@@ -128,6 +132,20 @@ void main() {
     );
 
     bloc.add(const AuthLogoutRequested());
+    await expectation;
+    await bloc.close();
+  });
+
+  test('AuthBloc emits [AuthLoading, AuthUnauthenticated] on deleteAccount', () async {
+    final repo = _StubAuthRepository();
+    final bloc = AuthBloc(repo);
+
+    final expectation = expectLater(
+      bloc.stream,
+      emitsInOrder([const AuthLoading(), const AuthUnauthenticated()]),
+    );
+
+    bloc.add(const AuthDeleteAccountRequested());
     await expectation;
     await bloc.close();
   });

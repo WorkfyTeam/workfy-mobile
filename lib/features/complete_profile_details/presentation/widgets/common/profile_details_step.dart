@@ -29,7 +29,30 @@ class _ProfileDetailsStepState extends State<ProfileDetailsStep> {
 
   String? _selectedCity;
 
-  final List<String> _cities = ['Cairo', 'Alexandria', 'Giza', 'Shubra El Kheima', 'Port Said', 'Suez', 'Mansoura', 'Tanta', 'Asyut', 'Ismailia', 'Fayoum', 'Zagazig', 'Aswan', 'Damietta', 'Damanhur', 'Minya', 'Beni Suef', 'Qena', 'Sohag', 'Hurghada', '6th of October', 'Sharm El Sheikh'];
+  final List<String> _cities = [
+    'Cairo',
+    'Alexandria',
+    'Giza',
+    'Shubra El Kheima',
+    'Port Said',
+    'Suez',
+    'Mansoura',
+    'Tanta',
+    'Asyut',
+    'Ismailia',
+    'Fayoum',
+    'Zagazig',
+    'Aswan',
+    'Damietta',
+    'Damanhur',
+    'Minya',
+    'Beni Suef',
+    'Qena',
+    'Sohag',
+    'Hurghada',
+    '6th of October',
+    'Sharm El Sheikh',
+  ];
 
   @override
   void dispose() {
@@ -43,17 +66,27 @@ class _ProfileDetailsStepState extends State<ProfileDetailsStep> {
   void _submitProfileDetails() {
     if (!_formKey.currentState!.validate()) return;
 
-    if (widget.role == UserPath.hire) {
-      context.read<CompleteProfileBloc>().add(UpdateBusinessProfileRequested(businessName: _businessNameController.text.trim(), industry: _industryController.text.trim(), location: _cityController.text.trim()));
+    if (widget.role == UserPath.jobSeeker) {
+      context.read<CompleteProfileBloc>().add(
+        UpdateBusinessProfileRequested(
+          businessName: _businessNameController.text.trim(),
+          industry: _industryController.text.trim(),
+          location: _cityController.text.trim(),
+        ),
+      );
     } else {
-      context.read<CompleteProfileBloc>().add(UpdateSeekerProfileRequested(location: _cityController.text.trim()));
+      context.read<CompleteProfileBloc>().add(
+        UpdateSeekerProfileRequested(location: _cityController.text.trim()),
+      );
     }
   }
 
   void _showCityPicker(BuildContext context) {
     showModalBottomSheet<void>(
       context: context,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
       builder: (sheetContext) {
         return Container(
           padding: const EdgeInsets.symmetric(vertical: 16),
@@ -63,10 +96,18 @@ class _ProfileDetailsStepState extends State<ProfileDetailsStep> {
               Container(
                 width: 40,
                 height: 4,
-                decoration: BoxDecoration(color: Theme.of(context).colorScheme.outlineVariant, borderRadius: BorderRadius.circular(2)),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.outlineVariant,
+                  borderRadius: BorderRadius.circular(2),
+                ),
               ),
               const SizedBox(height: 16),
-              Text(S.of(context).selectYourLocation, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+              Text(
+                S.of(context).selectYourLocation,
+                style: Theme.of(
+                  context,
+                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+              ),
               const SizedBox(height: 12),
               const Divider(),
               Expanded(
@@ -77,7 +118,12 @@ class _ProfileDetailsStepState extends State<ProfileDetailsStep> {
                     final isSelected = city == _selectedCity;
                     return ListTile(
                       title: Text(city),
-                      trailing: isSelected ? Icon(Icons.check_circle_rounded, color: Theme.of(context).colorScheme.primary) : null,
+                      trailing: isSelected
+                          ? Icon(
+                              Icons.check_circle_rounded,
+                              color: Theme.of(context).colorScheme.primary,
+                            )
+                          : null,
                       onTap: () {
                         setState(() {
                           _selectedCity = city;
@@ -102,8 +148,10 @@ class _ProfileDetailsStepState extends State<ProfileDetailsStep> {
     final textTheme = Theme.of(context).textTheme;
     final colors = Theme.of(context).colorScheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final fillColor = isDark ? colors.surfaceContainerHigh : colors.surfaceContainer;
-    final isBusiness = widget.role == UserPath.hire;
+    final fillColor = isDark
+        ? colors.surfaceContainerHigh
+        : colors.surfaceContainer;
+    final isBusiness = widget.role == UserPath.jobSeeker;
 
     return BlocListener<CompleteProfileBloc, CompleteProfileState>(
       listener: (context, state) {
@@ -121,31 +169,48 @@ class _ProfileDetailsStepState extends State<ProfileDetailsStep> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              isBusiness ? 'Business Details' : l10n.basicInformation,
-              style: textTheme.titleLarge?.copyWith(color: colors.onSurface, fontWeight: FontWeight.bold),
+              isBusiness ? l10n.businessDetails : l10n.basicInformation,
+              style: textTheme.titleLarge?.copyWith(
+                color: colors.onSurface,
+                fontWeight: FontWeight.bold,
+              ),
             ),
             const SizedBox(height: 24),
 
             if (isBusiness) ...[
               AppTextField(
                 controller: _businessNameController,
-                label: 'Business Name',
-                hint: 'e.g. Acme Tech Solutions',
+                label: l10n.businessName,
+                hint: l10n.businessNameHint,
                 isRequired: true,
                 validator: (value) {
                   if (value == null || value.trim().length < 2) {
-                    return 'Business name must be at least 2 characters';
+                    return l10n.businessNameLengthError;
                   }
                   return null;
                 },
               ),
               const SizedBox(height: 20),
-              AppTextField(controller: _industryController, label: 'Industry', hint: 'e.g. Technology, Retail, Hospitality'),
+              AppTextField(
+                controller: _industryController,
+                label: l10n.industry,
+                hint: l10n.industryHint,
+              ),
               const SizedBox(height: 20),
             ],
 
             // Location / City
-            AppTextField(controller: _cityController, label: l10n.city, hint: l10n.selectYourLocation, readOnly: true, onTap: () => _showCityPicker(context), suffixIcon: const Icon(Icons.keyboard_arrow_down_rounded, size: 24)),
+            AppTextField(
+              controller: _cityController,
+              label: l10n.city,
+              hint: l10n.selectYourLocation,
+              readOnly: true,
+              onTap: () => _showCityPicker(context),
+              suffixIcon: const Icon(
+                Icons.keyboard_arrow_down_rounded,
+                size: 24,
+              ),
+            ),
             const SizedBox(height: 20),
 
             // Phone Number Field
@@ -162,20 +227,33 @@ class _ProfileDetailsStepState extends State<ProfileDetailsStep> {
                       decoration: BoxDecoration(
                         color: fillColor,
                         borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: colors.outlineVariant, width: 1.0),
+                        border: Border.all(
+                          color: colors.outlineVariant,
+                          width: 1.0,
+                        ),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           const Text('🇪🇬', style: TextStyle(fontSize: 18)),
                           const SizedBox(width: 6),
-                          Text('+20', style: textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600)),
+                          Text(
+                            '+20',
+                            style: textTheme.bodyLarge?.copyWith(
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
                         ],
                       ),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
-                      child: AppTextField(controller: _phoneController, hint: '--- ---- ---', keyboardType: TextInputType.phone, textInputAction: TextInputAction.next),
+                      child: AppTextField(
+                        controller: _phoneController,
+                        hint: '--- ---- ---',
+                        keyboardType: TextInputType.phone,
+                        textInputAction: TextInputAction.next,
+                      ),
                     ),
                   ],
                 ),
@@ -186,7 +264,13 @@ class _ProfileDetailsStepState extends State<ProfileDetailsStep> {
             BlocBuilder<CompleteProfileBloc, CompleteProfileState>(
               builder: (context, state) {
                 final isLoading = state is CompleteProfileLoading;
-                return AppButton.primary(text: l10n.continueKeyword, isLoading: isLoading, onPressed: _submitProfileDetails, borderRadius: BorderRadius.circular(28), height: 52);
+                return AppButton.primary(
+                  text: l10n.continueKeyword,
+                  isLoading: isLoading,
+                  onPressed: _submitProfileDetails,
+                  borderRadius: BorderRadius.circular(28),
+                  height: 52,
+                );
               },
             ),
             const SizedBox(height: 10),
@@ -196,7 +280,10 @@ class _ProfileDetailsStepState extends State<ProfileDetailsStep> {
                   FocusScope.of(context).unfocus();
                   context.go(AppRoutes.home);
                 },
-                child: Text('${l10n.skipForNow}?', style: textTheme.labelLarge?.copyWith(color: colors.outline)),
+                child: Text(
+                  '${l10n.skipForNow}?',
+                  style: textTheme.labelLarge?.copyWith(color: colors.outline),
+                ),
               ),
             ),
           ],

@@ -20,8 +20,20 @@ class ProfileRepositoryImpl implements ProfileRepository {
   }
 
   @override
-  Future<Either<Failure, SeekerProfileEntity>> updateSeekerProfile({String? location, List<JobType>? jobPreferences, List<String>? skillIds, String? bio}) {
-    return _guard(() => _remoteDataSource.updateSeekerProfile(location: location, jobPreferences: jobPreferences, skillIds: skillIds, bio: bio));
+  Future<Either<Failure, SeekerProfileEntity>> updateSeekerProfile({
+    String? location,
+    List<JobType>? jobPreferences,
+    List<String>? skillIds,
+    String? bio,
+  }) {
+    return _guard(
+      () => _remoteDataSource.updateSeekerProfile(
+        location: location,
+        jobPreferences: jobPreferences,
+        skillIds: skillIds,
+        bio: bio,
+      ),
+    );
   }
 
   @override
@@ -30,13 +42,31 @@ class ProfileRepositoryImpl implements ProfileRepository {
   }
 
   @override
-  Future<Either<Failure, BusinessProfileEntity>> updateBusinessProfile({required String businessName, String? industry, String? location}) {
-    return _guard(() => _remoteDataSource.updateBusinessProfile(businessName: businessName, industry: industry, location: location));
+  Future<Either<Failure, BusinessProfileEntity>> updateBusinessProfile({
+    required String businessName,
+    String? industry,
+    String? location,
+  }) {
+    return _guard(
+      () => _remoteDataSource.updateBusinessProfile(
+        businessName: businessName,
+        industry: industry,
+        location: location,
+      ),
+    );
   }
 
   @override
-  Future<Either<Failure, UserDocumentEntity>> uploadDocument({required DocumentType documentType, required String filePath}) {
-    return _guard(() => _remoteDataSource.uploadDocument(documentType: documentType, filePath: filePath));
+  Future<Either<Failure, UserDocumentEntity>> uploadDocument({
+    required DocumentType documentType,
+    required String filePath,
+  }) {
+    return _guard(
+      () => _remoteDataSource.uploadDocument(
+        documentType: documentType,
+        filePath: filePath,
+      ),
+    );
   }
 
   @override
@@ -60,7 +90,9 @@ class ProfileRepositoryImpl implements ProfileRepository {
     } on NetworkException catch (e) {
       return Left(NetworkFailure(e.message ?? 'Network connection error'));
     } on ServerException catch (e) {
-      return Left(ServerFailure(e.message ?? 'Server error', statusCode: e.statusCode));
+      return Left(
+        ServerFailure(e.message ?? 'Server error', statusCode: e.statusCode),
+      );
     } on CacheException catch (e) {
       return Left(CacheFailure(e.message ?? 'Cache error'));
     } catch (e) {

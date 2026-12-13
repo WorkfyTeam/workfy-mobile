@@ -1,20 +1,27 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:workbridge/features/applications/domain/entities/application_entity.dart';
 import 'package:workbridge/features/applications/presentation/widgets/application_status_badge.dart';
+import 'package:workbridge/generated/l10n.dart';
 
 class ApplicantCard extends StatelessWidget {
   final ApplicationEntity application;
   final VoidCallback onTap;
 
-  const ApplicantCard({super.key, required this.application, required this.onTap});
+  const ApplicantCard({
+    super.key,
+    required this.application,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final textTheme = theme.textTheme;
     final colors = theme.colorScheme;
+    final l10n = S.of(context);
 
-    final formattedDate = '${application.appliedAt.day}/${application.appliedAt.month}/${application.appliedAt.year}';
+    final formattedDate =
+        '${application.appliedAt.day}/${application.appliedAt.month}/${application.appliedAt.year}';
 
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
@@ -40,12 +47,21 @@ class ApplicantCard extends StatelessWidget {
                         Flexible(
                           child: Text(
                             application.applicantFullName,
-                            style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                            style: textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.bold,
+                            ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
-                        if (application.applicantIsVerified) ...[const SizedBox(width: 6), const Icon(Icons.verified_rounded, color: Colors.blue, size: 18)],
+                        if (application.applicantIsVerified) ...[
+                          const SizedBox(width: 6),
+                          const Icon(
+                            Icons.verified_rounded,
+                            color: Colors.blue,
+                            size: 18,
+                          ),
+                        ],
                       ],
                     ),
                   ),
@@ -53,13 +69,23 @@ class ApplicantCard extends StatelessWidget {
                   ApplicationStatusBadge(status: application.status),
                 ],
               ),
-              if (application.applicantLocation != null && application.applicantLocation!.isNotEmpty) ...[
+              if (application.applicantLocation != null &&
+                  application.applicantLocation!.isNotEmpty) ...[
                 const SizedBox(height: 4),
                 Row(
                   children: [
-                    Icon(Icons.location_on_outlined, size: 16, color: colors.outline),
+                    Icon(
+                      Icons.location_on_outlined,
+                      size: 16,
+                      color: colors.outline,
+                    ),
                     const SizedBox(width: 4),
-                    Text(application.applicantLocation!, style: textTheme.bodySmall?.copyWith(color: colors.outline)),
+                    Text(
+                      application.applicantLocation!,
+                      style: textTheme.bodySmall?.copyWith(
+                        color: colors.outline,
+                      ),
+                    ),
                   ],
                 ),
               ],
@@ -70,9 +96,20 @@ class ApplicantCard extends StatelessWidget {
                   runSpacing: 4,
                   children: application.applicantSkills.take(3).map((skill) {
                     return Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                      decoration: BoxDecoration(color: colors.surfaceContainer, borderRadius: BorderRadius.circular(6)),
-                      child: Text(skill.name, style: textTheme.labelSmall?.copyWith(color: colors.onSurfaceVariant)),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 2,
+                      ),
+                      decoration: BoxDecoration(
+                        color: colors.surfaceContainer,
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Text(
+                        skill.name,
+                        style: textTheme.labelSmall?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
+                      ),
                     );
                   }).toList(),
                 ),
@@ -83,14 +120,24 @@ class ApplicantCard extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('Applied on $formattedDate', style: textTheme.bodySmall?.copyWith(color: colors.outline)),
+                  Text(
+                    l10n.submittedOnDate(formattedDate),
+                    style: textTheme.bodySmall?.copyWith(color: colors.outline),
+                  ),
                   Row(
                     children: [
                       Text(
-                        'View Profile',
-                        style: textTheme.labelMedium?.copyWith(color: colors.primary, fontWeight: FontWeight.bold),
+                        l10n.applicantProfile,
+                        style: textTheme.labelMedium?.copyWith(
+                          color: colors.primary,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
-                      Icon(Icons.chevron_right_rounded, size: 18, color: colors.primary),
+                      Icon(
+                        Icons.chevron_right_rounded,
+                        size: 18,
+                        color: colors.primary,
+                      ),
                     ],
                   ),
                 ],

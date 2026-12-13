@@ -52,10 +52,34 @@ class JobCreateRequested extends JobsEvent {
   final DateTime? endDate;
   final List<String> skillIds;
 
-  const JobCreateRequested({required this.title, required this.description, required this.location, required this.jobType, required this.payMin, required this.payMax, required this.payPeriod, required this.positionsCount, required this.startDate, this.endDate, required this.skillIds});
+  const JobCreateRequested({
+    required this.title,
+    required this.description,
+    required this.location,
+    required this.jobType,
+    required this.payMin,
+    required this.payMax,
+    required this.payPeriod,
+    required this.positionsCount,
+    required this.startDate,
+    this.endDate,
+    required this.skillIds,
+  });
 
   @override
-  List<Object?> get props => [title, description, location, jobType, payMin, payMax, payPeriod, positionsCount, startDate, endDate, skillIds];
+  List<Object?> get props => [
+    title,
+    description,
+    location,
+    jobType,
+    payMin,
+    payMax,
+    payPeriod,
+    positionsCount,
+    startDate,
+    endDate,
+    skillIds,
+  ];
 }
 
 class JobSkillsFetched extends JobsEvent {
@@ -65,4 +89,13 @@ class JobSkillsFetched extends JobsEvent {
 
   @override
   List<Object?> get props => [category];
+}
+
+class JobDeleteRequested extends JobsEvent {
+  final String id;
+
+  const JobDeleteRequested(this.id);
+
+  @override
+  List<Object?> get props => [id];
 }

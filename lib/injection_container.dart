@@ -23,6 +23,10 @@ import 'package:workbridge/features/jobs/data/datasources/job_remote_data_source
 import 'package:workbridge/features/jobs/data/repositories/job_repository_impl.dart';
 import 'package:workbridge/features/jobs/domain/repositories/job_repository.dart';
 import 'package:workbridge/features/jobs/presentation/bloc/jobs_bloc.dart';
+import 'package:workbridge/features/repairs/data/datasources/repairs_remote_data_source.dart';
+import 'package:workbridge/features/repairs/data/repositories/repairs_repository_impl.dart';
+import 'package:workbridge/features/repairs/domain/repositories/repairs_repository.dart';
+import 'package:workbridge/features/repairs/presentation/bloc/repairs_bloc.dart';
 
 final sl = GetIt.instance;
 
@@ -31,36 +35,63 @@ Future<void> init() async {
   final sharedPreferences = await SharedPreferences.getInstance();
   sl.registerLazySingleton(() => sharedPreferences);
 
-  sl.registerLazySingleton<FlutterSecureStorage>(() => const FlutterSecureStorage(aOptions: AndroidOptions()));
+  sl.registerLazySingleton<FlutterSecureStorage>(
+    () => const FlutterSecureStorage(aOptions: AndroidOptions()),
+  );
 
-  sl.registerLazySingleton<SecureStorageService>(() => SecureStorageService(storage: sl()));
+  sl.registerLazySingleton<SecureStorageService>(
+    () => SecureStorageService(storage: sl()),
+  );
 
   sl.registerLazySingleton<Dio>(() => Dio());
 
   sl.registerLazySingleton<DioClient>(() => DioClient(sl(), sl()));
 
-  //! Core - Localization & Theme
-  sl.registerFactory<LocaleCubit>(() => LocaleCubit(sl()));
-  sl.registerFactory<ThemeCubit>(() => ThemeCubit(sl()));
+  //! Core - Localization & Theme (app-wide singletons)
+  sl.registerLazySingleton<LocaleCubit>(() => LocaleCubit(sl()));
+  sl.registerLazySingleton<ThemeCubit>(() => ThemeCubit(sl()));
 
-  //! Features - Auth
-  sl.registerLazySingleton<AuthRemoteDataSource>(() => AuthRemoteDataSourceImpl(sl(), sl()));
-  sl.registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(sl(), sl()));
-  sl.registerFactory<AuthBloc>(() => AuthBloc(sl()));
+  //! Features - Auth (AuthBloc is app-wide singleton)
+  sl.registerLazySingleton<AuthRemoteDataSource>(
+    () => AuthRemoteDataSourceImpl(sl(), sl()),
+  );
+  sl.registerLazySingleton<AuthRepository>(
+    () => AuthRepositoryImpl(sl(), sl()),
+  );
+  sl.registerLazySingleton<AuthBloc>(() => AuthBloc(sl()));
 
   //! Features - Profile & Onboarding
-  sl.registerLazySingleton<ProfileRemoteDataSource>(() => ProfileRemoteDataSourceImpl(sl()));
-  sl.registerLazySingleton<ProfileRepository>(() => ProfileRepositoryImpl(sl()));
+  sl.registerLazySingleton<ProfileRemoteDataSource>(
+    () => ProfileRemoteDataSourceImpl(sl()),
+  );
+  sl.registerLazySingleton<ProfileRepository>(
+    () => ProfileRepositoryImpl(sl()),
+  );
   sl.registerFactory<CompleteProfileBloc>(() => CompleteProfileBloc(sl()));
   sl.registerFactory<ProfileBloc>(() => ProfileBloc(sl()));
 
   //! Features - Jobs
-  sl.registerLazySingleton<JobRemoteDataSource>(() => JobRemoteDataSourceImpl(sl()));
+  sl.registerLazySingleton<JobRemoteDataSource>(
+    () => JobRemoteDataSourceImpl(sl()),
+  );
   sl.registerLazySingleton<JobRepository>(() => JobRepositoryImpl(sl()));
   sl.registerFactory<JobsBloc>(() => JobsBloc(sl()));
 
   //! Features - Applications
-  sl.registerLazySingleton<ApplicationsRemoteDataSource>(() => ApplicationsRemoteDataSourceImpl(sl()));
-  sl.registerLazySingleton<ApplicationsRepository>(() => ApplicationsRepositoryImpl(sl()));
+  sl.registerLazySingleton<ApplicationsRemoteDataSource>(
+    () => ApplicationsRemoteDataSourceImpl(sl()),
+  );
+  sl.registerLazySingleton<ApplicationsRepository>(
+    () => ApplicationsRepositoryImpl(sl()),
+  );
   sl.registerFactory<ApplicationsBloc>(() => ApplicationsBloc(sl()));
+
+  //! Features - Repairs
+  sl.registerLazySingleton<RepairsRemoteDataSource>(
+    () => RepairsRemoteDataSourceImpl(sl()),
+  );
+  sl.registerLazySingleton<RepairsRepository>(
+    () => RepairsRepositoryImpl(sl()),
+  );
+  sl.registerFactory<RepairsBloc>(() => RepairsBloc(sl()));
 }

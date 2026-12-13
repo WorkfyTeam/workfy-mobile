@@ -1,20 +1,18 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:workbridge/core/enums/enums.dart';
 import 'package:workbridge/core/errors/failures.dart';
 import 'package:workbridge/core/routing/app_router.dart';
-import 'package:workbridge/core/theme/theme_extension.dart';
 import 'package:workbridge/core/widgets/app_button.dart';
 import 'package:workbridge/core/widgets/app_choice_chip.dart';
-import 'package:workbridge/core/widgets/app_dropdown_form_field.dart';
 import 'package:workbridge/core/widgets/app_text_field.dart';
+import 'package:workbridge/core/widgets/confirm_action_dialog.dart';
 import 'package:workbridge/core/widgets/failure_bottom_sheet.dart';
 import 'package:workbridge/core/widgets/field_label.dart';
-import 'package:workbridge/core/widgets/positions_stepper_field.dart';
 import 'package:workbridge/core/widgets/section_title.dart';
 import 'package:workbridge/core/widgets/skills_section.dart';
+import 'package:workbridge/core/widgets/verification_warning_banner.dart';
 import 'package:workbridge/features/auth/domain/entities/skill_entity.dart';
 import 'package:workbridge/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:workbridge/features/auth/presentation/bloc/auth_state.dart';
@@ -23,6 +21,9 @@ import 'package:workbridge/features/jobs/data/models/create_job_request.dart';
 import 'package:workbridge/features/jobs/presentation/bloc/jobs_bloc.dart';
 import 'package:workbridge/features/jobs/presentation/bloc/jobs_event.dart';
 import 'package:workbridge/features/jobs/presentation/bloc/jobs_state.dart';
+import 'package:workbridge/features/jobs/presentation/widgets/post_job_compensation_section.dart';
+import 'package:workbridge/features/jobs/presentation/widgets/post_job_hero_card.dart';
+import 'package:workbridge/features/jobs/presentation/widgets/post_job_schedule_section.dart';
 import 'package:workbridge/generated/l10n.dart';
 
 class PostJobScreen extends StatefulWidget {
@@ -79,13 +80,21 @@ class _PostJobScreenState extends State<PostJobScreen> {
   }
 
   void _goToDocumentUpload() {
-    context.push('${AppRoutes.completeProfileDetails}?step=1', extra: UserPath.hire);
+    context.push(
+      '${AppRoutes.completeProfileDetails}?step=1',
+      extra: UserPath.jobSeeker,
+    );
   }
 
   Future<void> _pickStartDate() async {
     final today = DateUtils.dateOnly(DateTime.now());
     final firstDate = _startDate.isBefore(today) ? _startDate : today;
-    final picked = await showDatePicker(context: context, initialDate: _startDate, firstDate: firstDate, lastDate: DateTime(today.year + 5, 12, 31));
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: _startDate,
+      firstDate: firstDate,
+      lastDate: DateTime(today.year + 5, 12, 31),
+    );
     if (picked == null || !mounted) return;
     final normalized = DateUtils.dateOnly(picked);
     setState(() {
@@ -95,8 +104,15 @@ class _PostJobScreenState extends State<PostJobScreen> {
   }
 
   Future<void> _pickEndDate() async {
-    final initial = _endDate != null && !_endDate!.isBefore(_startDate) ? _endDate! : _startDate;
-    final picked = await showDatePicker(context: context, initialDate: initial, firstDate: _startDate, lastDate: DateTime(_startDate.year + 5, 12, 31));
+    final initial = _endDate != null && !_endDate!.isBefore(_startDate)
+        ? _endDate!
+        : _startDate;
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: initial,
+      firstDate: _startDate,
+      lastDate: DateTime(_startDate.year + 5, 12, 31),
+    );
     if (picked == null || !mounted) return;
     final normalized = DateUtils.dateOnly(picked);
     setState(() {
@@ -117,7 +133,9 @@ class _PostJobScreenState extends State<PostJobScreen> {
     setState(() {
       _positionsCount = clamped;
       _positionsController.text = clamped.toString();
-      _positionsController.selection = TextSelection.collapsed(offset: _positionsController.text.length);
+      _positionsController.selection = TextSelection.collapsed(
+        offset: _positionsController.text.length,
+      );
     });
   }
 
@@ -125,69 +143,45 @@ class _PostJobScreenState extends State<PostJobScreen> {
     FocusScope.of(context).unfocus();
     if (!_formKey.currentState!.validate()) return;
 
-    final payMin = double.parse(_payMinController.text.trim());
-    final payMax = double.parse(_payMaxController.text.trim());
-    final positions = int.tryParse(_positionsController.text.trim()) ?? _positionsCount;
+    final payMin = double.tryParse(_payMinController.text.trim());
+    final payMax = double.tryParse(_payMaxController.text.trim());
+    if (payMin == null || payMax == null) return;
+    final positions =
+        int.tryParse(_positionsController.text.trim()) ?? _positionsCount;
 
-    context.read<JobsBloc>().add(JobCreateRequested(title: _titleController.text.trim(), description: _descriptionController.text.trim(), location: _locationController.text.trim(), jobType: _jobType, payMin: payMin, payMax: payMax, payPeriod: _payPeriod, positionsCount: positions, startDate: _startDate, endDate: _endDate, skillIds: _selectedSkillIds.toList()));
-  }
-
-  void _showUnverifiedDialog() {
-    final l10n = S.of(context);
-    showDialog<void>(
-      context: context,
-      builder: (dialogContext) {
-        return AlertDialog(
-          title: Text(l10n.verificationRequiredTitle),
-          content: Text(l10n.verificationRequiredDialogMessage),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(dialogContext), child: Text(l10n.cancel)),
-            ElevatedButton(
-              onPressed: () {
-                Navigator.pop(dialogContext);
-                _goToDocumentUpload();
-              },
-              child: Text(l10n.uploadDocumentsAction),
-            ),
-          ],
-        );
-      },
+    context.read<JobsBloc>().add(
+      JobCreateRequested(
+        title: _titleController.text.trim(),
+        description: _descriptionController.text.trim(),
+        location: _locationController.text.trim(),
+        jobType: _jobType,
+        payMin: payMin,
+        payMax: payMax,
+        payPeriod: _payPeriod,
+        positionsCount: positions,
+        startDate: _startDate,
+        endDate: _endDate,
+        skillIds: _selectedSkillIds.toList(),
+      ),
     );
   }
 
-  String _jobTypeLabel(JobType type, S l10n) {
-    switch (type) {
-      case JobType.partTime:
-        return l10n.jobTypePartTime;
-      case JobType.temp:
-        return l10n.jobTypeTemp;
-      case JobType.side:
-        return l10n.jobTypeSide;
-      case JobType.informalFullTime:
-        return l10n.jobTypeInformalFullTime;
-    }
-  }
-
-  String _payPeriodLabel(PayPeriod period, S l10n) {
-    switch (period) {
-      case PayPeriod.hour:
-        return l10n.payPeriodHour;
-      case PayPeriod.day:
-        return l10n.payPeriodDay;
-      case PayPeriod.week:
-        return l10n.payPeriodWeek;
-      case PayPeriod.month:
-        return l10n.payPeriodMonth;
-      case PayPeriod.project:
-        return l10n.payPeriodProject;
+  Future<void> _showUnverifiedDialog() async {
+    final l10n = S.of(context);
+    final confirmed = await ConfirmActionDialog.show(
+      context,
+      title: l10n.verificationRequiredTitle,
+      message: l10n.verificationRequiredDialogMessage,
+      confirmLabel: l10n.uploadDocumentsAction,
+    );
+    if (confirmed && mounted) {
+      _goToDocumentUpload();
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = S.of(context);
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
 
     return BlocConsumer<JobsBloc, JobsState>(
       listener: (context, state) {
@@ -209,7 +203,9 @@ class _PostJobScreenState extends State<PostJobScreen> {
           });
         } else if (state is JobCreatedSuccess) {
           context.read<JobsBloc>().add(const MyJobsFetched());
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.jobPostedSuccess)));
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(l10n.jobPostedSuccess)));
           context.pop();
         } else if (state is JobsFailure) {
           final failure = state.failure;
@@ -233,51 +229,29 @@ class _PostJobScreenState extends State<PostJobScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // 1. Verification Status Banner
                     BlocBuilder<AuthBloc, AuthState>(
                       builder: (context, authState) {
-                        if (authState is AuthAuthenticated && !authState.user.isVerified) {
+                        if (authState is AuthAuthenticated &&
+                            !authState.user.isVerified) {
                           return Padding(
                             padding: const EdgeInsets.only(bottom: 16),
-                            child: _VerificationWarningBanner(title: l10n.verificationRequiredTitle, message: l10n.verificationRequiredBannerMessage, actionLabel: l10n.uploadDocumentsAction, onPressed: isSubmitting ? null : _goToDocumentUpload),
+                            child: VerificationWarningBanner(
+                              title: l10n.verificationRequiredTitle,
+                              message: l10n.verificationRequiredBannerMessage,
+                              actionLabel: l10n.uploadDocumentsAction,
+                              onPressed: isSubmitting
+                                  ? null
+                                  : _goToDocumentUpload,
+                            ),
                           );
                         }
                         return const SizedBox.shrink();
                       },
                     ),
-
-                    // Hero Header Card
-                    Container(
-                      padding: const EdgeInsets.all(20),
-                      decoration: BoxDecoration(color: colors.primaryContainer, borderRadius: BorderRadius.circular(20)),
-                      child: Row(
-                        children: [
-                          Container(
-                            width: 52,
-                            height: 52,
-                            decoration: BoxDecoration(color: colors.surface.withValues(alpha: 0.85), borderRadius: BorderRadius.circular(16)),
-                            child: Icon(Icons.person_search_rounded, color: colors.primary, size: 28),
-                          ),
-                          const SizedBox(width: 14),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(l10n.findYourNextGreatHire, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
-                                const SizedBox(height: 4),
-                                Text(l10n.shareDetailsAndReachCandidates, style: theme.textTheme.bodySmall?.copyWith(color: colors.onPrimaryContainer)),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+                    const PostJobHeroCard(),
                     const SizedBox(height: 24),
-
-                    // 2. Basic Info Section
                     SectionTitle(title: l10n.basicInfoSection),
                     const SizedBox(height: 14),
-
                     AppTextField(
                       label: l10n.jobTitle,
                       hint: l10n.jobTitleHint,
@@ -293,28 +267,23 @@ class _PostJobScreenState extends State<PostJobScreen> {
                       },
                     ),
                     const SizedBox(height: 16),
-
                     FieldLabel(label: l10n.jobTypeLabel, isRequired: true),
                     const SizedBox(height: 8),
                     Wrap(
                       spacing: 8,
                       runSpacing: 8,
                       children: JobType.values.map((type) {
-                        final isSelected = _jobType == type;
                         return AppChoiceChip(
-                          label: Text(_jobTypeLabel(type, l10n)),
-                          selected: isSelected,
+                          label: Text(type.label(l10n)),
+                          selected: _jobType == type,
                           enabled: !isSubmitting,
                           onSelected: (selected) {
-                            if (selected) {
-                              setState(() => _jobType = type);
-                            }
+                            if (selected) setState(() => _jobType = type);
                           },
                         );
                       }).toList(),
                     ),
                     const SizedBox(height: 16),
-
                     AppTextField(
                       label: l10n.jobDescription,
                       hint: l10n.jobDescriptionHint,
@@ -331,7 +300,6 @@ class _PostJobScreenState extends State<PostJobScreen> {
                       },
                     ),
                     const SizedBox(height: 16),
-
                     AppTextField(
                       label: l10n.locationLabel,
                       hint: l10n.locationHint,
@@ -348,9 +316,10 @@ class _PostJobScreenState extends State<PostJobScreen> {
                       },
                     ),
                     const SizedBox(height: 24),
-
-                    // 3. Required Skills Section
-                    FieldLabel(label: l10n.requiredSkillsSection, isRequired: true),
+                    FieldLabel(
+                      label: l10n.requiredSkillsSection,
+                      isRequired: true,
+                    ),
                     const SizedBox(height: 10),
                     SkillsSection(
                       availableSkills: _availableSkills,
@@ -361,177 +330,50 @@ class _PostJobScreenState extends State<PostJobScreen> {
                       onRetry: _fetchSkills,
                       onChanged: (updated) {
                         setState(() {
-                          _selectedSkillIds.clear();
-                          _selectedSkillIds.addAll(updated);
+                          _selectedSkillIds
+                            ..clear()
+                            ..addAll(updated);
                         });
                       },
-                      validator: (_) {
-                        if (_selectedSkillIds.isEmpty) {
-                          return l10n.selectAtLeastOneSkill;
-                        }
-                        return null;
-                      },
+                      validator: (_) => _selectedSkillIds.isEmpty
+                          ? l10n.selectAtLeastOneSkill
+                          : null,
                       defaultErrorMessage: l10n.skillsLoadFailed,
                       noSkillsMessage: l10n.noSkillsAvailable,
                       retryLabel: l10n.retry,
                     ),
                     const SizedBox(height: 24),
-
-                    // 4. Compensation & Positions Section
-                    SectionTitle(title: l10n.compensationAndPositionsSection),
-                    const SizedBox(height: 14),
-
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: AppTextField(
-                            label: l10n.payMinLabel,
-                            hint: l10n.payMinHint,
-                            controller: _payMinController,
-                            isRequired: true,
-                            enabled: !isSubmitting,
-                            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                            textInputAction: TextInputAction.next,
-                            inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}'))],
-                            validator: (val) {
-                              if (val == null || val.trim().isEmpty) {
-                                return l10n.errorFieldIsEmpty;
-                              }
-                              final parsed = double.tryParse(val.trim());
-                              if (parsed == null) {
-                                return l10n.enterValidNumberError;
-                              }
-                              if (parsed < 0) {
-                                return l10n.payNonNegativeError;
-                              }
-                              return null;
-                            },
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: AppTextField(
-                            label: l10n.payMaxLabel,
-                            hint: l10n.payMaxHint,
-                            controller: _payMaxController,
-                            isRequired: true,
-                            enabled: !isSubmitting,
-                            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                            textInputAction: TextInputAction.next,
-                            inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}'))],
-                            validator: (val) {
-                              if (val == null || val.trim().isEmpty) {
-                                return l10n.errorFieldIsEmpty;
-                              }
-                              final parsed = double.tryParse(val.trim());
-                              if (parsed == null) {
-                                return l10n.enterValidNumberError;
-                              }
-                              if (parsed < 0) {
-                                return l10n.payNonNegativeError;
-                              }
-                              final minVal = double.tryParse(_payMinController.text.trim());
-                              if (minVal != null && parsed < minVal) {
-                                return l10n.payMaxLessThanMinError;
-                              }
-                              return null;
-                            },
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
-
-                    FieldLabel(label: l10n.payPeriodLabel, isRequired: true),
-                    const SizedBox(height: 8),
-                    AppDropdownFormField<PayPeriod>(
-                      initialValue: _payPeriod,
-                      enabled: !isSubmitting,
-                      items: PayPeriod.values.map((period) {
-                        return DropdownMenuItem<PayPeriod>(value: period, child: Text(_payPeriodLabel(period, l10n)));
-                      }).toList(),
-                      onChanged: (val) {
-                        if (val != null) {
-                          setState(() => _payPeriod = val);
-                        }
-                      },
-                    ),
-                    const SizedBox(height: 16),
-
-                    FieldLabel(label: l10n.positionsCountLabel, isRequired: true),
-                    const SizedBox(height: 8),
-                    PositionsStepperField(
-                      controller: _positionsController,
+                    PostJobCompensationSection(
+                      payMinController: _payMinController,
+                      payMaxController: _payMaxController,
+                      positionsController: _positionsController,
+                      payPeriod: _payPeriod,
                       positionsCount: _positionsCount,
-                      enabled: !isSubmitting,
-                      onDecrement: () => _updatePositionsCount(_positionsCount - 1),
-                      onIncrement: () => _updatePositionsCount(_positionsCount + 1),
-                      onChanged: (val) {
-                        final parsed = int.tryParse(val.trim());
-                        if (parsed != null) {
-                          setState(() => _positionsCount = parsed);
-                        }
-                      },
-                      validator: (val) {
-                        final parsed = int.tryParse((val ?? '').trim());
-                        if (parsed == null || parsed < 1) {
-                          return l10n.positionsCountMinError;
-                        }
-                        return null;
-                      },
+                      isSubmitting: isSubmitting,
+                      onPayPeriodChanged: (val) =>
+                          setState(() => _payPeriod = val),
+                      onUpdatePositionsCount: _updatePositionsCount,
+                      onPositionsTextChanged: (val) =>
+                          setState(() => _positionsCount = val),
                     ),
                     const SizedBox(height: 24),
-
-                    // 5. Schedule Section
-                    SectionTitle(title: l10n.scheduleSection),
-                    const SizedBox(height: 14),
-
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: AppTextField(
-                            label: l10n.startDateLabel,
-                            controller: _startDateController,
-                            isRequired: true,
-                            readOnly: true,
-                            enabled: !isSubmitting,
-                            prefixIcon: const Icon(Icons.calendar_today_outlined),
-                            onTap: isSubmitting ? null : _pickStartDate,
-                            validator: (val) {
-                              if (val == null || val.trim().isEmpty) {
-                                return l10n.errorFieldIsEmpty;
-                              }
-                              return null;
-                            },
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: AppTextField(
-                            label: l10n.endDateLabel,
-                            hint: l10n.selectDateHint,
-                            controller: _endDateController,
-                            readOnly: true,
-                            enabled: !isSubmitting,
-                            prefixIcon: const Icon(Icons.event_outlined),
-                            suffixIcon: _endDate != null && !isSubmitting ? IconButton(icon: const Icon(Icons.close_rounded), tooltip: l10n.clearEndDateTooltip, onPressed: _clearEndDate) : null,
-                            onTap: isSubmitting ? null : _pickEndDate,
-                            validator: (_) {
-                              if (_endDate != null && DateUtils.dateOnly(_endDate!).isBefore(DateUtils.dateOnly(_startDate))) {
-                                return l10n.endDateBeforeStartError;
-                              }
-                              return null;
-                            },
-                          ),
-                        ),
-                      ],
+                    PostJobScheduleSection(
+                      startDateController: _startDateController,
+                      endDateController: _endDateController,
+                      startDate: _startDate,
+                      endDate: _endDate,
+                      isSubmitting: isSubmitting,
+                      onPickStartDate: _pickStartDate,
+                      onPickEndDate: _pickEndDate,
+                      onClearEndDate: _clearEndDate,
                     ),
                     const SizedBox(height: 28),
-
-                    // 6. Submit CTA
-                    AppButton.primary(text: l10n.postJob, isLoading: isSubmitting, leadingIcon: const Icon(Icons.publish_rounded), onPressed: isSubmitting ? null : _submitJob),
+                    AppButton.primary(
+                      text: l10n.postJob,
+                      isLoading: isSubmitting,
+                      leadingIcon: const Icon(Icons.publish_rounded),
+                      onPressed: isSubmitting ? null : _submitJob,
+                    ),
                   ],
                 ),
               ),
@@ -539,64 +381,6 @@ class _PostJobScreenState extends State<PostJobScreen> {
           ),
         );
       },
-    );
-  }
-}
-
-class _VerificationWarningBanner extends StatelessWidget {
-  final String title;
-  final String message;
-  final String actionLabel;
-  final VoidCallback? onPressed;
-
-  const _VerificationWarningBanner({required this.title, required this.message, required this.actionLabel, required this.onPressed});
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final palette = theme.extension<WorkBridgeThemeExtension>()!;
-
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: palette.warningBackground,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: palette.warningBorder),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(Icons.warning_amber_rounded, color: palette.warningForeground, size: 22),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  title,
-                  style: theme.textTheme.titleSmall?.copyWith(color: palette.warningForeground, fontWeight: FontWeight.w700),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 6),
-          Text(message, style: theme.textTheme.bodySmall?.copyWith(color: palette.warningForeground, height: 1.4)),
-          const SizedBox(height: 12),
-          OutlinedButton.icon(
-            onPressed: onPressed,
-            icon: Icon(Icons.upload_file_rounded, size: 18, color: palette.warningForeground),
-            label: Text(
-              actionLabel,
-              style: TextStyle(color: palette.warningForeground, fontWeight: FontWeight.w700),
-            ),
-            style: OutlinedButton.styleFrom(
-              side: BorderSide(color: palette.warningBorder),
-              visualDensity: VisualDensity.compact,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

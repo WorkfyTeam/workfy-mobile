@@ -8,7 +8,11 @@ class PasswordStrengthBar extends StatefulWidget {
   final TextEditingController controller;
   final String? labelText;
 
-  const PasswordStrengthBar({super.key, required this.controller, this.labelText});
+  const PasswordStrengthBar({
+    super.key,
+    required this.controller,
+    this.labelText,
+  });
 
   @override
   State<PasswordStrengthBar> createState() => _PasswordStrengthBarState();
@@ -69,7 +73,10 @@ class _PasswordStrengthBarState extends State<PasswordStrengthBar> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(widget.labelText ?? l10n.passwordStrength, style: textTheme.labelMedium),
+        Text(
+          widget.labelText ?? l10n.passwordStrength,
+          style: textTheme.labelMedium,
+        ),
         const SizedBox(height: 6),
 
         // 4 Strength Bars
@@ -81,8 +88,13 @@ class _PasswordStrengthBarState extends State<PasswordStrengthBar> {
                 curve: Curves.easeOut,
                 duration: const Duration(milliseconds: 300),
                 height: 5,
-                margin: EdgeInsets.only(right: index < 3 ? 6 : 0),
-                decoration: BoxDecoration(color: isFilled ? colors.tertiary : colors.outline.withValues(alpha: 0.3), borderRadius: BorderRadius.circular(10)),
+                margin: EdgeInsetsDirectional.only(end: index < 3 ? 6 : 0),
+                decoration: BoxDecoration(
+                  color: isFilled
+                      ? colors.tertiary
+                      : colors.outline.withValues(alpha: 0.3),
+                  borderRadius: BorderRadius.circular(10),
+                ),
               ),
             );
           }),
@@ -91,7 +103,18 @@ class _PasswordStrengthBarState extends State<PasswordStrengthBar> {
         const SizedBox(height: 10),
 
         // 3 Rule Badges
-        Wrap(spacing: 6, runSpacing: 6, children: [_buildRuleBadge(l10n.passwordRuleMinLength, _hasMinLength), _buildRuleBadge(l10n.passwordRuleNumberOrSymbol, _hasNumberOrSymbol), _buildRuleBadge(l10n.passwordRuleUpperAndLower, _hasUpperAndLower)]),
+        Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          children: [
+            _buildRuleBadge(l10n.passwordRuleMinLength, _hasMinLength),
+            _buildRuleBadge(
+              l10n.passwordRuleNumberOrSymbol,
+              _hasNumberOrSymbol,
+            ),
+            _buildRuleBadge(l10n.passwordRuleUpperAndLower, _hasUpperAndLower),
+          ],
+        ),
       ],
     );
   }
@@ -104,12 +127,23 @@ class _PasswordStrengthBarState extends State<PasswordStrengthBar> {
       curve: Curves.easeOut,
       duration: const Duration(milliseconds: 300),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(color: isMet ? palette.matchBackground : colors.onInverseSurface, borderRadius: BorderRadius.circular(20)),
+      decoration: BoxDecoration(
+        color: isMet ? palette.matchBackground : colors.onInverseSurface,
+        borderRadius: BorderRadius.circular(20),
+      ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (isMet) ...[Icon(Icons.check, size: 14, color: palette.matchForeground), const SizedBox(width: 4)],
-          Text(text, style: Theme.of(context).textTheme.labelMedium?.copyWith(color: isMet ? palette.matchForeground : colors.outline)),
+          if (isMet) ...[
+            Icon(Icons.check, size: 14, color: palette.matchForeground),
+            const SizedBox(width: 4),
+          ],
+          Text(
+            text,
+            style: Theme.of(context).textTheme.labelMedium?.copyWith(
+              color: isMet ? palette.matchForeground : colors.outline,
+            ),
+          ),
         ],
       ),
     );

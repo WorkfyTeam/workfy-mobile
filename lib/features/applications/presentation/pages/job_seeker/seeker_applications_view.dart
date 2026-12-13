@@ -11,6 +11,7 @@ import 'package:workbridge/features/applications/presentation/bloc/applications_
 import 'package:workbridge/features/applications/presentation/bloc/applications_event.dart';
 import 'package:workbridge/features/applications/presentation/bloc/applications_state.dart';
 import 'package:workbridge/features/applications/presentation/widgets/job_seeker/seeker_application_card.dart';
+import 'package:workbridge/generated/l10n.dart';
 
 class SeekerApplicationsView extends StatefulWidget {
   const SeekerApplicationsView({super.key});
@@ -22,7 +23,13 @@ class SeekerApplicationsView extends StatefulWidget {
 class _SeekerApplicationsViewState extends State<SeekerApplicationsView> {
   ApplicationStatus? _selectedStatus;
 
-  final List<(String label, ApplicationStatus? status)> _filters = const [('All', null), ('Applied', ApplicationStatus.applied), ('Accepted', ApplicationStatus.accepted), ('Rejected', ApplicationStatus.rejected), ('Withdrawn', ApplicationStatus.withdrawn)];
+  final List<ApplicationStatus?> _filters = const [
+    null,
+    ApplicationStatus.applied,
+    ApplicationStatus.accepted,
+    ApplicationStatus.rejected,
+    ApplicationStatus.withdrawn,
+  ];
 
   @override
   void initState() {
@@ -31,7 +38,9 @@ class _SeekerApplicationsViewState extends State<SeekerApplicationsView> {
   }
 
   void _fetchApplications() {
-    context.read<ApplicationsBloc>().add(LoadMyApplicationsEvent(status: _selectedStatus));
+    context.read<ApplicationsBloc>().add(
+      LoadMyApplicationsEvent(status: _selectedStatus),
+    );
   }
 
   void _onFilterSelected(ApplicationStatus? status) {
@@ -50,13 +59,19 @@ class _SeekerApplicationsViewState extends State<SeekerApplicationsView> {
     final theme = Theme.of(context);
     final textTheme = theme.textTheme;
     final colors = theme.colorScheme;
+    final l10n = S.of(context);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-          child: Text('My Applications', style: textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
+          child: Text(
+            l10n.myApplications,
+            style: textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
+          ),
         ),
         // Filter Chips
         SingleChildScrollView(
@@ -64,15 +79,23 @@ class _SeekerApplicationsViewState extends State<SeekerApplicationsView> {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           child: Row(
             children: _filters.map((filter) {
-              final isSelected = _selectedStatus == filter.$2;
+              final isSelected = _selectedStatus == filter;
+              final label = filter == null ? l10n.allJobs : filter.label(l10n);
               return Padding(
-                padding: const EdgeInsets.only(right: 8.0),
+                padding: const EdgeInsetsDirectional.only(end: 8.0),
                 child: ChoiceChip(
-                  label: Text(filter.$1),
+                  label: Text(label),
                   selected: isSelected,
-                  onSelected: (_) => _onFilterSelected(filter.$2),
+                  onSelected: (_) => _onFilterSelected(filter),
                   selectedColor: colors.primaryContainer,
-                  labelStyle: TextStyle(color: isSelected ? colors.onPrimaryContainer : colors.onSurfaceVariant, fontWeight: isSelected ? FontWeight.bold : FontWeight.normal),
+                  labelStyle: TextStyle(
+                    color: isSelected
+                        ? colors.onPrimaryContainer
+                        : colors.onSurfaceVariant,
+                    fontWeight: isSelected
+                        ? FontWeight.bold
+                        : FontWeight.normal,
+                  ),
                 ),
               );
             }).toList(),
@@ -83,18 +106,37 @@ class _SeekerApplicationsViewState extends State<SeekerApplicationsView> {
           child: BlocConsumer<ApplicationsBloc, ApplicationsState>(
             listener: (context, state) {
               if (state is ApplicationActionSuccess) {
-                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(state.message)));
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(SnackBar(content: Text(state.message)));
               }
             },
-            buildWhen: (previous, current) => current is ApplicationsLoading || current is MyApplicationsLoaded || current is ApplicationsFailure,
+            buildWhen: (previous, current) =>
+                current is ApplicationsLoading ||
+                current is MyApplicationsLoaded ||
+                current is ApplicationsFailure,
             builder: (context, state) {
               if (state is ApplicationsLoading) {
-                return ListView.builder(physics: const NeverScrollableScrollPhysics(), itemCount: 4, itemBuilder: (_, index) => const JobCardSkeleton());
+                return ListView.builder(
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: 4,
+                  itemBuilder: (_, index) => const JobCardSkeleton(),
+                );
               }
 
               if (state is ApplicationsFailure) {
                 final isNetwork = state.failure is NetworkFailure;
-                return isNetwork ? CustomErrorWidget.network(title: "Couldn't connect", message: state.failure.message, onRetry: _fetchApplications) : CustomErrorWidget(title: 'Error', message: state.failure.message, onRetry: _fetchApplications);
+                return isNetwork
+                    ? CustomErrorWidget.network(
+                        title: l10n.errorCouldNotConnect,
+                        message: state.failure.message,
+                        onRetry: _fetchApplications,
+                      )
+                    : CustomErrorWidget(
+                        title: l10n.error,
+                        message: state.failure.message,
+                        onRetry: _fetchApplications,
+                      );
               }
 
               if (state is MyApplicationsLoaded) {
@@ -105,14 +147,25 @@ class _SeekerApplicationsViewState extends State<SeekerApplicationsView> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.assignment_outlined, size: 64, color: colors.outline),
+                          Icon(
+                            Icons.assignment_outlined,
+                            size: 64,
+                            color: colors.outline,
+                          ),
                           const SizedBox(height: 16),
-                          Text('No Applications Found', style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+                          Text(
+                            l10n.noApplicationsFound,
+                            style: textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
                           const SizedBox(height: 8),
                           Text(
-                            'You have not submitted any applications for this filter.',
+                            l10n.noApplicationsFoundSub,
                             textAlign: TextAlign.center,
-                            style: textTheme.bodySmall?.copyWith(color: colors.outline),
+                            style: textTheme.bodySmall?.copyWith(
+                              color: colors.outline,
+                            ),
                           ),
                         ],
                       ),
@@ -127,7 +180,10 @@ class _SeekerApplicationsViewState extends State<SeekerApplicationsView> {
                     itemCount: state.applications.length,
                     itemBuilder: (context, index) {
                       final app = state.applications[index];
-                      return SeekerApplicationCard(application: app, onTap: () => _openDetails(app));
+                      return SeekerApplicationCard(
+                        application: app,
+                        onTap: () => _openDetails(app),
+                      );
                     },
                   ),
                 );

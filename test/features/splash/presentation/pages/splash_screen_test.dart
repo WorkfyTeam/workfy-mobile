@@ -66,6 +66,9 @@ class _StubAuthRepository implements AuthRepository {
   Future<Either<Failure, void>> logout() => throw UnimplementedError();
 
   @override
+  Future<Either<Failure, void>> deleteAccount() => throw UnimplementedError();
+
+  @override
   Future<Either<Failure, UserEntity>> register(
     String firstName,
     String lastName,
@@ -90,7 +93,7 @@ Widget _buildTestApp(AuthBloc authBloc, GoRouter router) {
     value: authBloc,
     child: MaterialApp.router(
       locale: const Locale('en'),
-      supportedLocales: S.delegate.supportedLocales,
+      supportedLocales: S.supportedLocales,
       localizationsDelegates: const [
         S.delegate,
         GlobalMaterialLocalizations.delegate,

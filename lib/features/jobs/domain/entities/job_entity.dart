@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:workbridge/core/enums/enums.dart';
+import 'package:workbridge/generated/l10n.dart';
 import 'package:workbridge/features/auth/domain/entities/skill_entity.dart';
 
 class JobEntity extends Equatable {
@@ -20,10 +21,27 @@ class JobEntity extends Equatable {
   final int applicationsCount;
   final DateTime createdAt;
 
-  const JobEntity({required this.id, required this.title, required this.description, required this.location, required this.jobType, required this.payMin, required this.payMax, required this.payPeriod, required this.positionsCount, required this.startDate, this.endDate, required this.status, required this.businessName, required this.skills, required this.applicationsCount, required this.createdAt});
+  const JobEntity({
+    required this.id,
+    required this.title,
+    required this.description,
+    required this.location,
+    required this.jobType,
+    required this.payMin,
+    required this.payMax,
+    required this.payPeriod,
+    required this.positionsCount,
+    required this.startDate,
+    this.endDate,
+    required this.status,
+    required this.businessName,
+    required this.skills,
+    required this.applicationsCount,
+    required this.createdAt,
+  });
 
-  String get salaryText {
-    final period = payPeriod.label;
+  String salaryText(S l10n) {
+    final period = payPeriod.label(l10n);
     if (payMin == payMax) {
       return '${payMin.toStringAsFixed(0)} EGP $period';
     }
@@ -40,7 +58,20 @@ class JobEntity extends Equatable {
     final month = startDate.month;
     final day = startDate.day.toString().padLeft(2, '0');
 
-    final months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    final months = [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec",
+    ];
     return '$day ${months[month - 1]}, $year'; // e.g. "25 May, 2005"
   }
 
@@ -49,11 +80,41 @@ class JobEntity extends Equatable {
     final month = endDate?.month;
     final day = endDate?.day.toString().padLeft(2, '0');
 
-    final months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    final months = [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec",
+    ];
     final date = endDate != null ? '$day ${months[month! - 1]}, $year' : "";
     return date; // e.g. "25 May, 2005"
   }
 
   @override
-  List<Object?> get props => [id, title, description, location, jobType, payMin, payMax, payPeriod, positionsCount, startDate, endDate, status, businessName, skills, applicationsCount, createdAt];
+  List<Object?> get props => [
+    id,
+    title,
+    description,
+    location,
+    jobType,
+    payMin,
+    payMax,
+    payPeriod,
+    positionsCount,
+    startDate,
+    endDate,
+    status,
+    businessName,
+    skills,
+    applicationsCount,
+    createdAt,
+  ];
 }

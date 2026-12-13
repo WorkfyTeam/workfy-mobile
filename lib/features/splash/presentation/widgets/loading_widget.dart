@@ -7,7 +7,14 @@ class LoadingWidget extends StatelessWidget {
   final Color? backgroundColor;
   final Color? labelColor;
 
-  const LoadingWidget({super.key, this.loadingState, required this.loadingLabel, this.color, this.backgroundColor, this.labelColor});
+  const LoadingWidget({
+    super.key,
+    this.loadingState,
+    required this.loadingLabel,
+    this.color,
+    this.backgroundColor,
+    this.labelColor,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -17,9 +24,19 @@ class LoadingWidget extends StatelessWidget {
     final effectiveColor = color ?? colors.primary;
     final effectiveBgColor = backgroundColor ?? colors.primaryContainer;
 
-    final double? progressValue = loadingState != null ? (loadingState! > 1.0 ? (loadingState! / 100.0) : loadingState!).clamp(0.0, 1.0) : null;
+    final double? progressValue = loadingState != null
+        ? (loadingState! > 1.0 ? (loadingState! / 100.0) : loadingState!).clamp(
+            0.0,
+            1.0,
+          )
+        : null;
 
-    Widget buildBar(double? value) => LinearProgressIndicator(value: value, borderRadius: const BorderRadius.all(Radius.circular(99)), backgroundColor: effectiveBgColor, color: effectiveColor);
+    Widget buildBar(double? value) => LinearProgressIndicator(
+      value: value,
+      borderRadius: const BorderRadius.all(Radius.circular(99)),
+      backgroundColor: effectiveBgColor,
+      color: effectiveColor,
+    );
 
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,

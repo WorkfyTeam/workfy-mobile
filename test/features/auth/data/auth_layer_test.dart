@@ -105,6 +105,9 @@ class _ThrowingAuthDataSource implements AuthRemoteDataSource {
 
   @override
   Future<bool> isEmailExist({required String email}) => Future.error(error);
+
+  @override
+  Future<void> deleteAccount() => Future.error(error);
 }
 
 void main() {

@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:workbridge/core/enums/enums.dart';
+import 'package:workbridge/generated/l10n.dart';
 import 'package:workbridge/features/auth/domain/entities/availability_entity.dart';
 import 'package:workbridge/features/auth/domain/entities/skill_entity.dart';
 
@@ -61,13 +62,14 @@ class ApplicationEntity extends Equatable {
   });
 
   String get applicantFullName {
-    final name = '${applicantFirstName ?? ''} ${applicantLastName ?? ''}'.trim();
+    final name = '${applicantFirstName ?? ''} ${applicantLastName ?? ''}'
+        .trim();
     return name.isNotEmpty ? name : 'Applicant';
   }
 
-  String get salaryText {
+  String salaryText(S l10n) {
     if (payMin == null || payMax == null) return '';
-    final period = payPeriod?.label ?? '';
+    final period = payPeriod?.label(l10n) ?? '';
     if (payMin == payMax) {
       return '${payMin!.toStringAsFixed(0)} EGP $period';
     }
@@ -122,12 +124,39 @@ class ApplicationEntity extends Equatable {
       applicantIsVerified: applicantIsVerified ?? this.applicantIsVerified,
       applicantBio: applicantBio ?? this.applicantBio,
       applicantLocation: applicantLocation ?? this.applicantLocation,
-      applicantJobPreferences: applicantJobPreferences ?? this.applicantJobPreferences,
+      applicantJobPreferences:
+          applicantJobPreferences ?? this.applicantJobPreferences,
       applicantSkills: applicantSkills ?? this.applicantSkills,
-      applicantAvailability: applicantAvailability ?? this.applicantAvailability,
+      applicantAvailability:
+          applicantAvailability ?? this.applicantAvailability,
     );
   }
 
   @override
-  List<Object?> get props => [id, jobId, seekerId, status, appliedAt, decidedAt, jobTitle, businessName, jobLocation, jobType, payMin, payMax, payPeriod, jobDescription, contactEmail, applicantFirstName, applicantLastName, applicantEmail, applicantIsVerified, applicantBio, applicantLocation, applicantJobPreferences, applicantSkills, applicantAvailability];
+  List<Object?> get props => [
+    id,
+    jobId,
+    seekerId,
+    status,
+    appliedAt,
+    decidedAt,
+    jobTitle,
+    businessName,
+    jobLocation,
+    jobType,
+    payMin,
+    payMax,
+    payPeriod,
+    jobDescription,
+    contactEmail,
+    applicantFirstName,
+    applicantLastName,
+    applicantEmail,
+    applicantIsVerified,
+    applicantBio,
+    applicantLocation,
+    applicantJobPreferences,
+    applicantSkills,
+    applicantAvailability,
+  ];
 }

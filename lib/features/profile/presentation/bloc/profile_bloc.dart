@@ -13,26 +13,39 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     on<UpdateSeekerBioEvent>(_onUpdateSeekerBio);
   }
 
-  Future<void> _onLoadProfile(LoadProfileEvent event, Emitter<ProfileState> emit) async {
+  Future<void> _onLoadProfile(
+    LoadProfileEvent event,
+    Emitter<ProfileState> emit,
+  ) async {
     emit(const ProfileLoading());
     final role = event.role ?? Role.jobSeeker;
+
+    if (role == Role.homeowner) {
+      emit(ProfileLoaded(role: role));
+      return;
+    }
 
     if (role == Role.businessOwner) {
       final result = await _profileRepository.getBusinessProfile();
       result.fold(
         (failure) => emit(ProfileFailure(failure)),
-        (businessProfile) => emit(ProfileLoaded(businessProfile: businessProfile, role: role)),
+        (businessProfile) =>
+            emit(ProfileLoaded(businessProfile: businessProfile, role: role)),
       );
     } else {
       final result = await _profileRepository.getSeekerProfile();
       result.fold(
         (failure) => emit(ProfileFailure(failure)),
-        (seekerProfile) => emit(ProfileLoaded(seekerProfile: seekerProfile, role: role)),
+        (seekerProfile) =>
+            emit(ProfileLoaded(seekerProfile: seekerProfile, role: role)),
       );
     }
   }
 
-  Future<void> _onUpdateSeekerBio(UpdateSeekerBioEvent event, Emitter<ProfileState> emit) async {
+  Future<void> _onUpdateSeekerBio(
+    UpdateSeekerBioEvent event,
+    Emitter<ProfileState> emit,
+  ) async {
     final currentState = state;
     Role role = Role.jobSeeker;
     BusinessProfileEntity? businessProfile;
@@ -46,11 +59,13 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     final result = await _profileRepository.updateSeekerProfile(bio: event.bio);
     result.fold(
       (failure) => emit(ProfileFailure(failure)),
-      (updatedSeeker) => emit(ProfileLoaded(
-        seekerProfile: updatedSeeker,
-        businessProfile: businessProfile,
-        role: role,
-      )),
+      (updatedSeeker) => emit(
+        ProfileLoaded(
+          seekerProfile: updatedSeeker,
+          businessProfile: businessProfile,
+          role: role,
+        ),
+      ),
     );
   }
 }

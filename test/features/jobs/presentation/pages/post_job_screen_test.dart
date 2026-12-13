@@ -41,11 +41,13 @@ class _StubAuthRepository implements AuthRepository {
     String email,
     String password, {
     bool rememberMe = false,
-  }) async =>
-      Right(user);
+  }) async => Right(user);
 
   @override
   Future<Either<Failure, void>> logout() async => const Right(null);
+
+  @override
+  Future<Either<Failure, void>> deleteAccount() async => const Right(null);
 
   @override
   Future<Either<Failure, UserEntity>> register(
@@ -54,8 +56,7 @@ class _StubAuthRepository implements AuthRepository {
     String email,
     String password,
     Role role,
-  ) async =>
-      Right(user);
+  ) async => Right(user);
 }
 
 class _StubJobRepository implements JobRepository {
@@ -138,44 +139,48 @@ class _StubJobRepository implements JobRepository {
     String? search,
     int page = 1,
     int limit = 20,
-  }) async =>
-      const Right([]);
+  }) async => const Right([]);
 
   @override
   Future<Either<Failure, JobEntity>> getJobById(String id) {
     throw UnimplementedError();
   }
+
+  @override
+  Future<Either<Failure, void>> deleteJob(String id) async {
+    return const Right(null);
+  }
 }
 
 UserEntity _makeUser({required bool isVerified}) => UserEntity(
-      id: 'user-1',
-      email: 'owner@example.com',
-      firstName: 'Omar',
-      lastName: 'Ali',
-      role: Role.businessOwner,
-      isVerified: isVerified,
-      createdAt: DateTime(2026, 1, 1),
-    );
+  id: 'user-1',
+  email: 'owner@example.com',
+  firstName: 'Omar',
+  lastName: 'Ali',
+  role: Role.businessOwner,
+  isVerified: isVerified,
+  createdAt: DateTime(2026, 1, 1),
+);
 
 JobEntity _makeJob() => JobEntity(
-      id: 'job-1',
-      title: 'Lead Barista',
-      description: 'Make great coffee',
-      location: 'Cairo',
-      jobType: JobType.partTime,
-      payMin: 3000,
-      payMax: 5000,
-      payPeriod: PayPeriod.month,
-      positionsCount: 1,
-      startDate: DateTime(2026, 12, 1),
-      status: JobStatus.open,
-      businessName: 'Cafe Nile',
-      skills: const [
-        SkillEntity(id: 'skill-uuid-1', name: 'Barista', category: 'Hospitality'),
-      ],
-      applicationsCount: 0,
-      createdAt: DateTime(2026, 11, 1),
-    );
+  id: 'job-1',
+  title: 'Lead Barista',
+  description: 'Make great coffee',
+  location: 'Cairo',
+  jobType: JobType.partTime,
+  payMin: 3000,
+  payMax: 5000,
+  payPeriod: PayPeriod.month,
+  positionsCount: 1,
+  startDate: DateTime(2026, 12, 1),
+  status: JobStatus.open,
+  businessName: 'Cafe Nile',
+  skills: const [
+    SkillEntity(id: 'skill-uuid-1', name: 'Barista', category: 'Hospitality'),
+  ],
+  applicationsCount: 0,
+  createdAt: DateTime(2026, 11, 1),
+);
 
 Widget _buildTestApp({
   required AuthBloc authBloc,
@@ -221,7 +226,7 @@ Widget _buildTestApp({
     child: MaterialApp.router(
       theme: AppTheme.lightTheme,
       locale: const Locale('en'),
-      supportedLocales: S.delegate.supportedLocales,
+      supportedLocales: S.supportedLocales,
       localizationsDelegates: const [
         S.delegate,
         GlobalMaterialLocalizations.delegate,
@@ -241,8 +246,9 @@ void main() {
   testWidgets(
     'shows verification warning banner when unverified and navigates to document upload',
     (tester) async {
-      final authBloc = AuthBloc(_StubAuthRepository(_makeUser(isVerified: false)))
-        ..add(const AuthCurrentUserRequested());
+      final authBloc = AuthBloc(
+        _StubAuthRepository(_makeUser(isVerified: false)),
+      )..add(const AuthCurrentUserRequested());
       final jobsBloc = JobsBloc(_StubJobRepository());
       UserPath? navigatedRole;
       String? navigatedStep;
@@ -267,27 +273,26 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Doc Upload Screen'), findsOneWidget);
-      expect(navigatedRole, UserPath.hire);
+      expect(navigatedRole, UserPath.jobSeeker);
       expect(navigatedStep, '1');
     },
   );
 
-  testWidgets(
-    'hides verification warning banner when user is verified',
-    (tester) async {
-      final authBloc = AuthBloc(_StubAuthRepository(_makeUser(isVerified: true)))
-        ..add(const AuthCurrentUserRequested());
-      final jobsBloc = JobsBloc(_StubJobRepository());
+  testWidgets('hides verification warning banner when user is verified', (
+    tester,
+  ) async {
+    final authBloc = AuthBloc(_StubAuthRepository(_makeUser(isVerified: true)))
+      ..add(const AuthCurrentUserRequested());
+    final jobsBloc = JobsBloc(_StubJobRepository());
 
-      await tester.pumpWidget(
-        _buildTestApp(authBloc: authBloc, jobsBloc: jobsBloc),
-      );
-      await tester.pumpAndSettle();
-      await _openPostJobScreen(tester);
+    await tester.pumpWidget(
+      _buildTestApp(authBloc: authBloc, jobsBloc: jobsBloc),
+    );
+    await tester.pumpAndSettle();
+    await _openPostJobScreen(tester);
 
-      expect(find.text('Account Verification Required'), findsNothing);
-    },
-  );
+    expect(find.text('Account Verification Required'), findsNothing);
+  });
 
   testWidgets(
     'shows shimmer while loading skills, retry on error, and FilterChips on success',
@@ -296,8 +301,9 @@ void main() {
       final completer = Completer<Either<Failure, List<SkillEntity>>>();
       repo.skillsCompleter = completer;
 
-      final authBloc = AuthBloc(_StubAuthRepository(_makeUser(isVerified: true)))
-        ..add(const AuthCurrentUserRequested());
+      final authBloc = AuthBloc(
+        _StubAuthRepository(_makeUser(isVerified: true)),
+      )..add(const AuthCurrentUserRequested());
       final jobsBloc = JobsBloc(repo);
 
       await tester.pumpWidget(
@@ -331,8 +337,9 @@ void main() {
   testWidgets(
     'validates title length, payMax >= payMin, and 0 skills selected inline',
     (tester) async {
-      final authBloc = AuthBloc(_StubAuthRepository(_makeUser(isVerified: true)))
-        ..add(const AuthCurrentUserRequested());
+      final authBloc = AuthBloc(
+        _StubAuthRepository(_makeUser(isVerified: true)),
+      )..add(const AuthCurrentUserRequested());
       final jobsBloc = JobsBloc(_StubJobRepository());
 
       await tester.pumpWidget(
@@ -369,119 +376,116 @@ void main() {
     },
   );
 
-  testWidgets(
-    'shows 403 alert dialog when backend returns 403 Forbidden',
-    (tester) async {
-      final repo = _StubJobRepository()
-        ..createJobResult = const Left(
-          ServerFailure('User is not verified', statusCode: 403),
-        );
-      final authBloc = AuthBloc(_StubAuthRepository(_makeUser(isVerified: true)))
-        ..add(const AuthCurrentUserRequested());
-      final jobsBloc = JobsBloc(repo);
+  testWidgets('shows 403 alert dialog when backend returns 403 Forbidden', (
+    tester,
+  ) async {
+    final repo = _StubJobRepository()
+      ..createJobResult = const Left(
+        ServerFailure('User is not verified', statusCode: 403),
+      );
+    final authBloc = AuthBloc(_StubAuthRepository(_makeUser(isVerified: true)))
+      ..add(const AuthCurrentUserRequested());
+    final jobsBloc = JobsBloc(repo);
 
-      await tester.pumpWidget(
-        _buildTestApp(authBloc: authBloc, jobsBloc: jobsBloc),
-      );
-      await tester.pumpAndSettle();
-      await _openPostJobScreen(tester);
+    await tester.pumpWidget(
+      _buildTestApp(authBloc: authBloc, jobsBloc: jobsBloc),
+    );
+    await tester.pumpAndSettle();
+    await _openPostJobScreen(tester);
 
-      await tester.enterText(
-        find.widgetWithText(TextFormField, 'e.g. Product Designer'),
-        'Lead Barista',
-      );
-      await tester.enterText(
-        find.widgetWithText(
-          TextFormField,
-          'Describe the role, responsibilities, and requirements...',
-        ),
-        'Prepare drinks',
-      );
-      await tester.enterText(
-        find.widgetWithText(TextFormField, 'e.g. Cairo or Remote'),
-        'Cairo',
-      );
-      await tester.ensureVisible(find.widgetWithText(FilterChip, 'Barista'));
-      await tester.tap(find.widgetWithText(FilterChip, 'Barista'));
-      await tester.pump();
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'e.g. Product Designer'),
+      'Lead Barista',
+    );
+    await tester.enterText(
+      find.widgetWithText(
+        TextFormField,
+        'Describe the role, responsibilities, and requirements...',
+      ),
+      'Prepare drinks',
+    );
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'e.g. Cairo or Remote'),
+      'Cairo',
+    );
+    await tester.ensureVisible(find.widgetWithText(FilterChip, 'Barista'));
+    await tester.tap(find.widgetWithText(FilterChip, 'Barista'));
+    await tester.pump();
 
-      await tester.enterText(
-        find.widgetWithText(TextFormField, 'e.g. 5000'),
-        '3000',
-      );
-      await tester.enterText(
-        find.widgetWithText(TextFormField, 'e.g. 8000'),
-        '5000',
-      );
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'e.g. 5000'),
+      '3000',
+    );
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'e.g. 8000'),
+      '5000',
+    );
 
-      await tester.ensureVisible(find.text('Post Job'));
-      await tester.tap(find.text('Post Job'));
-      await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Post Job'));
+    await tester.tap(find.text('Post Job'));
+    await tester.pumpAndSettle();
 
-      expect(find.byType(AlertDialog), findsOneWidget);
-      expect(find.text('Account Verification Required'), findsOneWidget);
-    },
-  );
+    expect(find.byType(AlertDialog), findsOneWidget);
+    expect(find.text('Account Verification Required'), findsOneWidget);
+  });
 
-  testWidgets(
-    'shows FailureBottomSheet on 400 Bad Request',
-    (tester) async {
-      final repo = _StubJobRepository()
-        ..createJobResult = const Left(
-          ServerFailure('payMax must be >= payMin', statusCode: 400),
-        );
-      final authBloc = AuthBloc(_StubAuthRepository(_makeUser(isVerified: true)))
-        ..add(const AuthCurrentUserRequested());
-      final jobsBloc = JobsBloc(repo);
-
-      await tester.pumpWidget(
-        _buildTestApp(authBloc: authBloc, jobsBloc: jobsBloc),
+  testWidgets('shows FailureBottomSheet on 400 Bad Request', (tester) async {
+    final repo = _StubJobRepository()
+      ..createJobResult = const Left(
+        ServerFailure('payMax must be >= payMin', statusCode: 400),
       );
-      await tester.pumpAndSettle();
-      await _openPostJobScreen(tester);
+    final authBloc = AuthBloc(_StubAuthRepository(_makeUser(isVerified: true)))
+      ..add(const AuthCurrentUserRequested());
+    final jobsBloc = JobsBloc(repo);
 
-      await tester.enterText(
-        find.widgetWithText(TextFormField, 'e.g. Product Designer'),
-        'Lead Barista',
-      );
-      await tester.enterText(
-        find.widgetWithText(
-          TextFormField,
-          'Describe the role, responsibilities, and requirements...',
-        ),
-        'Prepare drinks',
-      );
-      await tester.enterText(
-        find.widgetWithText(TextFormField, 'e.g. Cairo or Remote'),
-        'Cairo',
-      );
-      await tester.ensureVisible(find.widgetWithText(FilterChip, 'Barista'));
-      await tester.tap(find.widgetWithText(FilterChip, 'Barista'));
-      await tester.pump();
+    await tester.pumpWidget(
+      _buildTestApp(authBloc: authBloc, jobsBloc: jobsBloc),
+    );
+    await tester.pumpAndSettle();
+    await _openPostJobScreen(tester);
 
-      await tester.enterText(
-        find.widgetWithText(TextFormField, 'e.g. 5000'),
-        '3000',
-      );
-      await tester.enterText(
-        find.widgetWithText(TextFormField, 'e.g. 8000'),
-        '5000',
-      );
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'e.g. Product Designer'),
+      'Lead Barista',
+    );
+    await tester.enterText(
+      find.widgetWithText(
+        TextFormField,
+        'Describe the role, responsibilities, and requirements...',
+      ),
+      'Prepare drinks',
+    );
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'e.g. Cairo or Remote'),
+      'Cairo',
+    );
+    await tester.ensureVisible(find.widgetWithText(FilterChip, 'Barista'));
+    await tester.tap(find.widgetWithText(FilterChip, 'Barista'));
+    await tester.pump();
 
-      await tester.ensureVisible(find.text('Post Job'));
-      await tester.tap(find.text('Post Job'));
-      await tester.pumpAndSettle();
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'e.g. 5000'),
+      '3000',
+    );
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'e.g. 8000'),
+      '5000',
+    );
 
-      expect(find.text('payMax must be >= payMin'), findsOneWidget);
-    },
-  );
+    await tester.ensureVisible(find.text('Post Job'));
+    await tester.tap(find.text('Post Job'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('payMax must be >= payMin'), findsOneWidget);
+  });
 
   testWidgets(
     'on 201 Created dispatches MyJobsFetched, shows SnackBar, and pops back',
     (tester) async {
       final repo = _StubJobRepository()..createJobResult = Right(_makeJob());
-      final authBloc = AuthBloc(_StubAuthRepository(_makeUser(isVerified: true)))
-        ..add(const AuthCurrentUserRequested());
+      final authBloc = AuthBloc(
+        _StubAuthRepository(_makeUser(isVerified: true)),
+      )..add(const AuthCurrentUserRequested());
       final jobsBloc = JobsBloc(repo);
 
       await tester.pumpWidget(

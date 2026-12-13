@@ -13,7 +13,11 @@ class AuthLoginRequested extends AuthEvent {
   final String password;
   final bool rememberMe;
 
-  const AuthLoginRequested({required this.email, required this.password, this.rememberMe = false});
+  const AuthLoginRequested({
+    required this.email,
+    required this.password,
+    this.rememberMe = false,
+  });
 
   @override
   List<Object?> get props => [email, password, rememberMe];
@@ -26,7 +30,13 @@ class AuthRegisterRequested extends AuthEvent {
   final String password;
   final Role role;
 
-  const AuthRegisterRequested({required this.firstName, required this.lastName, required this.email, required this.password, required this.role});
+  const AuthRegisterRequested({
+    required this.firstName,
+    required this.lastName,
+    required this.email,
+    required this.password,
+    required this.role,
+  });
 
   @override
   List<Object?> get props => [firstName, lastName, email, password, role];
@@ -43,6 +53,10 @@ class IsEmailExist extends AuthEvent {
 
 class AuthCurrentUserRequested extends AuthEvent {
   const AuthCurrentUserRequested();
+}
+
+class AuthDeleteAccountRequested extends AuthEvent {
+  const AuthDeleteAccountRequested();
 }
 
 class AuthLogoutRequested extends AuthEvent {
