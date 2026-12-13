@@ -232,9 +232,9 @@ class _ProfileView extends StatelessWidget {
         final email = user?.email ?? '';
         final isVerified = user?.isVerified ?? false;
         final role = user?.role ?? Role.jobSeeker;
-        final roleLabel = role == Role.businessOwner || role == Role.homeowner
+        final roleLabel = role == Role.businessOwner
             ? l10n.businessOwner
-            : l10n.jobSeeker;
+            : (role == Role.homeowner ? 'Homeowner' : l10n.jobSeeker);
 
         return Scaffold(
           body: SafeArea(
@@ -550,6 +550,60 @@ class _ProfileView extends StatelessWidget {
                                                       .toList(),
                                                 ),
                                               ],
+                                            ],
+                                          ),
+                                        ),
+                                      ] else if (role == Role.homeowner) ...[
+                                        // Homeowner Details
+                                        Container(
+                                          padding: const EdgeInsets.all(16),
+                                          decoration: BoxDecoration(
+                                            color: colors.surface,
+                                            borderRadius: BorderRadius.circular(16),
+                                            border: Border.all(
+                                              color: colors.outlineVariant.withAlpha(100),
+                                            ),
+                                          ),
+                                          child: Column(
+                                            children: [
+                                              ListTile(
+                                                contentPadding: EdgeInsets.zero,
+                                                leading: Icon(
+                                                  Icons.star_rounded,
+                                                  color: Colors.amber.shade700,
+                                                ),
+                                                title: const Text('My Ratings & Reviews'),
+                                                subtitle: const Text('View your public homeowner reviews'),
+                                                trailing: const Icon(Icons.chevron_right_rounded),
+                                                onTap: user != null
+                                                    ? () => context.push(
+                                                          AppRoutes.userReviews,
+                                                          extra: {
+                                                            'userId': user.id,
+                                                            'userName': fullName,
+                                                          },
+                                                        )
+                                                    : null,
+                                              ),
+                                              const Divider(),
+                                              ListTile(
+                                                contentPadding: EdgeInsets.zero,
+                                                leading: Icon(
+                                                  Icons.verified_user_outlined,
+                                                  color: colors.primary,
+                                                ),
+                                                title: Text(l10n.verificationRequiredTitle),
+                                                subtitle: Text(
+                                                  isVerified
+                                                      ? 'Account Verified'
+                                                      : 'Upload verification documents',
+                                                ),
+                                                trailing: const Icon(Icons.chevron_right_rounded),
+                                                onTap: () => context.push(
+                                                  AppRoutes.completeProfileDetails,
+                                                  extra: 'homeowner',
+                                                ),
+                                              ),
                                             ],
                                           ),
                                         ),

@@ -60,7 +60,7 @@ class _RepairReviewBottomSheetState extends State<RepairReviewBottomSheet> {
         if (state is RepairReviewSubmittedSuccess) {
           Navigator.of(context).pop();
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Review submitted successfully!')),
+            SnackBar(content: Text(l10n.reviewSubmittedSuccess)),
           );
         } else if (state is RepairsFailure) {
           final msg = state.failure.message;
@@ -92,14 +92,14 @@ class _RepairReviewBottomSheetState extends State<RepairReviewBottomSheet> {
             ),
             const SizedBox(height: 16),
             Text(
-              'Submit Review',
+              l10n.submitReview,
               style: theme.textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.bold,
               ),
             ),
             const SizedBox(height: 16),
             Text(
-              'Rate your experience (1 - 5 stars):',
+              l10n.rateYourExperience,
               style: theme.textTheme.bodyMedium,
             ),
             const SizedBox(height: 10),
@@ -125,7 +125,7 @@ class _RepairReviewBottomSheetState extends State<RepairReviewBottomSheet> {
             const SizedBox(height: 16),
             AppTextField(
               controller: _commentController,
-              hint: 'Write your comments or feedback (optional)...',
+              hint: l10n.writeCommentsFeedback,
               maxLines: 3,
             ),
             const SizedBox(height: 24),

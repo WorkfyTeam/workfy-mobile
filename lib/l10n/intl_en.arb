@@ -299,6 +299,7 @@
   "noRepairsPostedYet": "No home services or repairs found.",
   "postedBy": "Posted by",
   "myRepairs": "My Repairs",
+  "myServices": "My Services",
   "postRepairRequest": "Post a Repair Request",
   "verificationRequiredRepair": "Verification required",
   "verificationRequiredRepairMessage": "Verify your account before posting repair requests.",
@@ -334,5 +335,19 @@
   "filterRepairs": "Filter Repairs",
   "minBudgetLabel": "Min Budget (EGP)",
   "clearFilters": "Clear Filters",
-  "applyFilters": "Apply Filters"
+  "applyFilters": "Apply Filters",
+  "submitReview": "Submit Review",
+  "rateYourExperience": "Rate your experience (1 - 5 stars):",
+  "writeCommentsFeedback": "Write your comments or feedback (optional)...",
+  "reviewSubmittedSuccess": "Review submitted successfully!",
+  "reviewWorker": "Review Worker",
+  "reviewHomeowner": "Review Homeowner",
+  "userReviews": "User Reviews",
+  "reviewsTotal": "{count} Reviews Total",
+  "noReviewsYet": "No reviews yet",
+  "myRatingsReviews": "My Ratings & Reviews",
+  "viewPublicHomeownerReviews": "View your public homeowner reviews",
+  "accountVerified": "Account Verified",
+  "uploadVerificationDocuments": "Upload verification documents",
+  "acceptApplicantConfirmContent": "Accepting this worker will assign the repair request to them and automatically reject other applicants."
 }

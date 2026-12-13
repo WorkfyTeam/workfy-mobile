@@ -20,7 +20,12 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     emit(const ProfileLoading());
     final role = event.role ?? Role.jobSeeker;
 
-    if (role == Role.businessOwner || role == Role.homeowner) {
+    if (role == Role.homeowner) {
+      emit(ProfileLoaded(role: role));
+      return;
+    }
+
+    if (role == Role.businessOwner) {
       final result = await _profileRepository.getBusinessProfile();
       result.fold(
         (failure) => emit(ProfileFailure(failure)),

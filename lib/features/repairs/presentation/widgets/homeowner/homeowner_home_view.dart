@@ -9,11 +9,11 @@ import 'package:workbridge/core/widgets/shimmer_loading.dart';
 import 'package:workbridge/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:workbridge/features/auth/presentation/bloc/auth_state.dart';
 import 'package:workbridge/features/auth/presentation/pages/signup/steps/choose_path_step.dart';
-import 'package:workbridge/core/widgets/app_navigation_bar.dart';
 import 'package:workbridge/features/repairs/presentation/bloc/repairs_bloc.dart';
 import 'package:workbridge/features/repairs/presentation/bloc/repairs_event.dart';
 import 'package:workbridge/features/repairs/presentation/bloc/repairs_state.dart';
 import 'package:workbridge/features/repairs/presentation/widgets/homeowner/repair_request_card.dart';
+import 'package:workbridge/generated/l10n.dart';
 
 class HomeownerHomeView extends StatefulWidget {
   const HomeownerHomeView({super.key});
@@ -37,18 +37,27 @@ class _HomeownerHomeViewState extends State<HomeownerHomeView> {
   );
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('My Repairs')),
-    bottomNavigationBar: const AppNavigationBar(),
-    body: RefreshIndicator(
+  Widget build(BuildContext context) {
+    final l10n = S.of(context);
+    final textTheme = Theme.of(context).textTheme;
+
+    return RefreshIndicator(
       onRefresh: () async => _load(),
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
         children: [
+          Padding(
+            padding: const EdgeInsets.only(bottom: 16),
+            child: Text(
+              l10n.myServices,
+              style: textTheme.headlineSmall?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
           BlocBuilder<AuthBloc, AuthState>(
             builder: (context, state) {
-              if (state is! AuthAuthenticated || state.user.isVerified)
-                return const SizedBox.shrink();
+              if (state is! AuthAuthenticated || state.user.isVerified) return const SizedBox.shrink();
               return Container(
                 margin: const EdgeInsets.only(bottom: 16),
                 padding: const EdgeInsets.all(16),
@@ -97,20 +106,23 @@ class _HomeownerHomeViewState extends State<HomeownerHomeView> {
           const SizedBox(height: 16),
           BlocBuilder<RepairsBloc, RepairsState>(
             builder: (context, state) {
-              if (state is RepairsInitial || state is RepairsLoading)
-                return const Shimmer(child: ShimmerBox(height: 120));
+              if (state is RepairsInitial || state is RepairsLoading) return const Shimmer(child: ShimmerBox(height: 120));
               if (state is RepairsFailure)
+                {
                 return CustomErrorWidget(
                   title: 'Unable to load repairs',
                   message: state.failure.message,
                   onRetry: _load,
                 );
+              }
               if (state is MyRepairsLoaded) {
                 if (state.repairs.isEmpty)
+                  {
                   return const Padding(
                     padding: EdgeInsets.all(32),
                     child: Center(child: Text('No repair requests yet.')),
                   );
+                }
                 return Column(
                   children: state.repairs
                       .map(
@@ -128,8 +140,8 @@ class _HomeownerHomeViewState extends State<HomeownerHomeView> {
           ),
         ],
       ),
-    ),
-  );
+    );
+  }
 
   Widget _chip(String label, RepairStatus? status) => Padding(
     padding: const EdgeInsets.only(right: 8),

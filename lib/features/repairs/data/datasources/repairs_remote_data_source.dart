@@ -128,7 +128,7 @@ class RepairsRemoteDataSourceImpl implements RepairsRemoteDataSource {
         'location': location.trim(),
       if (skillId != null && skillId.trim().isNotEmpty)
         'skillId': skillId.trim(),
-      if (minBudget != null) 'minBudget': minBudget,
+      'minBudget': ?minBudget,
     };
 
     final response = await _dioClient.get(

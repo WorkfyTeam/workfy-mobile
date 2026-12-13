@@ -1,5 +1,4 @@
 class ApiConstants {
-  // Base URL (overridable via --dart-define=BASE_URL=http://10.0.2.2:3000/api/v1)
   static const String baseUrl = String.fromEnvironment(
     'BASE_URL',
     defaultValue: 'https://workfy-backend-production.up.railway.app/api/v1',

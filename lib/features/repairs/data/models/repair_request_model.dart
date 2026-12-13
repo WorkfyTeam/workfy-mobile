@@ -99,13 +99,13 @@ class RepairRequestModel extends RepairRequestEntity {
     RepairStatus? status,
   }) {
     return {
-      if (title != null) 'title': title,
-      if (description != null) 'description': description,
-      if (location != null) 'location': location,
-      if (skillId != null) 'skillId': skillId,
-      if (budgetMin != null) 'budgetMin': budgetMin,
-      if (budgetMax != null) 'budgetMax': budgetMax,
-      if (contactPhone != null) 'contactPhone': contactPhone,
+      'title': ?title,
+      'description': ?description,
+      'location': ?location,
+      'skillId': ?skillId,
+      'budgetMin': ?budgetMin,
+      'budgetMax': ?budgetMax,
+      'contactPhone': ?contactPhone,
       if (status == RepairStatus.cancelled) 'status': status!.toJson(),
     };
   }

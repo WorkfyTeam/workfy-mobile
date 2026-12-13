@@ -2160,6 +2160,11 @@ class S {
     return Intl.message('My Repairs', name: 'myRepairs', desc: '', args: []);
   }
 
+  /// `My Services`
+  String get myServices {
+    return Intl.message('My Services', name: 'myServices', desc: '', args: []);
+  }
+
   /// `Post a Repair Request`
   String get postRepairRequest {
     return Intl.message(
@@ -2510,6 +2515,146 @@ class S {
     return Intl.message(
       'Apply Filters',
       name: 'applyFilters',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Submit Review`
+  String get submitReview {
+    return Intl.message(
+      'Submit Review',
+      name: 'submitReview',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Rate your experience (1 - 5 stars):`
+  String get rateYourExperience {
+    return Intl.message(
+      'Rate your experience (1 - 5 stars):',
+      name: 'rateYourExperience',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Write your comments or feedback (optional)...`
+  String get writeCommentsFeedback {
+    return Intl.message(
+      'Write your comments or feedback (optional)...',
+      name: 'writeCommentsFeedback',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Review submitted successfully!`
+  String get reviewSubmittedSuccess {
+    return Intl.message(
+      'Review submitted successfully!',
+      name: 'reviewSubmittedSuccess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Review Worker`
+  String get reviewWorker {
+    return Intl.message(
+      'Review Worker',
+      name: 'reviewWorker',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Review Homeowner`
+  String get reviewHomeowner {
+    return Intl.message(
+      'Review Homeowner',
+      name: 'reviewHomeowner',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `User Reviews`
+  String get userReviews {
+    return Intl.message(
+      'User Reviews',
+      name: 'userReviews',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count} Reviews Total`
+  String reviewsTotal(Object count) {
+    return Intl.message(
+      '$count Reviews Total',
+      name: 'reviewsTotal',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `No reviews yet`
+  String get noReviewsYet {
+    return Intl.message(
+      'No reviews yet',
+      name: 'noReviewsYet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `My Ratings & Reviews`
+  String get myRatingsReviews {
+    return Intl.message(
+      'My Ratings & Reviews',
+      name: 'myRatingsReviews',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `View your public homeowner reviews`
+  String get viewPublicHomeownerReviews {
+    return Intl.message(
+      'View your public homeowner reviews',
+      name: 'viewPublicHomeownerReviews',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Account Verified`
+  String get accountVerified {
+    return Intl.message(
+      'Account Verified',
+      name: 'accountVerified',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Upload verification documents`
+  String get uploadVerificationDocuments {
+    return Intl.message(
+      'Upload verification documents',
+      name: 'uploadVerificationDocuments',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Accepting this worker will assign the repair request to them and automatically reject other applicants.`
+  String get acceptApplicantConfirmContent {
+    return Intl.message(
+      'Accepting this worker will assign the repair request to them and automatically reject other applicants.',
+      name: 'acceptApplicantConfirmContent',
       desc: '',
       args: [],
     );

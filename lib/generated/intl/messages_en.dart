@@ -27,17 +27,19 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m2(count) => "(${count} reviews)";
 
-  static String m3(skillNum) => "Skill ${skillNum}";
+  static String m3(count) => "${count} Reviews Total";
 
-  static String m4(step, finalStep) => "Step ${step} of ${finalStep}";
+  static String m4(skillNum) => "Skill ${skillNum}";
 
-  static String m5(count) => "View Applicants (${count})";
+  static String m5(step, finalStep) => "Step ${step} of ${finalStep}";
 
   static String m6(count) => "View Applicants (${count})";
 
-  static String m7(userName) => "Welcome back, ${userName}!";
+  static String m7(count) => "View Applicants (${count})";
 
-  static String m8(jobTitle) =>
+  static String m8(userName) => "Welcome back, ${userName}!";
+
+  static String m9(jobTitle) =>
       "Your application for ${jobTitle} has been recorded.";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -47,12 +49,16 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "aboutTheJob": MessageLookupByLibrary.simpleMessage("About the job"),
     "accept": MessageLookupByLibrary.simpleMessage("Accept"),
+    "acceptApplicantConfirmContent": MessageLookupByLibrary.simpleMessage(
+      "Accepting this worker will assign the repair request to them and automatically reject other applicants.",
+    ),
     "acceptApplicantConfirmMessage": MessageLookupByLibrary.simpleMessage(
       "Are you sure you want to accept this candidate for the position?",
     ),
     "acceptApplicantConfirmTitle": MessageLookupByLibrary.simpleMessage(
       "Accept Applicant?",
     ),
+    "accountVerified": MessageLookupByLibrary.simpleMessage("Account Verified"),
     "addAnotherSkill": MessageLookupByLibrary.simpleMessage(
       "Add another skill",
     ),
@@ -279,7 +285,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "myApplications": MessageLookupByLibrary.simpleMessage("My Applications"),
     "myPostedJobs": MessageLookupByLibrary.simpleMessage("My Posted Jobs"),
     "myPostedJobsOnly": MessageLookupByLibrary.simpleMessage("My Posted Jobs"),
+    "myRatingsReviews": MessageLookupByLibrary.simpleMessage(
+      "My Ratings & Reviews",
+    ),
     "myRepairs": MessageLookupByLibrary.simpleMessage("My Repairs"),
+    "myServices": MessageLookupByLibrary.simpleMessage("My Services"),
     "nationalIDCard": MessageLookupByLibrary.simpleMessage("National ID Card"),
     "networkConnectionError": MessageLookupByLibrary.simpleMessage(
       "Network connection error",
@@ -322,6 +332,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "noRepairsPostedYet": MessageLookupByLibrary.simpleMessage(
       "No home services or repairs found.",
     ),
+    "noReviewsYet": MessageLookupByLibrary.simpleMessage("No reviews yet"),
     "noSkillsAvailable": MessageLookupByLibrary.simpleMessage(
       "No skills available.",
     ),
@@ -391,6 +402,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "publicJobsFeedComingSoon": MessageLookupByLibrary.simpleMessage(
       "Public Jobs Feed Coming Soon!",
     ),
+    "rateYourExperience": MessageLookupByLibrary.simpleMessage(
+      "Rate your experience (1 - 5 stars):",
+    ),
     "reEnterPassword": MessageLookupByLibrary.simpleMessage(
       "Re-enter your password",
     ),
@@ -440,7 +454,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Required Skills",
     ),
     "retry": MessageLookupByLibrary.simpleMessage("Retry"),
+    "reviewHomeowner": MessageLookupByLibrary.simpleMessage("Review Homeowner"),
+    "reviewSubmittedSuccess": MessageLookupByLibrary.simpleMessage(
+      "Review submitted successfully!",
+    ),
+    "reviewWorker": MessageLookupByLibrary.simpleMessage("Review Worker"),
     "reviewsCount": m2,
+    "reviewsTotal": m3,
     "save": MessageLookupByLibrary.simpleMessage("Save"),
     "saved": MessageLookupByLibrary.simpleMessage("Saved"),
     "scheduleSection": MessageLookupByLibrary.simpleMessage("Schedule"),
@@ -496,7 +516,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "signupTitle3BusinessProfile": MessageLookupByLibrary.simpleMessage(
       "Set Up Business Profile",
     ),
-    "skill": m3,
+    "skill": m4,
     "skillsLoadFailed": MessageLookupByLibrary.simpleMessage(
       "Failed to load skills. Please try again.",
     ),
@@ -523,10 +543,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "statusCompleted": MessageLookupByLibrary.simpleMessage("Completed"),
     "statusRejected": MessageLookupByLibrary.simpleMessage("Rejected"),
     "statusWithdrawn": MessageLookupByLibrary.simpleMessage("Withdrawn"),
-    "step": m4,
+    "step": m5,
     "step1": MessageLookupByLibrary.simpleMessage("Account Credentials"),
     "step2": MessageLookupByLibrary.simpleMessage("Select Your Role"),
     "step3": MessageLookupByLibrary.simpleMessage("Personal Details"),
+    "submitReview": MessageLookupByLibrary.simpleMessage("Submit Review"),
     "supportedFormats": MessageLookupByLibrary.simpleMessage(
       "Supported formats: JPG, PNG, PDF (Max 5MB each)",
     ),
@@ -542,7 +563,11 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "uploadFile": MessageLookupByLibrary.simpleMessage("Upload File"),
     "uploadID": MessageLookupByLibrary.simpleMessage("Upload ID Card"),
+    "uploadVerificationDocuments": MessageLookupByLibrary.simpleMessage(
+      "Upload verification documents",
+    ),
     "user": MessageLookupByLibrary.simpleMessage("User"),
+    "userReviews": MessageLookupByLibrary.simpleMessage("User Reviews"),
     "verificationRequiredBannerMessage": MessageLookupByLibrary.simpleMessage(
       "Account verification is required before publishing jobs. Upload your verification documents to get verified.",
     ),
@@ -558,13 +583,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "verificationRequiredTitle": MessageLookupByLibrary.simpleMessage(
       "Account Verification Required",
     ),
-    "viewApplicants": m5,
-    "viewApplicantsCount": m6,
+    "viewApplicants": m6,
+    "viewApplicantsCount": m7,
+    "viewPublicHomeownerReviews": MessageLookupByLibrary.simpleMessage(
+      "View your public homeowner reviews",
+    ),
     "weCurrentlyExpandingJobMarketplaceForJobSeekers":
         MessageLookupByLibrary.simpleMessage(
           "We are currently expanding the job marketplace for job seekers.",
         ),
-    "welcomeUser": m7,
+    "welcomeUser": m8,
     "whatWeCallYouSignup": MessageLookupByLibrary.simpleMessage(
       "What shall we call you?",
     ),
@@ -590,8 +618,11 @@ class MessageLookup extends MessageLookupByLibrary {
       "If you are seeking a flexible job opportunities",
     ),
     "workPathTitle": MessageLookupByLibrary.simpleMessage("I Want to Work"),
+    "writeCommentsFeedback": MessageLookupByLibrary.simpleMessage(
+      "Write your comments or feedback (optional)...",
+    ),
     "youAreAllSet": MessageLookupByLibrary.simpleMessage("You\'re all set!"),
-    "yourApplicationForJobRecorded": m8,
+    "yourApplicationForJobRecorded": m9,
     "yourEmail": MessageLookupByLibrary.simpleMessage("your@email.com"),
     "yourFirstName": MessageLookupByLibrary.simpleMessage("Your first name"),
     "yourLastName": MessageLookupByLibrary.simpleMessage("Your last name"),

@@ -6,6 +6,7 @@ import 'package:workbridge/features/applications/presentation/pages/business_own
 import 'package:workbridge/features/applications/presentation/pages/job_seeker/seeker_applications_view.dart';
 import 'package:workbridge/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:workbridge/features/auth/presentation/bloc/auth_state.dart';
+import 'package:workbridge/features/repairs/presentation/widgets/homeowner/homeowner_home_view.dart';
 import 'package:workbridge/features/repairs/presentation/widgets/seeker/seeker_repair_applications_tab.dart';
 import 'package:workbridge/generated/l10n.dart';
 
@@ -30,6 +31,9 @@ class ApplicationsScreen extends StatelessWidget {
                     if (authState is AuthAuthenticated) {
                       if (authState.user.role == Role.businessOwner) {
                         return const OwnerJobsApplicationsView();
+                      }
+                      if (authState.user.role == Role.homeowner) {
+                        return const HomeownerHomeView();
                       }
                     }
 

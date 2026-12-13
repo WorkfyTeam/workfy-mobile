@@ -49,8 +49,8 @@ class _UserReviewsScreenState extends State<UserReviewsScreen> {
     final palette = theme.extension<WorkBridgeThemeExtension>()!;
 
     final titleText = widget.userName != null
-        ? '${widget.userName} - Reviews'
-        : 'User Reviews';
+        ? '${widget.userName} - ${l10n.userReviews}'
+        : l10n.userReviews;
 
     return Scaffold(
       appBar: AppBar(
@@ -140,7 +140,7 @@ class _UserReviewsScreenState extends State<UserReviewsScreen> {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            "${summary.reviewCount} Reviews Total",
+                            l10n.reviewsTotal(summary.reviewCount),
                             style: theme.textTheme.bodyMedium?.copyWith(
                               color: colors.outline,
                             ),
@@ -166,7 +166,7 @@ class _UserReviewsScreenState extends State<UserReviewsScreen> {
                                 ),
                                 const SizedBox(height: 16),
                                 Text(
-                                  "No reviews yet",
+                                  l10n.noReviewsYet,
                                   style: theme.textTheme.titleMedium?.copyWith(
                                     fontWeight: FontWeight.bold,
                                   ),

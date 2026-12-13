@@ -23,42 +23,48 @@ class JobModel extends JobEntity {
   });
 
   factory JobModel.fromJson(Map<String, dynamic> json) {
-    final rawSkills = json['skills'] as List? ?? [];
+    final unwrapped = (json['data'] is Map<String, dynamic>)
+        ? json['data'] as Map<String, dynamic>
+        : ((json['job'] is Map<String, dynamic>)
+            ? json['job'] as Map<String, dynamic>
+            : json);
+
+    final rawSkills = unwrapped['skills'] as List? ?? [];
     final skillsList = rawSkills
         .map((e) => SkillModel.fromJson(e as Map<String, dynamic>))
         .toList();
 
-    final rawStartDate = json['startDate'];
+    final rawStartDate = unwrapped['startDate'];
     final startDateParsed = rawStartDate != null
         ? DateTime.parse(rawStartDate.toString())
         : DateTime.now();
 
-    final rawEndDate = json['endDate'];
+    final rawEndDate = unwrapped['endDate'];
     final endDateParsed = rawEndDate != null
         ? DateTime.parse(rawEndDate.toString())
         : null;
 
-    final rawCreatedAt = json['createdAt'];
+    final rawCreatedAt = unwrapped['createdAt'];
     final createdAtParsed = rawCreatedAt != null
         ? DateTime.parse(rawCreatedAt.toString())
         : DateTime.now();
 
     return JobModel(
-      id: (json['id'] ?? '').toString(),
-      title: (json['title'] ?? '').toString(),
-      description: (json['description'] ?? '').toString(),
-      location: (json['location'] ?? '').toString(),
-      jobType: JobType.fromJson(json['jobType']?.toString()),
-      payMin: (json['payMin'] as num?)?.toDouble() ?? 0.0,
-      payMax: (json['payMax'] as num?)?.toDouble() ?? 0.0,
-      payPeriod: PayPeriod.fromJson(json['payPeriod']?.toString()),
-      positionsCount: (json['positionsCount'] as num?)?.toInt() ?? 1,
+      id: (unwrapped['id'] ?? '').toString(),
+      title: (unwrapped['title'] ?? '').toString(),
+      description: (unwrapped['description'] ?? '').toString(),
+      location: (unwrapped['location'] ?? '').toString(),
+      jobType: JobType.fromJson(unwrapped['jobType']?.toString()),
+      payMin: (unwrapped['payMin'] as num?)?.toDouble() ?? 0.0,
+      payMax: (unwrapped['payMax'] as num?)?.toDouble() ?? 0.0,
+      payPeriod: PayPeriod.fromJson(unwrapped['payPeriod']?.toString()),
+      positionsCount: (unwrapped['positionsCount'] as num?)?.toInt() ?? 1,
       startDate: startDateParsed,
       endDate: endDateParsed,
-      status: JobStatus.fromJson(json['status']?.toString()),
-      businessName: (json['businessName'] ?? '').toString(),
+      status: JobStatus.fromJson(unwrapped['status']?.toString()),
+      businessName: (unwrapped['businessName'] ?? '').toString(),
       skills: skillsList,
-      applicationsCount: (json['applicationsCount'] as num?)?.toInt() ?? 0,
+      applicationsCount: (unwrapped['applicationsCount'] as num?)?.toInt() ?? 0,
       createdAt: createdAtParsed,
     );
   }

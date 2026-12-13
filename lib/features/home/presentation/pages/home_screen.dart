@@ -59,10 +59,33 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<AuthBloc, AuthState>(
-      builder: (context, state) =>
-          state is AuthAuthenticated && state.user.role == Role.homeowner
-          ? const HomeownerHomeView()
-          : const _HomeView(),
+      builder: (context, state) {
+        final isHomeowner =
+            state is AuthAuthenticated && state.user.role == Role.homeowner;
+        if (isHomeowner) {
+          return Scaffold(
+            body: SafeArea(
+              child: Stack(
+                children: const [
+                  Padding(
+                    padding: EdgeInsets.only(bottom: 60.0),
+                    child: Positioned.fill(
+                      child: HomeownerHomeView(),
+                    ),
+                  ),
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    child: AppNavigationBar(),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
+        return const _HomeView();
+      },
     );
   }
 }

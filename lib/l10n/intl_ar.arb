@@ -316,6 +316,7 @@
   "repairDetails": "تفاصيل الخدمة",
   "noRepairsPostedYet": "لا توجد خدمات منزلية أو إصلاحات حالياً.",
   "postedBy": "تم النشر بواسطة",
+  "myServices": "خدماتي",
   "homeRepairs": "صيانة منزلية",
   "jobApplications": "طلبات الوظائف",
   "repairApplications": "طلبات الصيانة",
@@ -333,5 +334,19 @@
   "filterRepairs": "تصفية الخدمات",
   "minBudgetLabel": "الحد الأدنى للميزانية (ج.م)",
   "clearFilters": "مسح التصفية",
-  "applyFilters": "تطبيق التصفية"
+  "applyFilters": "تطبيق التصفية",
+  "submitReview": "إرسال التقييم",
+  "rateYourExperience": "قَيِّم تجربتك (1 - 5 نجوم):",
+  "writeCommentsFeedback": "اكتب ملاحظاتك أو تقييمك (اختياري)...",
+  "reviewSubmittedSuccess": "تم إرسال التقييم بنجاح!",
+  "reviewWorker": "تقييم الفني",
+  "reviewHomeowner": "تقييم العميل",
+  "userReviews": "تقييمات المستخدم",
+  "reviewsTotal": "إجمالي {count} تقييم",
+  "noReviewsYet": "لا توجد تقييمات بعد",
+  "myRatingsReviews": "تقييماتي وآرائي",
+  "viewPublicHomeownerReviews": "عرض تقييماتك العامة كعميل",
+  "accountVerified": "الحساب موثّق",
+  "uploadVerificationDocuments": "رفع مستندات التوثيق",
+  "acceptApplicantConfirmContent": "قبول هذا الفني سيقوم بتعيين طلب الصيانة له ورفض بقية المتقدمين تلقائيًا."
 }

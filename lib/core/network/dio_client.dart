@@ -27,7 +27,7 @@ class DioClient {
           }
           return handler.next(options);
         },
-        onError: (DioException error, handler) {
+        onError: (DioException error, handler) async {
           if (error.response?.statusCode == 401) {
             final message =
                 _extractErrorMessage(error.response?.data) ?? error.message;
@@ -40,6 +40,28 @@ class DioClient {
               ),
             );
           }
+
+          // Handle automatic retry for connection errors, timeouts, or gateway errors (Cold Start / Server Waking Up)
+          final shouldRetry = _isRetryableError(error);
+          final retryCount = (error.requestOptions.extra['retry_count'] as int?) ?? 0;
+
+          if (shouldRetry && retryCount < 3) {
+            error.requestOptions.extra['retry_count'] = retryCount + 1;
+            // Exponential backoff delay: 2s, 4s, 6s
+            final delay = Duration(seconds: (retryCount + 1) * 2);
+            await Future.delayed(delay);
+
+            try {
+              final response = await _dio.fetch(error.requestOptions);
+              return handler.resolve(response);
+            } catch (e) {
+              if (e is DioException) {
+                return handler.next(e);
+              }
+              return handler.next(error);
+            }
+          }
+
           return handler.next(error);
         },
       ),
@@ -50,6 +72,21 @@ class DioClient {
         LogInterceptor(requestBody: true, responseBody: true),
       );
     }
+  }
+
+  bool _isRetryableError(DioException error) {
+    if (error.type == DioExceptionType.connectionError ||
+        error.type == DioExceptionType.connectionTimeout ||
+        error.type == DioExceptionType.receiveTimeout ||
+        error.type == DioExceptionType.sendTimeout) {
+      return true;
+    }
+    if (error.response?.statusCode == 502 ||
+        error.response?.statusCode == 503 ||
+        error.response?.statusCode == 504) {
+      return true;
+    }
+    return false;
   }
 
   Future<Response> get(

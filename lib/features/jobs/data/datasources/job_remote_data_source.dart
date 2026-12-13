@@ -74,11 +74,7 @@ class JobRemoteDataSourceImpl implements JobRemoteDataSource {
       queryParameters: queryParams,
     );
 
-    final data = response.data as Map<String, dynamic>;
-    final jobsList = data['data'] as List? ?? [];
-    return jobsList
-        .map((e) => JobModel.fromJson(e as Map<String, dynamic>))
-        .toList();
+    return _unwrapList(response.data, JobModel.fromJson);
   }
 
   @override
@@ -97,19 +93,7 @@ class JobRemoteDataSourceImpl implements JobRemoteDataSource {
         '/jobs',
         queryParameters: queryParams,
       );
-      final dynamic data = response.data;
-      final List jobsList;
-      if (data is Map<String, dynamic> && data.containsKey('data')) {
-        jobsList = data['data'] as List? ?? [];
-      } else if (data is List) {
-        jobsList = data;
-      } else {
-        jobsList = [];
-      }
-      return jobsList
-          .whereType<Map<String, dynamic>>()
-          .map((e) => JobModel.fromJson(e))
-          .toList();
+      return _unwrapList(response.data, JobModel.fromJson);
     } catch (_) {
       return getMyJobs(page: page, limit: limit);
     }
@@ -147,7 +131,7 @@ class JobRemoteDataSourceImpl implements JobRemoteDataSource {
       ApiConstants.businessCreateJob,
       data: request.toJson(),
     );
-    return JobModel.fromJson(response.data as Map<String, dynamic>);
+    return JobModel.fromJson(_unwrapMap(response.data));
   }
 
   @override
@@ -188,7 +172,7 @@ class JobRemoteDataSourceImpl implements JobRemoteDataSource {
       '${ApiConstants.businessGetJobs}/$id',
       data: body,
     );
-    return JobModel.fromJson(response.data as Map<String, dynamic>);
+    return JobModel.fromJson(_unwrapMap(response.data));
   }
 
   @override
@@ -207,9 +191,40 @@ class JobRemoteDataSourceImpl implements JobRemoteDataSource {
       ApiConstants.skills,
       queryParameters: queryParams,
     );
-    final list = response.data as List? ?? [];
-    return list
-        .map((e) => SkillModel.fromJson(e as Map<String, dynamic>))
-        .toList();
+    return _unwrapList(response.data, SkillModel.fromJson);
+  }
+
+  Map<String, dynamic> _unwrapMap(dynamic responseData) {
+    if (responseData is Map<String, dynamic>) {
+      if (responseData['data'] is Map<String, dynamic>) {
+        return responseData['data'] as Map<String, dynamic>;
+      }
+      if (responseData['job'] is Map<String, dynamic>) {
+        return responseData['job'] as Map<String, dynamic>;
+      }
+      return responseData;
+    }
+    return <String, dynamic>{};
+  }
+
+  List<T> _unwrapList<T>(
+    dynamic responseData,
+    T Function(Map<String, dynamic>) fromJson,
+  ) {
+    final List rawList;
+    if (responseData is Map<String, dynamic>) {
+      if (responseData['data'] is List) {
+        rawList = responseData['data'] as List;
+      } else if (responseData['jobs'] is List) {
+        rawList = responseData['jobs'] as List;
+      } else {
+        rawList = const [];
+      }
+    } else if (responseData is List) {
+      rawList = responseData;
+    } else {
+      rawList = const [];
+    }
+    return rawList.whereType<Map<String, dynamic>>().map(fromJson).toList();
   }
 }

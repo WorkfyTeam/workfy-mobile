@@ -1,6 +1,10 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:workbridge/core/enums/enums.dart';
 import 'package:workbridge/core/routing/app_router.dart';
+import 'package:workbridge/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:workbridge/features/auth/presentation/bloc/auth_state.dart';
 import 'package:workbridge/generated/l10n.dart';
 
 class AppNavigationBar extends StatelessWidget {
@@ -12,6 +16,10 @@ class AppNavigationBar extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final currentPath = GoRouterState.of(context).uri.path;
+    final authState = context.watch<AuthBloc>().state;
+    final isHomeowner =
+        authState is AuthAuthenticated && authState.user.role == Role.homeowner;
+
     final destinations = [
       _NavigationDestination(
         path: AppRoutes.home,
@@ -26,8 +34,10 @@ class AppNavigationBar extends StatelessWidget {
       ),
       _NavigationDestination(
         path: AppRoutes.applications,
-        icon: Icons.feed_outlined,
-        label: l10n.applications,
+        icon: isHomeowner
+            ? Icons.home_repair_service_rounded
+            : Icons.feed_outlined,
+        label: isHomeowner ? l10n.myServices : l10n.applications,
         enabled: true,
       ),
       _NavigationDestination(
