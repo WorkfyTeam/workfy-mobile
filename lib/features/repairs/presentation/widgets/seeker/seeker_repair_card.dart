@@ -89,7 +89,8 @@ class SeekerRepairCard extends StatelessWidget {
                                   ),
                                   const SizedBox(width: 2),
                                   Text(
-                                    repair.homeownerAverageScore!.toStringAsFixed(1),
+                                    repair.homeownerAverageScore!
+                                        .toStringAsFixed(1),
                                     style: theme.textTheme.bodySmall?.copyWith(
                                       fontWeight: FontWeight.bold,
                                     ),
@@ -97,9 +98,10 @@ class SeekerRepairCard extends StatelessWidget {
                                   if (repair.homeownerReviewCount > 0)
                                     Text(
                                       " (${repair.homeownerReviewCount})",
-                                      style: theme.textTheme.bodySmall?.copyWith(
-                                        color: colors.outline,
-                                      ),
+                                      style: theme.textTheme.bodySmall
+                                          ?.copyWith(
+                                            color: colors.outline,
+                                          ),
                                     ),
                                 ] else ...[
                                   Container(
@@ -113,10 +115,11 @@ class SeekerRepairCard extends StatelessWidget {
                                     ),
                                     child: Text(
                                       l10n.newLabel,
-                                      style: theme.textTheme.labelSmall?.copyWith(
-                                        color: palette.tagForeground,
-                                        fontWeight: FontWeight.bold,
-                                      ),
+                                      style: theme.textTheme.labelSmall
+                                          ?.copyWith(
+                                            color: palette.tagForeground,
+                                            fontWeight: FontWeight.bold,
+                                          ),
                                     ),
                                   ),
                                 ],

@@ -15,7 +15,20 @@ class RepairApplicantCard extends StatelessWidget {
   });
 
   String _formatDate(DateTime date) {
-    final months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    final months = [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec",
+    ];
     final day = date.day.toString().padLeft(2, '0');
     return '$day ${months[date.month - 1]}, ${date.year}';
   }
@@ -79,7 +92,9 @@ class RepairApplicantCard extends StatelessWidget {
                                   ),
                                 ),
                               ),
-                              RepairApplicationStatusBadge(status: applicant.status),
+                              RepairApplicationStatusBadge(
+                                status: applicant.status,
+                              ),
                             ],
                           ),
                           const SizedBox(height: 4),

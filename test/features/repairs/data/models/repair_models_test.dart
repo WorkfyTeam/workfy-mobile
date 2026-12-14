@@ -6,46 +6,49 @@ import 'package:workbridge/features/repairs/data/models/repair_review_model.dart
 
 void main() {
   group('RepairRequestModel', () {
-    test('parses public/owner JSON with string decimals and nested objects', () {
-      final json = {
-        'id': 'req-1',
-        'title': 'Kitchen socket sparks',
-        'description': 'Two sockets near sink',
-        'location': 'Nasr City, Cairo',
-        'budgetMin': '500.50',
-        'budgetMax': 1200,
-        'status': 'open',
-        'createdAt': '2026-04-01T10:00:00.000Z',
-        'updatedAt': '2026-04-01T12:00:00.000Z',
-        'skill': {'id': 'skill-1', 'name': 'Electrical'},
-        'homeowner': {
-          'id': 'owner-1',
-          'firstName': 'Mona',
-          'averageScore': '4.75',
-          'reviewCount': 4,
-        },
-        'contactPhone': '+201001234567',
-        'assignedWorkerId': null,
-        'applicationsCount': 3,
-      };
+    test(
+      'parses public/owner JSON with string decimals and nested objects',
+      () {
+        final json = {
+          'id': 'req-1',
+          'title': 'Kitchen socket sparks',
+          'description': 'Two sockets near sink',
+          'location': 'Nasr City, Cairo',
+          'budgetMin': '500.50',
+          'budgetMax': 1200,
+          'status': 'open',
+          'createdAt': '2026-04-01T10:00:00.000Z',
+          'updatedAt': '2026-04-01T12:00:00.000Z',
+          'skill': {'id': 'skill-1', 'name': 'Electrical'},
+          'homeowner': {
+            'id': 'owner-1',
+            'firstName': 'Mona',
+            'averageScore': '4.75',
+            'reviewCount': 4,
+          },
+          'contactPhone': '+201001234567',
+          'assignedWorkerId': null,
+          'applicationsCount': 3,
+        };
 
-      final model = RepairRequestModel.fromJson(json);
+        final model = RepairRequestModel.fromJson(json);
 
-      expect(model.id, 'req-1');
-      expect(model.title, 'Kitchen socket sparks');
-      expect(model.budgetMin, 500.50);
-      expect(model.budgetMax, 1200.0);
-      expect(model.status, RepairStatus.open);
-      expect(model.skillId, 'skill-1');
-      expect(model.skillName, 'Electrical');
-      expect(model.homeownerId, 'owner-1');
-      expect(model.homeownerFirstName, 'Mona');
-      expect(model.homeownerAverageScore, 4.75);
-      expect(model.homeownerReviewCount, 4);
-      expect(model.contactPhone, '+201001234567');
-      expect(model.applicationsCount, 3);
-      expect(model.updatedAt, DateTime.parse('2026-04-01T12:00:00.000Z'));
-    });
+        expect(model.id, 'req-1');
+        expect(model.title, 'Kitchen socket sparks');
+        expect(model.budgetMin, 500.50);
+        expect(model.budgetMax, 1200.0);
+        expect(model.status, RepairStatus.open);
+        expect(model.skillId, 'skill-1');
+        expect(model.skillName, 'Electrical');
+        expect(model.homeownerId, 'owner-1');
+        expect(model.homeownerFirstName, 'Mona');
+        expect(model.homeownerAverageScore, 4.75);
+        expect(model.homeownerReviewCount, 4);
+        expect(model.contactPhone, '+201001234567');
+        expect(model.applicationsCount, 3);
+        expect(model.updatedAt, DateTime.parse('2026-04-01T12:00:00.000Z'));
+      },
+    );
 
     test('toCreateJson includes contactPhone only when non-empty', () {
       final withPhone = RepairRequestModel(
@@ -87,19 +90,22 @@ void main() {
       expect(withoutPhone.toCreateJson().containsKey('contactPhone'), isFalse);
     });
 
-    test('buildUpdateJson includes only non-null fields and cancelled status', () {
-      final payload = RepairRequestModel.buildUpdateJson(
-        title: 'Updated title',
-        budgetMax: 1500,
-        status: RepairStatus.cancelled,
-      );
+    test(
+      'buildUpdateJson includes only non-null fields and cancelled status',
+      () {
+        final payload = RepairRequestModel.buildUpdateJson(
+          title: 'Updated title',
+          budgetMax: 1500,
+          status: RepairStatus.cancelled,
+        );
 
-      expect(payload, {
-        'title': 'Updated title',
-        'budgetMax': 1500.0,
-        'status': 'cancelled',
-      });
-    });
+        expect(payload, {
+          'title': 'Updated title',
+          'budgetMax': 1500.0,
+          'status': 'cancelled',
+        });
+      },
+    );
   });
 
   group('RepairApplicationModel', () {
@@ -124,82 +130,88 @@ void main() {
       expect(model.request, isNull);
     });
 
-    test('parses RepairApplicantView shape with applicationId and nested worker', () {
-      final json = {
-        'applicationId': 'app-2',
-        'status': 'applied',
-        'appliedAt': '2026-04-02T09:30:00.000Z',
-        'worker': {
-          'id': 'worker-1',
-          'firstName': 'Ahmed',
-          'lastName': 'Ali',
-          'bio': 'Licensed electrician',
-          'location': 'Giza',
-          'skills': [
-            {'id': 'skill-1', 'name': 'Electrical'},
-          ],
-          'averageScore': '4.8',
-          'reviewCount': 12,
-        },
-      };
+    test(
+      'parses RepairApplicantView shape with applicationId and nested worker',
+      () {
+        final json = {
+          'applicationId': 'app-2',
+          'status': 'applied',
+          'appliedAt': '2026-04-02T09:30:00.000Z',
+          'worker': {
+            'id': 'worker-1',
+            'firstName': 'Ahmed',
+            'lastName': 'Ali',
+            'bio': 'Licensed electrician',
+            'location': 'Giza',
+            'skills': [
+              {'id': 'skill-1', 'name': 'Electrical'},
+            ],
+            'averageScore': '4.8',
+            'reviewCount': 12,
+          },
+        };
 
-      final model = RepairApplicationModel.fromJson(json);
+        final model = RepairApplicationModel.fromJson(json);
 
-      expect(model.id, 'app-2');
-      expect(model.seekerId, 'worker-1');
-      expect(model.status, RepairApplicationStatus.applied);
-      expect(model.worker, isNotNull);
-      expect(model.worker!.fullName, 'Ahmed Ali');
-      expect(model.worker!.skills.length, 1);
-      expect(model.worker!.skills.first.name, 'Electrical');
-      expect(model.worker!.averageScore, 4.8);
-      expect(model.worker!.reviewCount, 12);
-    });
+        expect(model.id, 'app-2');
+        expect(model.seekerId, 'worker-1');
+        expect(model.status, RepairApplicationStatus.applied);
+        expect(model.worker, isNotNull);
+        expect(model.worker!.fullName, 'Ahmed Ali');
+        expect(model.worker!.skills.length, 1);
+        expect(model.worker!.skills.first.name, 'Electrical');
+        expect(model.worker!.averageScore, 4.8);
+        expect(model.worker!.reviewCount, 12);
+      },
+    );
 
-    test('parses MyRepairApplicationView shape and exposes contactPhone only when accepted', () {
-      final acceptedJson = {
-        'id': 'app-3',
-        'status': 'accepted',
-        'appliedAt': '2026-04-02T09:00:00.000Z',
-        'decidedAt': '2026-04-02T11:00:00.000Z',
-        'request': {
-          'id': 'req-1',
-          'title': 'Kitchen socket sparks',
-          'location': 'Nasr City',
-          'budgetMin': '500',
-          'budgetMax': '1200',
-          'status': 'assigned',
-          'contactPhone': '+201001234567',
-        },
-      };
+    test(
+      'parses MyRepairApplicationView shape and exposes contactPhone only when accepted',
+      () {
+        final acceptedJson = {
+          'id': 'app-3',
+          'status': 'accepted',
+          'appliedAt': '2026-04-02T09:00:00.000Z',
+          'decidedAt': '2026-04-02T11:00:00.000Z',
+          'request': {
+            'id': 'req-1',
+            'title': 'Kitchen socket sparks',
+            'location': 'Nasr City',
+            'budgetMin': '500',
+            'budgetMax': '1200',
+            'status': 'assigned',
+            'contactPhone': '+201001234567',
+          },
+        };
 
-      final acceptedModel = RepairApplicationModel.fromJson(acceptedJson);
-      expect(acceptedModel.id, 'app-3');
-      expect(acceptedModel.requestId, 'req-1');
-      expect(acceptedModel.request, isNotNull);
-      expect(acceptedModel.request!.budgetMin, 500.0);
-      expect(acceptedModel.request!.budgetMax, 1200.0);
-      expect(acceptedModel.request!.status, RepairStatus.assigned);
-      expect(acceptedModel.request!.contactPhone, '+201001234567');
+        final acceptedModel = RepairApplicationModel.fromJson(acceptedJson);
+        expect(acceptedModel.id, 'app-3');
+        expect(acceptedModel.requestId, 'req-1');
+        expect(acceptedModel.request, isNotNull);
+        expect(acceptedModel.request!.budgetMin, 500.0);
+        expect(acceptedModel.request!.budgetMax, 1200.0);
+        expect(acceptedModel.request!.status, RepairStatus.assigned);
+        expect(acceptedModel.request!.contactPhone, '+201001234567');
 
-      final appliedJson = {
-        'id': 'app-4',
-        'status': 'applied',
-        'appliedAt': '2026-04-02T09:00:00.000Z',
-        'request': {
-          'id': 'req-2',
-          'title': 'Pipe leak',
-          'location': 'Maadi',
-          'budgetMin': 200,
-          'budgetMax': 400,
-          'status': 'open',
-          'contactPhone': '+201001234567',
-        },
-      };
+        final appliedJson = {
+          'id': 'app-4',
+          'status': 'applied',
+          'appliedAt': '2026-04-02T09:00:00.000Z',
+          'request': {
+            'id': 'req-2',
+            'title': 'Pipe leak',
+            'location': 'Maadi',
+            'budgetMin': 200,
+            'budgetMax': 400,
+            'status': 'open',
+            'contactPhone': '+201001234567',
+          },
+        };
 
-      final appliedModel = RepairApplicationModel.fromJson(appliedJson);
-      expect(appliedModel.request!.contactPhone, isNull);
-    });
+        final appliedModel = RepairApplicationModel.fromJson(appliedJson);
+        expect(appliedModel.request!.contactPhone, isNull);
+      },
+    );
   });
 
   group('RepairReviewModel & UserReviewsSummaryModel', () {

@@ -60,16 +60,16 @@ class _StubJobRepository implements JobRepository {
   }
 
   @override
-  Future<Either<Failure, List<SkillEntity>>> getSkills({String? category}) async =>
-      skillsResult;
+  Future<Either<Failure, List<SkillEntity>>> getSkills({
+    String? category,
+  }) async => skillsResult;
 
   @override
   Future<Either<Failure, List<JobEntity>>> getJobs({
     String? search,
     int page = 1,
     int limit = 20,
-  }) async =>
-      myJobsResult;
+  }) async => myJobsResult;
 
   @override
   Future<Either<Failure, JobEntity>> getJobById(String id) {
