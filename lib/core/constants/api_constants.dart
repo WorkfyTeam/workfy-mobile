@@ -1,7 +1,8 @@
 class ApiConstants {
   static const String baseUrl = String.fromEnvironment(
     'BASE_URL',
-    defaultValue: 'https://workfy-backend-production.up.railway.app/api/v1',
+    defaultValue: 'https://workfy-backend-main.vercel.app/api/v1',
+    // defaultValue: 'https://workfy-backend-production.up.railway.app/api/v1',
   );
 
   static const Duration connectionTimeout = Duration(seconds: 45);

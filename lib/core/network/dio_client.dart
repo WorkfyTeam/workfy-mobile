@@ -43,7 +43,8 @@ class DioClient {
 
           // Handle automatic retry for connection errors, timeouts, or gateway errors (Cold Start / Server Waking Up)
           final shouldRetry = _isRetryableError(error);
-          final retryCount = (error.requestOptions.extra['retry_count'] as int?) ?? 0;
+          final retryCount =
+              (error.requestOptions.extra['retry_count'] as int?) ?? 0;
 
           if (shouldRetry && retryCount < 3) {
             error.requestOptions.extra['retry_count'] = retryCount + 1;

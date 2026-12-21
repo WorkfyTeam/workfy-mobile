@@ -68,7 +68,7 @@ class _ProfileView extends StatelessWidget {
     if (!confirmed || !context.mounted) return;
     await sl<SecureStorageService>().clearSession();
     if (context.mounted) {
-      context.read<AuthBloc>().add(AuthLogoutRequested());
+      context.read<AuthBloc>().add(const AuthLogoutRequested());
       context.go(AppRoutes.login);
     }
   }
@@ -255,12 +255,13 @@ class _AccountActionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: surfaceColor,
+    return Material(
+      color: surfaceColor,
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: borderColor.withAlpha(100)),
+        side: BorderSide(color: borderColor.withAlpha(100)),
       ),
+      clipBehavior: Clip.antiAlias,
       child: ListTile(
         leading: Icon(icon, color: color),
         title: Text(

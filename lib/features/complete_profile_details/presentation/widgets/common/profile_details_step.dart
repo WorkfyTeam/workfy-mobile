@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:workbridge/core/routing/app_router.dart';
 import 'package:workbridge/core/widgets/app_button.dart';
+// import 'package:workbridge/core/widgets/app_phone_input_field.dart';
 import 'package:workbridge/core/widgets/app_text_field.dart';
 import 'package:workbridge/features/auth/presentation/pages/signup/steps/choose_path_step.dart';
 import 'package:workbridge/features/complete_profile_details/presentation/bloc/complete_profile_bloc.dart';
@@ -26,6 +27,34 @@ class _ProfileDetailsStepState extends State<ProfileDetailsStep> {
   final TextEditingController _industryController = TextEditingController();
   final TextEditingController _cityController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
+  // late final _countryCode = TextEditingController(
+  //   text: _parseContactPhone(widget.existingRepair?.contactPhone).$1,
+  // );
+  // late final _phoneController = TextEditingController(
+  //   text: _parseContactPhone(widget.existingRepair?.contactPhone).$2,
+  // );
+  //
+  // static (String, String) _parseContactPhone(String? raw) {
+  //   if (raw == null || raw.trim().isEmpty) return ('+20', '');
+  //   final trimmed = raw.trim();
+  //   final match = RegExp(r'^(\+\d{1,4})\s*(.*)$').firstMatch(trimmed);
+  //   if (match != null) {
+  //     return (match.group(1)!, match.group(2)!);
+  //   }
+  //   return ('+20', trimmed);
+  // }
+  //
+  // String? get _fullContactPhone {
+  //   final phoneText = _phoneController.text.trim();
+  //   if (phoneText.isEmpty) return null;
+  //   var codeText = _countryCode.text.trim();
+  //   if (codeText.isEmpty) {
+  //     codeText = '+20';
+  //   } else if (!codeText.startsWith('+')) {
+  //     codeText = '+$codeText';
+  //   }
+  //   return '$codeText$phoneText';
+  // }
 
   String? _selectedCity;
 
@@ -59,6 +88,7 @@ class _ProfileDetailsStepState extends State<ProfileDetailsStep> {
     _businessNameController.dispose();
     _industryController.dispose();
     _cityController.dispose();
+    // _countryCode.dispose();
     _phoneController.dispose();
     super.dispose();
   }
@@ -217,6 +247,13 @@ class _ProfileDetailsStepState extends State<ProfileDetailsStep> {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                // AppPhoneInputField(
+                //   label: l10n.contactPhoneLabel,
+                //   countryCodeController: _countryCode,
+                //   phoneController: _phoneController,
+                //   enabled: true,
+                //   helperText: l10n.repairContactPhoneHelper,
+                // ),
                 Text(l10n.phoneNumber, style: textTheme.labelLarge),
                 const SizedBox(height: 8),
                 Row(

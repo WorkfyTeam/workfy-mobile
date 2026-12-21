@@ -50,6 +50,12 @@ abstract class JobRepository {
   /// Fetches available skills via `GET /skills`.
   Future<Either<Failure, List<SkillEntity>>> getSkills({String? category});
 
+  /// Saves/creates a skill via `POST /skills`.
+  Future<Either<Failure, SkillEntity>> createSkill({
+    required String name,
+    String? category,
+  });
+
   /// Fetches public/all jobs via `GET /jobs`.
   Future<Either<Failure, List<JobEntity>>> getJobs({
     String? search,

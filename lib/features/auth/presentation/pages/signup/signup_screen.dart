@@ -3,14 +3,12 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:workbridge/core/enums/enums.dart';
 import 'package:workbridge/core/routing/app_router.dart';
-import 'package:workbridge/core/utils/app_assets.dart';
 import 'package:workbridge/core/widgets/failure_bottom_sheet.dart';
 import 'package:workbridge/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:workbridge/features/auth/presentation/bloc/auth_event.dart';
 import 'package:workbridge/features/auth/presentation/bloc/auth_state.dart';
 import 'package:workbridge/features/auth/presentation/pages/signup/steps/choose_path_step.dart';
-import 'package:workbridge/features/auth/presentation/pages/signup/steps/email_password_step.dart';
-import 'package:workbridge/features/auth/presentation/pages/signup/steps/name_step.dart';
+import 'package:workbridge/features/auth/presentation/pages/signup/steps/credentials_step.dart';
 import 'package:workbridge/features/auth/presentation/pages/signup/widgets/signup_step_counter.dart';
 import 'package:workbridge/generated/l10n.dart';
 import 'package:workbridge/injection_container.dart';
@@ -20,8 +18,8 @@ class SignupScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<AuthBloc>(
-      create: (_) => sl<AuthBloc>(),
+    return BlocProvider<AuthBloc>.value(
+      value: sl<AuthBloc>(),
       child: const _SignupView(),
     );
   }
@@ -64,7 +62,7 @@ class _SignupViewState extends State<_SignupView> {
   }
 
   void _goToStep(int step) {
-    if (step < 0 || step > 2) return;
+    if (step < 0 || step > 1) return;
     FocusScope.of(context).unfocus();
     _pageController.animateToPage(
       step,
@@ -79,16 +77,31 @@ class _SignupViewState extends State<_SignupView> {
         _goToStep(1);
       }
     } else if (_currentStep == 1) {
-      final email = _emailController.text.trim();
-      final password = _passwordController.text;
-      if (email.isNotEmpty && password.isNotEmpty) {
-        FocusScope.of(context).unfocus();
-
-        context.read<AuthBloc>().add(IsEmailExist(email: email));
-      }
-    } else if (_currentStep == 2) {
-      _handleSignup();
+      _onSubmitDetails();
     }
+  }
+
+  void _onSubmitDetails() {
+    FocusScope.of(context).unfocus();
+
+    final firstName = _firstNameController.text.trim();
+    final lastName = _lastNameController.text.trim();
+    final email = _emailController.text.trim();
+    final password = _passwordController.text;
+
+    if (firstName.isEmpty ||
+        lastName.isEmpty ||
+        email.isEmpty ||
+        password.isEmpty) {
+      return;
+    }
+
+    if (_selectedPath == null) {
+      _goToStep(0);
+      return;
+    }
+
+    context.read<AuthBloc>().add(IsEmailExist(email: email));
   }
 
   void _handleSignup() {
@@ -99,13 +112,11 @@ class _SignupViewState extends State<_SignupView> {
     final email = _emailController.text.trim();
     final password = _passwordController.text;
 
-    if (email.isEmpty || password.isEmpty) {
+    if (firstName.isEmpty ||
+        lastName.isEmpty ||
+        email.isEmpty ||
+        password.isEmpty) {
       _goToStep(1);
-      return;
-    }
-
-    if (firstName.isEmpty || lastName.isEmpty) {
-      _goToStep(2);
       return;
     }
 
@@ -143,7 +154,7 @@ class _SignupViewState extends State<_SignupView> {
           context.go(AppRoutes.completeProfileDetails, extra: _selectedPath);
         } else if (state is EmailChecked) {
           if (!state.emailExist) {
-            _goToStep(2);
+            _handleSignup();
           }
         } else if (state is AuthFailure) {
           showFailureBottomSheet(context, state.failure);
@@ -165,22 +176,13 @@ class _SignupViewState extends State<_SignupView> {
                 padding: const EdgeInsetsDirectional.only(
                   start: 20.0,
                   end: 20.0,
-                  top: 20.0,
+                  top: 40.0,
                 ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    SignupStepCounter(step: _currentStep),
-                    const SizedBox(height: 28),
-                    Image.asset(
-                      AppAssets.appIconTextNoBG,
-                      height: 120,
-                      width: 120,
-                      fit: BoxFit.contain,
-                      semanticLabel: l10n.appName,
-                    ),
-                    const SizedBox(height: 8),
+                    SignupStepCounter(step: _currentStep, totalSteps: 2),
                     Expanded(
                       child: PageView(
                         scrollDirection: Axis.horizontal,
@@ -201,16 +203,12 @@ class _SignupViewState extends State<_SignupView> {
                             },
                             onNext: _nextStep,
                           ),
-                          EmailPasswordStep(
-                            emailController: _emailController,
-                            passwordController: _passwordController,
-                            onNext: _nextStep,
-                            isLoading: isLoading,
-                          ),
-                          NameStep(
+                          CredentialsStep(
                             firstNameController: _firstNameController,
                             lastNameController: _lastNameController,
-                            onSubmit: _handleSignup,
+                            emailController: _emailController,
+                            passwordController: _passwordController,
+                            onSubmit: _onSubmitDetails,
                             isLoading: isLoading,
                           ),
                         ],
@@ -223,7 +221,7 @@ class _SignupViewState extends State<_SignupView> {
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           Text(
-                            "${l10n.signupScreenFooterTerms} ",
+                            '${l10n.signupScreenFooterTerms} ',
                             style: textTheme.bodySmall,
                           ),
                           GestureDetector(
@@ -237,7 +235,7 @@ class _SignupViewState extends State<_SignupView> {
                               ),
                             ),
                           ),
-                          Text(" & ", style: textTheme.bodySmall),
+                          Text(' & ', style: textTheme.bodySmall),
                           GestureDetector(
                             onTap: () {},
                             child: Text(

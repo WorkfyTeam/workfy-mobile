@@ -118,6 +118,16 @@ class JobRepositoryImpl implements JobRepository {
   }
 
   @override
+  Future<Either<Failure, SkillEntity>> createSkill({
+    required String name,
+    String? category,
+  }) {
+    return _guard(
+      () => _remoteDataSource.createSkill(name: name, category: category),
+    );
+  }
+
+  @override
   Future<Either<Failure, List<JobEntity>>> getJobs({
     String? search,
     int page = 1,

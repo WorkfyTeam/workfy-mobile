@@ -95,6 +95,11 @@ class _SeekerRepairApplicationsTabState
                   context,
                 ).showSnackBar(SnackBar(content: Text(state.message)));
                 _fetchApplications();
+              } else if (state is RepairCompletedSuccess) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(l10n.repairMarkedCompletedSuccess)),
+                );
+                _fetchApplications();
               } else if (state is RepairsFailure) {
                 ScaffoldMessenger.of(
                   context,
@@ -176,6 +181,14 @@ class _SeekerRepairApplicationsTabState
                           context.read<RepairsBloc>().add(
                             WithdrawRepairApplicationEvent(app.id),
                           );
+                        },
+                        onComplete: () {
+                          final requestId = app.request?.id ?? app.requestId;
+                          if (requestId != null) {
+                            context.read<RepairsBloc>().add(
+                              CompleteRepairEvent(requestId),
+                            );
+                          }
                         },
                       );
                     },

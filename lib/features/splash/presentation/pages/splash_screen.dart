@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:workbridge/core/routing/app_router.dart';
 import 'package:workbridge/core/utils/app_assets.dart';
 import 'package:workbridge/core/utils/secure_storage_service.dart';
@@ -48,7 +48,6 @@ class _SplashScreenState extends State<SplashScreen> {
       _updateProgress(completedSteps / totalSteps, 2);
 
       if (isFirstLaunch) {
-        await storage.setFirstLaunchCompleted();
         completedSteps++;
         _updateProgress(completedSteps / totalSteps, 2);
       }
@@ -61,7 +60,10 @@ class _SplashScreenState extends State<SplashScreen> {
         _updateProgress(completedSteps / totalSteps, 3);
       }
 
-      _navigateNext(isAuthenticated: isAuthenticated);
+      _navigateNext(
+        isFirstLaunch: isFirstLaunch,
+        isAuthenticated: isAuthenticated,
+      );
     } catch (_) {
       _progressVisibilityTimer?.cancel();
       if (!mounted) return;
@@ -87,7 +89,10 @@ class _SplashScreenState extends State<SplashScreen> {
     });
   }
 
-  void _navigateNext({required bool isAuthenticated}) {
+  void _navigateNext({
+    required bool isFirstLaunch,
+    required bool isAuthenticated,
+  }) {
     _progressVisibilityTimer?.cancel();
     if (!mounted) return;
     setState(() {
@@ -95,7 +100,12 @@ class _SplashScreenState extends State<SplashScreen> {
       _progress = 1.0;
       _loadingState = 4;
     });
-    context.go(isAuthenticated ? AppRoutes.home : AppRoutes.login);
+
+    if (isFirstLaunch) {
+      context.go(AppRoutes.introduction);
+    } else {
+      context.go(isAuthenticated ? AppRoutes.home : AppRoutes.login);
+    }
   }
 
   @override
@@ -135,7 +145,9 @@ class _SplashScreenState extends State<SplashScreen> {
                 const Spacer(flex: 2),
                 Center(
                   child: Image.asset(
-                    AppAssets.appIconDotNoBG,
+                    Theme.of(context).brightness == Brightness.light
+                        ? AppAssets.appIconDotNoBG
+                        : AppAssets.appIconWhiteDotNoBG,
                     height: 172,
                     width: 172,
                     fit: BoxFit.contain,

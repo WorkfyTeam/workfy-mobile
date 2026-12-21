@@ -91,7 +91,7 @@ class HomeHeader extends StatelessWidget {
                   Row(
                     children: [
                       Text(
-                        "👋 ${l10n.hello}, $userName",
+                        '👋 ${l10n.hello}, $userName',
                         style: textTheme.headlineMedium,
                       ),
                       if (isVerified) ...[

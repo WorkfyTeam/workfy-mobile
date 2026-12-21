@@ -61,7 +61,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   // TODO: Revert this after adding email check
   @override
   Future<bool> isEmailExist({required String email}) async {
-    await Future.delayed(Duration(milliseconds: 1500));
+    await Future.delayed(const Duration(milliseconds: 1500));
     return false;
   }
 

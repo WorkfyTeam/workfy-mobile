@@ -108,7 +108,9 @@ class _CompleteProfileViewState extends State<_CompleteProfileView> {
           }
         },
         child: Scaffold(
-          backgroundColor: Theme.of(context).brightness == Brightness.light ? colors.inverseSurface : colors.surfaceContainerLowest,
+          backgroundColor: Theme.of(context).brightness == Brightness.light
+              ? colors.inverseSurface
+              : colors.surfaceContainerLowest,
           body: SafeArea(
             bottom: false,
             child: Column(
@@ -154,7 +156,7 @@ class _CompleteProfileViewState extends State<_CompleteProfileView> {
                     width: double.infinity,
                     decoration: BoxDecoration(
                       color: colors.surfaceContainer,
-                      borderRadius: BorderRadius.vertical(
+                      borderRadius: const BorderRadius.vertical(
                         top: Radius.circular(32),
                       ),
                     ),

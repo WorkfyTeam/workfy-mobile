@@ -136,48 +136,61 @@ void main() {
     await bloc.close();
   });
 
-  test('AuthBloc emits [AuthLoading, AuthUnauthenticated] on deleteAccount', () async {
-    final repo = _StubAuthRepository();
-    final bloc = AuthBloc(repo);
+  test(
+    'AuthBloc emits [AuthLoading, AuthUnauthenticated] on deleteAccount',
+    () async {
+      final repo = _StubAuthRepository();
+      final bloc = AuthBloc(repo);
 
-    final expectation = expectLater(
-      bloc.stream,
-      emitsInOrder([const AuthLoading(), const AuthUnauthenticated()]),
-    );
+      final expectation = expectLater(
+        bloc.stream,
+        emitsInOrder([const AuthLoading(), const AuthUnauthenticated()]),
+      );
 
-    bloc.add(const AuthDeleteAccountRequested());
-    await expectation;
-    await bloc.close();
-  });
+      bloc.add(const AuthDeleteAccountRequested());
+      await expectation;
+      await bloc.close();
+    },
+  );
 
-  test('AuthBloc emits [AuthLoading, EmailChecked] when email does not exist', () async {
-    final repo = _StubAuthRepository()..isEmailExistResult = const Right(false);
-    final bloc = AuthBloc(repo);
+  test(
+    'AuthBloc emits [AuthLoading, EmailChecked] when email does not exist',
+    () async {
+      final repo = _StubAuthRepository()
+        ..isEmailExistResult = const Right(false);
+      final bloc = AuthBloc(repo);
 
-    final expectation = expectLater(
-      bloc.stream,
-      emitsInOrder([const AuthLoading(), const EmailChecked(false)]),
-    );
+      final expectation = expectLater(
+        bloc.stream,
+        emitsInOrder([const AuthLoading(), const EmailChecked(false)]),
+      );
 
-    bloc.add(const IsEmailExist(email: 'new@test.com'));
-    await expectation;
-    await bloc.close();
-  });
+      bloc.add(const IsEmailExist(email: 'new@test.com'));
+      await expectation;
+      await bloc.close();
+    },
+  );
 
-  test('AuthBloc emits [AuthLoading, AuthFailure] with ConflictFailure when email exists', () async {
-    final repo = _StubAuthRepository()..isEmailExistResult = const Right(true);
-    final bloc = AuthBloc(repo);
+  test(
+    'AuthBloc emits [AuthLoading, AuthFailure] with ConflictFailure when email exists',
+    () async {
+      final repo = _StubAuthRepository()
+        ..isEmailExistResult = const Right(true);
+      final bloc = AuthBloc(repo);
 
-    final expectation = expectLater(
-      bloc.stream,
-      emitsInOrder([
-        const AuthLoading(),
-        AuthFailure(ConflictFailure('This email is already registered')),
-      ]),
-    );
+      final expectation = expectLater(
+        bloc.stream,
+        emitsInOrder([
+          const AuthLoading(),
+          const AuthFailure(
+            ConflictFailure('This email is already registered'),
+          ),
+        ]),
+      );
 
-    bloc.add(const IsEmailExist(email: 'existing@test.com'));
-    await expectation;
-    await bloc.close();
-  });
+      bloc.add(const IsEmailExist(email: 'existing@test.com'));
+      await expectation;
+      await bloc.close();
+    },
+  );
 }

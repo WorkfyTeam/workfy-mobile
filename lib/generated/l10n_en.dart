@@ -835,6 +835,27 @@ class SEn extends S {
   String get selectRepairSkill => 'Select one skill';
 
   @override
+  String get repairSkillsHint =>
+      'Choose up to 10 skills to help match your request.';
+
+  @override
+  String get repairSkillSearchHint => 'Search skills';
+
+  @override
+  String get repairSkillLimitReached => 'You can add up to 10 skills.';
+
+  @override
+  String addRepairSkill(String skill) {
+    return 'Add \"$skill\"';
+  }
+
+  @override
+  String get repairSkillAdded => 'Skill added';
+
+  @override
+  String get repairNoMatchingSkills => 'No matching skills found.';
+
+  @override
   String get repairDescriptionError =>
       'Description is required and must be 2000 characters or fewer';
 
@@ -896,6 +917,13 @@ class SEn extends S {
   @override
   String get withdrawRepairApplicationConfirmMessage =>
       'Are you sure you want to withdraw your application for this repair request?';
+
+  @override
+  String get withdrawAcceptedServiceTitle => 'Withdraw from this service?';
+
+  @override
+  String get withdrawAcceptedServiceMessage =>
+      'Are you sure you want to withdraw from this accepted service? The homeowner will be notified.';
 
   @override
   String get phoneCopied => 'Phone number copied to clipboard!';
@@ -1146,7 +1174,7 @@ class SEn extends S {
   String get industryHint => 'e.g. Technology, Retail, Hospitality';
 
   @override
-  String get repairTitleLabel => 'Title';
+  String get repairTitleLabel => 'What service you need?';
 
   @override
   String get repairDescriptionLabel => 'Description';
@@ -1178,6 +1206,9 @@ class SEn extends S {
 
   @override
   String get repairMarkedCompletedSuccess => 'Repair marked as completed!';
+
+  @override
+  String get repairCancelledSuccess => 'Service request cancelled.';
 
   @override
   String get cancelRequestConfirmTitle => 'Cancel request?';
@@ -1218,4 +1249,55 @@ class SEn extends S {
 
   @override
   String get repairStatusCancelled => 'Cancelled';
+
+  @override
+  String get version => 'App Version';
+
+  @override
+  String get introSkip => 'Skip';
+
+  @override
+  String get introNext => 'Next';
+
+  @override
+  String get introGetStarted => 'Get Started';
+
+  @override
+  String get introSlide1Title => 'Welcome to WorkBridge';
+
+  @override
+  String get introSlide1Subtitle =>
+      'The all-in-one platform connecting job seekers, business owners, and service requesters seamlessly.';
+
+  @override
+  String get introSlide2Title => 'Discover Gigs & Jobs';
+
+  @override
+  String get introSlide2Subtitle =>
+      'Find full-time careers or flexible freelance gigs that match your exact skills and location.';
+
+  @override
+  String get introSlide3Title => 'Fast & Reliable Repairs';
+
+  @override
+  String get introSlide3Subtitle =>
+      'Request trusted technicians for home or business repairs, or offer your services on demand.';
+
+  @override
+  String get badgeConnected => 'Connected';
+
+  @override
+  String get badgeExploreJobs => 'Explore Jobs';
+
+  @override
+  String get badgeVerifiedTechs => 'Verified Techs';
+
+  @override
+  String get badgeSecure => 'Secure';
+
+  @override
+  String get badgeFastGigs => 'Fast Gigs';
+
+  @override
+  String get badgeQualityRepair => 'Quality Repair';
 }

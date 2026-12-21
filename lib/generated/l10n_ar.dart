@@ -465,13 +465,13 @@ class SAr extends S {
   String get jobDescriptionRequiredError => 'الوصف الوظيفي مطلوب';
 
   @override
-  String get locationLabel => 'الموقع';
+  String get locationLabel => 'العنوان';
 
   @override
   String get locationHint => 'مثال: القاهرة أو عن بُعد';
 
   @override
-  String get locationRequiredError => 'الموقع مطلوب';
+  String get locationRequiredError => 'العنوان مطلوب';
 
   @override
   String get requiredSkillsSection => 'المهارات المطلوبة';
@@ -832,10 +832,31 @@ class SAr extends S {
   String get selectRepairSkill => 'اختر مهارة واحدة';
 
   @override
+  String get repairSkillsHint =>
+      'اختر حتى 10 مهارات لمساعدتنا في تحديد الفني المناسب.';
+
+  @override
+  String get repairSkillSearchHint => 'ابحث عن مهارات';
+
+  @override
+  String get repairSkillLimitReached => 'يمكنك إضافة 10 مهارات كحد أقصى.';
+
+  @override
+  String addRepairSkill(String skill) {
+    return 'إضافة \"$skill\"';
+  }
+
+  @override
+  String get repairSkillAdded => 'تمت إضافة المهارة';
+
+  @override
+  String get repairNoMatchingSkills => 'لا توجد مهارات مطابقة.';
+
+  @override
   String get repairDescriptionError => 'الوصف مطلوب ولا يتجاوز 2000 حرف';
 
   @override
-  String get repairLocationRequired => 'الموقع مطلوب';
+  String get repairLocationRequired => 'العنوان مطلوب';
 
   @override
   String get repairBudgetNumberError => 'أدخل رقماً يساوي صفراً أو أكبر';
@@ -891,6 +912,13 @@ class SAr extends S {
   @override
   String get withdrawRepairApplicationConfirmMessage =>
       'هل أنت متأكد من رغبتك في سحب طلبك لخدمة الصيانة هذه؟';
+
+  @override
+  String get withdrawAcceptedServiceTitle => 'الانسحاب من هذه الخدمة؟';
+
+  @override
+  String get withdrawAcceptedServiceMessage =>
+      'هل أنت متأكد من رغبتك في الانسحاب من هذه الخدمة المقبولة؟ سيتم إخطار صاحب المنزل.';
 
   @override
   String get phoneCopied => 'تم نسخ رقم الهاتف إلى الحافظة!';
@@ -1138,7 +1166,7 @@ class SAr extends S {
   String get industryHint => 'مثال: التقنية، التجزئة، الضيافة';
 
   @override
-  String get repairTitleLabel => 'العنوان';
+  String get repairTitleLabel => 'ما الخدمة التي تحتاجها؟';
 
   @override
   String get repairDescriptionLabel => 'الوصف';
@@ -1170,6 +1198,9 @@ class SAr extends S {
 
   @override
   String get repairMarkedCompletedSuccess => 'تم تحديد طلب الصيانة كمكتمل!';
+
+  @override
+  String get repairCancelledSuccess => 'تم إلغاء طلب الخدمة.';
 
   @override
   String get cancelRequestConfirmTitle => 'إلغاء الطلب؟';
@@ -1211,4 +1242,55 @@ class SAr extends S {
 
   @override
   String get repairStatusCancelled => 'ملغي';
+
+  @override
+  String get version => 'إصدار التطبيق';
+
+  @override
+  String get introSkip => 'تخطي';
+
+  @override
+  String get introNext => 'التالي';
+
+  @override
+  String get introGetStarted => 'ابدأ الآن';
+
+  @override
+  String get introSlide1Title => 'مرحباً بك في WorkBridge';
+
+  @override
+  String get introSlide1Subtitle =>
+      'المنصة الشاملة التي تجمع بين الباحثين عن عمل، وأصحاب الأعمال، وطالبي الخدمات بسهولة وأمان.';
+
+  @override
+  String get introSlide2Title => 'اكتشف الفرص والوظائف';
+
+  @override
+  String get introSlide2Subtitle =>
+      'اعثر على وظائف دائمة أو أعمال حرة مرنة تناسب مهاراتك وموقعك بدقة.';
+
+  @override
+  String get introSlide3Title => 'إصلاحات سريعة وموثوقة';
+
+  @override
+  String get introSlide3Subtitle =>
+      'اطلب فنيين موثوقين لإصلاحات المنزل والمكتب أو قدم خدماتك الاحترافية في أي وقت.';
+
+  @override
+  String get badgeConnected => 'متصل';
+
+  @override
+  String get badgeExploreJobs => 'استكشف الوظائف';
+
+  @override
+  String get badgeVerifiedTechs => 'فنيون موثقون';
+
+  @override
+  String get badgeSecure => 'آمن';
+
+  @override
+  String get badgeFastGigs => 'فرص سريعة';
+
+  @override
+  String get badgeQualityRepair => 'إصلاح عالي الجودة';
 }

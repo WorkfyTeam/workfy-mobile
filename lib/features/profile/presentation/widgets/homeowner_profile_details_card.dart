@@ -21,45 +21,51 @@ class HomeownerProfileDetailsCard extends StatelessWidget {
     final l10n = S.of(context);
     final colors = Theme.of(context).colorScheme;
 
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: colors.surface,
+    return Material(
+      color: colors.surface,
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: colors.outlineVariant.withAlpha(100)),
+        side: BorderSide(color: colors.outlineVariant.withAlpha(100)),
       ),
-      child: Column(
-        children: [
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: Icon(Icons.star_rounded, color: Colors.amber.shade700),
-            title: Text(l10n.myRatingsReviews),
-            subtitle: Text(l10n.viewPublicHomeownerReviews),
-            trailing: const Icon(Icons.chevron_right_rounded),
-            onTap: user != null
-                ? () => context.push(
-                    AppRoutes.userReviews,
-                    extra: {'userId': user!.id, 'userName': fullName},
-                  )
-                : null,
-          ),
-          const Divider(),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: Icon(Icons.verified_user_outlined, color: colors.primary),
-            title: Text(l10n.verificationRequiredTitle),
-            subtitle: Text(
-              isVerified
-                  ? l10n.accountVerified
-                  : l10n.uploadVerificationDocuments,
+      clipBehavior: Clip.antiAlias,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          children: [
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(Icons.star_rounded, color: Colors.amber.shade700),
+              title: Text(l10n.myRatingsReviews),
+              subtitle: Text(l10n.viewPublicHomeownerReviews),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: user != null
+                  ? () => context.push(
+                      AppRoutes.userReviews,
+                      extra: {'userId': user!.id, 'userName': fullName},
+                    )
+                  : null,
             ),
-            trailing: const Icon(Icons.chevron_right_rounded),
-            onTap: () => context.push(
-              AppRoutes.completeProfileDetails,
-              extra: 'homeowner',
+            const Divider(),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(
+                Icons.verified_user_outlined,
+                color: colors.primary,
+              ),
+              title: Text(l10n.verificationRequiredTitle),
+              subtitle: Text(
+                isVerified
+                    ? l10n.accountVerified
+                    : l10n.uploadVerificationDocuments,
+              ),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => context.push(
+                AppRoutes.completeProfileDetails,
+                extra: 'homeowner',
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

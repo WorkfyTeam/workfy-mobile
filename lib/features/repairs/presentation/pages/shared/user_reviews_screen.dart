@@ -36,18 +36,18 @@ class _UserReviewsScreenState extends State<UserReviewsScreen> {
 
   String _formatDate(DateTime date) {
     final months = [
-      "Jan",
-      "Feb",
-      "Mar",
-      "Apr",
-      "May",
-      "Jun",
-      "Jul",
-      "Aug",
-      "Sep",
-      "Oct",
-      "Nov",
-      "Dec",
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
     ];
     final day = date.day.toString().padLeft(2, '0');
     return '$day ${months[date.month - 1]}, ${date.year}';
@@ -153,7 +153,7 @@ class _UserReviewsScreenState extends State<UserReviewsScreen> {
                                 ),
                               ),
                               Text(
-                                " / 5.0",
+                                ' / 5.0',
                                 style: theme.textTheme.titleMedium?.copyWith(
                                   color: colors.outline,
                                 ),

@@ -75,7 +75,7 @@ class SeekerRepairCard extends StatelessWidget {
                             Row(
                               children: [
                                 Text(
-                                  "${l10n.postedBy}: ${repair.homeownerFirstName}",
+                                  '${l10n.postedBy}: ${repair.homeownerFirstName}',
                                   style: theme.textTheme.bodyMedium?.copyWith(
                                     color: colors.outline,
                                   ),
@@ -89,17 +89,19 @@ class SeekerRepairCard extends StatelessWidget {
                                   ),
                                   const SizedBox(width: 2),
                                   Text(
-                                    repair.homeownerAverageScore!.toStringAsFixed(1),
+                                    repair.homeownerAverageScore!
+                                        .toStringAsFixed(1),
                                     style: theme.textTheme.bodySmall?.copyWith(
                                       fontWeight: FontWeight.bold,
                                     ),
                                   ),
                                   if (repair.homeownerReviewCount > 0)
                                     Text(
-                                      " (${repair.homeownerReviewCount})",
-                                      style: theme.textTheme.bodySmall?.copyWith(
-                                        color: colors.outline,
-                                      ),
+                                      ' (${repair.homeownerReviewCount})',
+                                      style: theme.textTheme.bodySmall
+                                          ?.copyWith(
+                                            color: colors.outline,
+                                          ),
                                     ),
                                 ] else ...[
                                   Container(
@@ -113,10 +115,11 @@ class SeekerRepairCard extends StatelessWidget {
                                     ),
                                     child: Text(
                                       l10n.newLabel,
-                                      style: theme.textTheme.labelSmall?.copyWith(
-                                        color: palette.tagForeground,
-                                        fontWeight: FontWeight.bold,
-                                      ),
+                                      style: theme.textTheme.labelSmall
+                                          ?.copyWith(
+                                            color: palette.tagForeground,
+                                            fontWeight: FontWeight.bold,
+                                          ),
                                     ),
                                   ),
                                 ],
@@ -158,7 +161,7 @@ class SeekerRepairCard extends StatelessWidget {
                     ),
                     if (repair.skillName != null &&
                         repair.skillName!.isNotEmpty) ...[
-                      Text("●", style: theme.textTheme.bodySmall),
+                      Text('●', style: theme.textTheme.bodySmall),
                       Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 8,

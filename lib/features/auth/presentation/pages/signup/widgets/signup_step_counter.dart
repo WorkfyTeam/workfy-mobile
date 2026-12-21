@@ -5,16 +5,16 @@ import 'package:workbridge/generated/l10n.dart';
 class SignupStepCounter extends StatelessWidget {
   final bool showBadgeCounter;
   final int step;
+  final int totalSteps;
   final String? stepName;
 
   const SignupStepCounter({
     super.key,
     this.showBadgeCounter = false,
     required this.step,
+    this.totalSteps = 2,
     this.stepName,
   });
-
-  static const int _totalSteps = 3;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +36,7 @@ class SignupStepCounter extends StatelessWidget {
                   borderRadius: BorderRadius.circular(100),
                 ),
                 child: Text(
-                  l10n.step(step + 1, _totalSteps),
+                  l10n.step(step + 1, totalSteps),
                   style: textTheme.labelMedium?.copyWith(
                     color: colors.onPrimaryContainer,
                   ),
@@ -55,7 +55,7 @@ class SignupStepCounter extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         Row(
-          children: List.generate(_totalSteps, (index) {
+          children: List.generate(totalSteps, (index) {
             final isActive = index <= step;
 
             return Expanded(
@@ -63,7 +63,7 @@ class SignupStepCounter extends StatelessWidget {
                 duration: const Duration(milliseconds: 250),
                 height: 6,
                 margin: EdgeInsetsDirectional.only(
-                  end: index < _totalSteps - 1 ? 8 : 0,
+                  end: index < totalSteps - 1 ? 8 : 0,
                 ),
                 decoration: BoxDecoration(
                   color: isActive ? colors.primary : palette.tagBackground,

@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:workbridge/core/enums/enums.dart';
-import 'package:workbridge/generated/l10n.dart';
 import 'package:workbridge/features/auth/domain/entities/skill_entity.dart';
+import 'package:workbridge/generated/l10n.dart';
 
 class JobEntity extends Equatable {
   final String id;
@@ -59,18 +59,18 @@ class JobEntity extends Equatable {
     final day = startDate.day.toString().padLeft(2, '0');
 
     final months = [
-      "Jan",
-      "Feb",
-      "Mar",
-      "Apr",
-      "May",
-      "Jun",
-      "Jul",
-      "Aug",
-      "Sep",
-      "Oct",
-      "Nov",
-      "Dec",
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
     ];
     return '$day ${months[month - 1]}, $year'; // e.g. "25 May, 2005"
   }
@@ -81,20 +81,20 @@ class JobEntity extends Equatable {
     final day = endDate?.day.toString().padLeft(2, '0');
 
     final months = [
-      "Jan",
-      "Feb",
-      "Mar",
-      "Apr",
-      "May",
-      "Jun",
-      "Jul",
-      "Aug",
-      "Sep",
-      "Oct",
-      "Nov",
-      "Dec",
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
     ];
-    final date = endDate != null ? '$day ${months[month! - 1]}, $year' : "";
+    final date = endDate != null ? '$day ${months[month! - 1]}, $year' : '';
     return date; // e.g. "25 May, 2005"
   }
 

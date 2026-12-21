@@ -19,8 +19,8 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<AuthBloc>(
-      create: (_) => sl<AuthBloc>(),
+    return BlocProvider<AuthBloc>.value(
+      value: sl<AuthBloc>(),
       child: const _LoginView(),
     );
   }
@@ -131,9 +131,11 @@ class _LoginViewState extends State<_LoginView> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Image.asset(
-                      AppAssets.appIconTextNoBG,
-                      height: 172,
-                      width: 172,
+                      Theme.of(context).brightness == Brightness.light
+                          ? AppAssets.appIconTextNoBG
+                          : AppAssets.appIconWhiteTextNoBG,
+                      height: 160,
+                      width: 160,
                       fit: BoxFit.contain,
                       semanticLabel: l10n.appName,
                     ),

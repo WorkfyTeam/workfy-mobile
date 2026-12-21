@@ -66,6 +66,9 @@ class _OwnerRepairDetailsScreenState extends State<OwnerRepairDetailsScreen> {
     final isOpen = _currentStatus == RepairStatus.open;
     final isAssigned = _currentStatus == RepairStatus.assigned;
     final isCompleted = _currentStatus == RepairStatus.completed;
+    final canReviewWorker =
+        (isCompleted || _currentStatus == RepairStatus.cancelled) &&
+        widget.repair.assignedWorkerId != null;
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.repairDetails)),
@@ -77,6 +80,14 @@ class _OwnerRepairDetailsScreenState extends State<OwnerRepairDetailsScreen> {
             });
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(content: Text(l10n.repairMarkedCompletedSuccess)),
+            );
+            context.read<RepairsBloc>().add(const LoadMyRepairsEvent());
+          } else if (state is RepairUpdatedSuccess &&
+              state.repair.id == widget.repair.id &&
+              state.repair.status == RepairStatus.cancelled) {
+            setState(() => _currentStatus = RepairStatus.cancelled);
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(l10n.repairCancelledSuccess)),
             );
             context.read<RepairsBloc>().add(const LoadMyRepairsEvent());
           } else if (state is RepairsFailure) {
@@ -135,7 +146,14 @@ class _OwnerRepairDetailsScreenState extends State<OwnerRepairDetailsScreen> {
                 onPressed: () => _confirmComplete(context),
               ),
             ],
-            if (isCompleted) ...[
+            if (isAssigned) ...[
+              const SizedBox(height: 12),
+              AppButton.secondary(
+                text: l10n.cancelRepairRequest,
+                onPressed: () => _cancel(context),
+              ),
+            ],
+            if (canReviewWorker) ...[
               const SizedBox(height: 12),
               AppButton.secondary(
                 text: l10n.reviewWorker,
@@ -195,7 +213,6 @@ class _OwnerRepairDetailsScreenState extends State<OwnerRepairDetailsScreen> {
     );
     if (yes == true && context.mounted) {
       context.read<RepairsBloc>().add(CancelRepairEvent(widget.repair.id));
-      context.pop();
     }
   }
 }
