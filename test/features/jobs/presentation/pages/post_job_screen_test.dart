@@ -150,6 +150,15 @@ class _StubJobRepository implements JobRepository {
   Future<Either<Failure, void>> deleteJob(String id) async {
     return const Right(null);
   }
+
+  @override
+  Future<Either<Failure, SkillEntity>> createSkill({
+    required String name,
+    String? category,
+  }) {
+    // TODO: implement createSkill
+    throw UnimplementedError();
+  }
 }
 
 UserEntity _makeUser({required bool isVerified}) => UserEntity(

@@ -13,11 +13,12 @@ import 'package:workbridge/features/auth/presentation/pages/login/login_screen.d
 import 'package:workbridge/features/auth/presentation/pages/signup/signup_screen.dart';
 import 'package:workbridge/features/auth/presentation/pages/signup/steps/choose_path_step.dart';
 import 'package:workbridge/features/complete_profile_details/presentation/complete_profile_details.dart';
-import 'package:workbridge/features/profile/presentation/pages/profile_screen.dart';
 import 'package:workbridge/features/home/presentation/pages/home_screen.dart';
+import 'package:workbridge/features/introduction/presentation/pages/introduction_screen.dart';
 import 'package:workbridge/features/jobs/domain/entities/job_entity.dart';
 import 'package:workbridge/features/jobs/presentation/pages/job_details_screen.dart';
 import 'package:workbridge/features/jobs/presentation/pages/post_job_screen.dart';
+import 'package:workbridge/features/profile/presentation/pages/profile_screen.dart';
 import 'package:workbridge/features/repairs/domain/entities/repair_application_entity.dart';
 import 'package:workbridge/features/repairs/domain/entities/repair_request_entity.dart';
 import 'package:workbridge/features/repairs/presentation/pages/homeowner/create_edit_repair_screen.dart';
@@ -32,6 +33,7 @@ import 'package:workbridge/injection_container.dart';
 
 abstract class AppRoutes {
   static const String splash = '/';
+  static const String introduction = '/introduction';
   static const String login = '/login';
   static const String signup = '/signup';
   static const String home = '/home';
@@ -95,6 +97,18 @@ class AppRouter {
         path: AppRoutes.splash,
         name: 'splash',
         builder: (context, state) => const SplashScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.introduction,
+        name: 'introduction',
+        pageBuilder: (context, state) => CustomTransitionPage(
+          key: state.pageKey,
+          child: const IntroductionScreen(),
+          transitionDuration: const Duration(milliseconds: 300),
+          transitionsBuilder: (context, animation, secondaryAnimation, child) {
+            return FadeTransition(opacity: animation, child: child);
+          },
+        ),
       ),
       GoRoute(
         path: AppRoutes.login,

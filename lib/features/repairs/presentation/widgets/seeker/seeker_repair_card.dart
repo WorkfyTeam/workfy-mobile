@@ -75,7 +75,7 @@ class SeekerRepairCard extends StatelessWidget {
                             Row(
                               children: [
                                 Text(
-                                  "${l10n.postedBy}: ${repair.homeownerFirstName}",
+                                  '${l10n.postedBy}: ${repair.homeownerFirstName}',
                                   style: theme.textTheme.bodyMedium?.copyWith(
                                     color: colors.outline,
                                   ),
@@ -97,7 +97,7 @@ class SeekerRepairCard extends StatelessWidget {
                                   ),
                                   if (repair.homeownerReviewCount > 0)
                                     Text(
-                                      " (${repair.homeownerReviewCount})",
+                                      ' (${repair.homeownerReviewCount})',
                                       style: theme.textTheme.bodySmall
                                           ?.copyWith(
                                             color: colors.outline,
@@ -161,7 +161,7 @@ class SeekerRepairCard extends StatelessWidget {
                     ),
                     if (repair.skillName != null &&
                         repair.skillName!.isNotEmpty) ...[
-                      Text("●", style: theme.textTheme.bodySmall),
+                      Text('●', style: theme.textTheme.bodySmall),
                       Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 8,

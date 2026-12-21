@@ -16,18 +16,18 @@ class RepairApplicantCard extends StatelessWidget {
 
   String _formatDate(DateTime date) {
     final months = [
-      "Jan",
-      "Feb",
-      "Mar",
-      "Apr",
-      "May",
-      "Jun",
-      "Jul",
-      "Aug",
-      "Sep",
-      "Oct",
-      "Nov",
-      "Dec",
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
     ];
     final day = date.day.toString().padLeft(2, '0');
     return '$day ${months[date.month - 1]}, ${date.year}';
@@ -115,7 +115,7 @@ class RepairApplicantCard extends StatelessWidget {
                                 ),
                                 if (reviewCount > 0)
                                   Text(
-                                    " ($reviewCount)",
+                                    ' ($reviewCount)',
                                     style: theme.textTheme.bodySmall?.copyWith(
                                       color: colors.outline,
                                     ),
@@ -193,7 +193,7 @@ class RepairApplicantCard extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      "${l10n.posted}: ${_formatDate(applicant.appliedAt)}",
+                      '${l10n.posted}: ${_formatDate(applicant.appliedAt)}',
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: colors.outline,
                       ),

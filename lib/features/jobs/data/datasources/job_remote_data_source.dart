@@ -51,6 +51,8 @@ abstract class JobRemoteDataSource {
   Future<void> deleteJob(String id);
 
   Future<List<SkillModel>> getSkills({String? category});
+
+  Future<SkillModel> createSkill({required String name, String? category});
 }
 
 class JobRemoteDataSourceImpl implements JobRemoteDataSource {
@@ -192,6 +194,22 @@ class JobRemoteDataSourceImpl implements JobRemoteDataSource {
       queryParameters: queryParams,
     );
     return _unwrapList(response.data, SkillModel.fromJson);
+  }
+
+  @override
+  Future<SkillModel> createSkill({
+    required String name,
+    String? category,
+  }) async {
+    final response = await _dioClient.post(
+      ApiConstants.skills,
+      data: {
+        'name': name,
+        if (category != null && category.isNotEmpty) 'category': category,
+      },
+    );
+    final map = _unwrapMap(response.data);
+    return SkillModel.fromJson(map);
   }
 
   Map<String, dynamic> _unwrapMap(dynamic responseData) {

@@ -62,7 +62,7 @@ class RepairRequestCard extends StatelessWidget {
                   Text('${repair.applicationsCount} applications'),
                   if (repair.contactPhone != null) ...[
                     const Spacer(),
-                    Icon(Icons.phone_outlined, size: 17),
+                    const Icon(Icons.phone_outlined, size: 17),
                     const SizedBox(width: 4),
                     Text(repair.contactPhone!),
                   ],

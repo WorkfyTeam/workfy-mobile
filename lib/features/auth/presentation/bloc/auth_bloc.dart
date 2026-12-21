@@ -58,7 +58,11 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     final result = await _authRepository.isEmailExist(event.email);
     result.fold((failure) => emit(AuthFailure(failure)), (exists) {
       if (exists) {
-        emit(AuthFailure(ConflictFailure('This email is already registered')));
+        emit(
+          const AuthFailure(
+            ConflictFailure('This email is already registered'),
+          ),
+        );
       } else {
         emit(const EmailChecked(false));
       }

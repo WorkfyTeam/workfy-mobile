@@ -86,8 +86,8 @@ class JobCard extends StatelessWidget {
                 const SizedBox(height: 6),
                 Text(
                   job.endDateCustom.isNotEmpty
-                      ? "${l10n.due}: ${job.startDateCustom} - ${job.endDateCustom}"
-                      : "${l10n.due}: ${job.startDateCustom}",
+                      ? '${l10n.due}: ${job.startDateCustom} - ${job.endDateCustom}'
+                      : '${l10n.due}: ${job.startDateCustom}',
                   style: theme.textTheme.bodySmall?.copyWith(
                     fontWeight: FontWeight.w900,
                   ),
@@ -98,7 +98,7 @@ class JobCard extends StatelessWidget {
                   runSpacing: 3,
                   children: [
                     Text(job.location, style: theme.textTheme.bodySmall),
-                    Text("●", style: theme.textTheme.bodySmall),
+                    Text('●', style: theme.textTheme.bodySmall),
                     Text(
                       job.jobType.label(l10n),
                       style: theme.textTheme.bodySmall,

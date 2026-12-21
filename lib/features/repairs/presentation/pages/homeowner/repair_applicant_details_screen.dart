@@ -167,7 +167,7 @@ class _RepairApplicantDetailsScreenState
                                           ),
                                     ),
                                     Text(
-                                      "$reviewCount Reviews",
+                                      '$reviewCount Reviews',
                                       style: theme.textTheme.bodySmall
                                           ?.copyWith(color: colors.outline),
                                     ),
@@ -178,7 +178,7 @@ class _RepairApplicantDetailsScreenState
                             Row(
                               children: [
                                 Text(
-                                  "View Reviews",
+                                  'View Reviews',
                                   style: theme.textTheme.labelMedium?.copyWith(
                                     color: colors.primary,
                                     fontWeight: FontWeight.bold,

@@ -156,7 +156,7 @@ class _CompleteProfileViewState extends State<_CompleteProfileView> {
                     width: double.infinity,
                     decoration: BoxDecoration(
                       color: colors.surfaceContainer,
-                      borderRadius: BorderRadius.vertical(
+                      borderRadius: const BorderRadius.vertical(
                         top: Radius.circular(32),
                       ),
                     ),

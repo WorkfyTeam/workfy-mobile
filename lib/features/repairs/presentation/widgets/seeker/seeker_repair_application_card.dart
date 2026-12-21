@@ -12,12 +12,14 @@ import 'package:workbridge/generated/l10n.dart';
 class SeekerRepairApplicationCard extends StatelessWidget {
   final RepairApplicationEntity application;
   final VoidCallback? onWithdraw;
+  final VoidCallback? onComplete;
   final VoidCallback? onTap;
 
   const SeekerRepairApplicationCard({
     super.key,
     required this.application,
     this.onWithdraw,
+    this.onComplete,
     this.onTap,
   });
 
@@ -26,8 +28,16 @@ class SeekerRepairApplicationCard extends StatelessWidget {
     showDialog<void>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: Text(l10n.withdrawRepairApplicationConfirmTitle),
-        content: Text(l10n.withdrawRepairApplicationConfirmMessage),
+        title: Text(
+          application.status == RepairApplicationStatus.accepted
+              ? l10n.withdrawAcceptedServiceTitle
+              : l10n.withdrawRepairApplicationConfirmTitle,
+        ),
+        content: Text(
+          application.status == RepairApplicationStatus.accepted
+              ? l10n.withdrawAcceptedServiceMessage
+              : l10n.withdrawRepairApplicationConfirmMessage,
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
@@ -45,6 +55,30 @@ class SeekerRepairApplicationCard extends StatelessWidget {
                 fontWeight: FontWeight.bold,
               ),
             ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _confirmComplete(BuildContext context) {
+    final l10n = S.of(context);
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.markAsCompletedQuestion),
+        content: Text(l10n.markAsCompletedMessage),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text(l10n.cancel),
+          ),
+          TextButton(
+            onPressed: () {
+              Navigator.pop(dialogContext);
+              onComplete?.call();
+            },
+            child: Text(l10n.markAsCompleted),
           ),
         ],
       ),
@@ -118,7 +152,7 @@ class SeekerRepairApplicationCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        "${l10n.posted}: ${_formatDate(application.appliedAt, l10n.localeName)}",
+                        '${l10n.posted}: ${_formatDate(application.appliedAt, l10n.localeName)}',
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: colors.outline,
                         ),
@@ -241,7 +275,42 @@ class SeekerRepairApplicationCard extends StatelessWidget {
               ),
             ],
 
-            // Withdraw Action (ONLY when status == applied)
+            // Actions available to the assigned worker.
+            if (isAccepted && request?.status == RepairStatus.assigned) ...[
+              const SizedBox(height: 12),
+              Divider(height: 1, color: colors.outlineVariant.withAlpha(80)),
+              const SizedBox(height: 8),
+              Wrap(
+                alignment: WrapAlignment.end,
+                spacing: 8,
+                children: [
+                  TextButton.icon(
+                    onPressed: () => _confirmWithdraw(context),
+                    icon: const Icon(
+                      Icons.cancel_outlined,
+                      size: 16,
+                      color: Colors.red,
+                    ),
+                    label: Text(
+                      l10n.withdrawApplication,
+                      style: const TextStyle(
+                        color: Colors.red,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  TextButton.icon(
+                    onPressed: () => _confirmComplete(context),
+                    icon: const Icon(Icons.check_circle_outline, size: 18),
+                    label: Text(
+                      l10n.markAsCompleted,
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+
             if (application.status == RepairApplicationStatus.applied) ...[
               const SizedBox(height: 12),
               Divider(height: 1, color: colors.outlineVariant.withAlpha(80)),

@@ -182,7 +182,9 @@ void main() {
         bloc.stream,
         emitsInOrder([
           const AuthLoading(),
-          AuthFailure(ConflictFailure('This email is already registered')),
+          const AuthFailure(
+            ConflictFailure('This email is already registered'),
+          ),
         ]),
       );
 

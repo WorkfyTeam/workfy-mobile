@@ -69,7 +69,7 @@ class RepairCard extends StatelessWidget {
                             Row(
                               children: [
                                 Text(
-                                  "${l10n.postedBy}: ${repair.homeownerFirstName}",
+                                  '${l10n.postedBy}: ${repair.homeownerFirstName}',
                                   style: theme.textTheme.bodyMedium,
                                 ),
                                 if (repair.homeownerAverageScore != null) ...[
@@ -141,7 +141,7 @@ class RepairCard extends StatelessWidget {
                     ),
                     if (repair.skillName != null &&
                         repair.skillName!.isNotEmpty) ...[
-                      Text("●", style: theme.textTheme.bodySmall),
+                      Text('●', style: theme.textTheme.bodySmall),
                       Text(repair.skillName!, style: theme.textTheme.bodySmall),
                     ],
                   ],
@@ -189,11 +189,11 @@ class RepairCardSkeleton extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: colors.outlineVariant, width: 1.0),
       ),
-      child: Shimmer(
+      child: const Shimmer(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Row(
+            Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 ShimmerBox(width: 48, height: 48, borderRadius: 12),
@@ -211,16 +211,16 @@ class RepairCardSkeleton extends StatelessWidget {
                 ShimmerBox(width: 60, height: 22, borderRadius: 999),
               ],
             ),
-            const SizedBox(height: 12),
-            const ShimmerBox(
+            SizedBox(height: 12),
+            ShimmerBox(
               width: double.infinity,
               height: 12,
               borderRadius: 4,
             ),
-            const SizedBox(height: 6),
-            const ShimmerBox(width: 180, height: 12, borderRadius: 4),
-            const SizedBox(height: 12),
-            const Row(
+            SizedBox(height: 6),
+            ShimmerBox(width: 180, height: 12, borderRadius: 4),
+            SizedBox(height: 12),
+            Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 ShimmerBox(width: 100, height: 14, borderRadius: 4),

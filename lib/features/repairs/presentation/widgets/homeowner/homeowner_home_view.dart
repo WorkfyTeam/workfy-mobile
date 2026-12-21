@@ -119,7 +119,7 @@ class _HomeownerHomeViewState extends State<HomeownerHomeView> {
               if (state is MyRepairsLoaded) {
                 if (state.repairs.isEmpty) {
                   return Padding(
-                    padding: EdgeInsets.all(32),
+                    padding: const EdgeInsets.all(32),
                     child: Center(child: Text(l10n.noRepairRequestsYet)),
                   );
                 }

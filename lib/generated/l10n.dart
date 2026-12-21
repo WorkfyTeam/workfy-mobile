@@ -1652,6 +1652,42 @@ abstract class S {
   /// **'Select one skill'**
   String get selectRepairSkill;
 
+  /// No description provided for @repairSkillsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose up to 10 skills to help match your request.'**
+  String get repairSkillsHint;
+
+  /// No description provided for @repairSkillSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search skills'**
+  String get repairSkillSearchHint;
+
+  /// No description provided for @repairSkillLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'You can add up to 10 skills.'**
+  String get repairSkillLimitReached;
+
+  /// No description provided for @addRepairSkill.
+  ///
+  /// In en, this message translates to:
+  /// **'Add \"{skill}\"'**
+  String addRepairSkill(String skill);
+
+  /// No description provided for @repairSkillAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Skill added'**
+  String get repairSkillAdded;
+
+  /// No description provided for @repairNoMatchingSkills.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching skills found.'**
+  String get repairNoMatchingSkills;
+
   /// No description provided for @repairDescriptionError.
   ///
   /// In en, this message translates to:
@@ -1765,6 +1801,18 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Are you sure you want to withdraw your application for this repair request?'**
   String get withdrawRepairApplicationConfirmMessage;
+
+  /// No description provided for @withdrawAcceptedServiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw from this service?'**
+  String get withdrawAcceptedServiceTitle;
+
+  /// No description provided for @withdrawAcceptedServiceMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to withdraw from this accepted service? The homeowner will be notified.'**
+  String get withdrawAcceptedServiceMessage;
 
   /// No description provided for @phoneCopied.
   ///
@@ -2213,7 +2261,7 @@ abstract class S {
   /// No description provided for @repairTitleLabel.
   ///
   /// In en, this message translates to:
-  /// **'Title'**
+  /// **'What service you need?'**
   String get repairTitleLabel;
 
   /// No description provided for @repairDescriptionLabel.
@@ -2275,6 +2323,12 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Repair marked as completed!'**
   String get repairMarkedCompletedSuccess;
+
+  /// No description provided for @repairCancelledSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Service request cancelled.'**
+  String get repairCancelledSuccess;
 
   /// No description provided for @cancelRequestConfirmTitle.
   ///
@@ -2347,6 +2401,102 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Cancelled'**
   String get repairStatusCancelled;
+
+  /// No description provided for @version.
+  ///
+  /// In en, this message translates to:
+  /// **'App Version'**
+  String get version;
+
+  /// No description provided for @introSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get introSkip;
+
+  /// No description provided for @introNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get introNext;
+
+  /// No description provided for @introGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Started'**
+  String get introGetStarted;
+
+  /// No description provided for @introSlide1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to WorkBridge'**
+  String get introSlide1Title;
+
+  /// No description provided for @introSlide1Subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The all-in-one platform connecting job seekers, business owners, and service requesters seamlessly.'**
+  String get introSlide1Subtitle;
+
+  /// No description provided for @introSlide2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover Gigs & Jobs'**
+  String get introSlide2Title;
+
+  /// No description provided for @introSlide2Subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find full-time careers or flexible freelance gigs that match your exact skills and location.'**
+  String get introSlide2Subtitle;
+
+  /// No description provided for @introSlide3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast & Reliable Repairs'**
+  String get introSlide3Title;
+
+  /// No description provided for @introSlide3Subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request trusted technicians for home or business repairs, or offer your services on demand.'**
+  String get introSlide3Subtitle;
+
+  /// No description provided for @badgeConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get badgeConnected;
+
+  /// No description provided for @badgeExploreJobs.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore Jobs'**
+  String get badgeExploreJobs;
+
+  /// No description provided for @badgeVerifiedTechs.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified Techs'**
+  String get badgeVerifiedTechs;
+
+  /// No description provided for @badgeSecure.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure'**
+  String get badgeSecure;
+
+  /// No description provided for @badgeFastGigs.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast Gigs'**
+  String get badgeFastGigs;
+
+  /// No description provided for @badgeQualityRepair.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality Repair'**
+  String get badgeQualityRepair;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

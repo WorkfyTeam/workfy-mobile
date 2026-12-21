@@ -87,7 +87,7 @@ class RepairDetailsBottomSheet extends StatelessWidget {
                       Row(
                         children: [
                           Text(
-                            "${l10n.postedBy}: ${repair.homeownerFirstName}",
+                            '${l10n.postedBy}: ${repair.homeownerFirstName}',
                             style: theme.textTheme.bodyMedium,
                           ),
                           if (repair.homeownerAverageScore != null) ...[
